@@ -262,7 +262,7 @@ L^{\mathrm{clip}}
 \rho_t\widehat{A}_t,
 \\[-2pt]
 &\qquad\quad
-\operatorname{clip}(\rho_t,1-\epsilon,1+\epsilon)\widehat{A}_t
+\mathrm{clip}(\rho_t,1-\epsilon,1+\epsilon)\widehat{A}_t
 \Bigr)\Bigr].
 \end{aligned}
 ```
@@ -333,7 +333,7 @@ J_{\mathrm{GRPO}}(\theta)
 \rho_{i,t}\widehat{A}_i,
 \\[-2pt]
 &\qquad
-\operatorname{clip}(\rho_{i,t},1-\epsilon,1+\epsilon)\widehat{A}_i
+\mathrm{clip}(\rho_{i,t},1-\epsilon,1+\epsilon)\widehat{A}_i
 \Bigr).
 \end{aligned}
 ```
