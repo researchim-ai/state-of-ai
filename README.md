@@ -39,7 +39,7 @@
 - [**NLP исследования**](NLP_research.md) - Исследования в области обработки естественного языка
 - [**Модели семейства DeepSeek-R1**](Модели_семейства_DeepSeek-R1.md) - Анализ моделей DeepSeek-R1
 - [**LLM квантование**](LLM_quantization_research.md) - Исследования по квантованию больших языковых моделей
-- [**GRPO исследования**](GRPO_research.md) - Исследования по GRPO (Group Relative Policy Optimization)
+- [**Post-training LLMs и обучение с подкреплением**](LLM_posttraining_research.md) - SFT, RLHF/RLAIF, DPO, PPO/GRPO, RLVR, reasoning, обучение агентов и результаты свежих исследований
 
 ### Компьютерное зрение
 - [**CV исследования**](CV_research.md) - Исследования в области компьютерного зрения

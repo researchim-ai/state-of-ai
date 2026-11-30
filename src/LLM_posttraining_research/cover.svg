@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">Post-training LLMs — сборник статей</title>
+  <desc id="desc">Типографическая обложка научного сборника: тёплая бумага, крупные чёрные буквы, коралловый акцент и редакционная сетка.</desc>
+  <defs>
+    <pattern id="paper" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".45" fill="#8c826a" opacity=".1"/>
+    </pattern>
+    <clipPath id="frame"><rect x="1" y="1" width="1198" height="418" rx="3"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="420" fill="#f2eedf"/>
+    <rect width="1200" height="420" fill="url(#paper)"/>
+    <rect x=".75" y=".75" width="1198.5" height="418.5" rx="3" fill="none" stroke="#bdb6a4" stroke-width="1.5"/>
+    <path d="M40 66H1160M850 66V362" fill="none" stroke="#252620" stroke-width="1"/>
+    <g fill="#252620" font-family="'Courier New', monospace" font-size="14" font-weight="700" letter-spacing="1.4">
+      <text x="42" y="42">СБОРНИК НАУЧНЫХ СТАТЕЙ</text>
+      <text x="822" y="42" text-anchor="end">МЕТОДЫ / ЭКСПЕРИМЕНТЫ / РЕЗУЛЬТАТЫ</text>
+    </g>
+    <rect x="850" width="350" height="66" fill="#f05b3e"/>
+    <text x="1025" y="44" text-anchor="middle" fill="#20211c" font-family="Arial, sans-serif" font-size="31" font-weight="900" letter-spacing="8">2026</text>
+    <g fill="#20211c" font-family="'Arial Black', Arial, sans-serif" font-weight="900" letter-spacing="-7">
+      <text x="34" y="184" font-size="134">POST</text>
+      <text x="34" y="310" font-size="134">TRAINING</text>
+    </g>
+    <text x="43" y="342" fill="#625f54" font-family="'Courier New', monospace" font-size="14" letter-spacing=".7">ОБУЧЕНИЕ ПОВЕДЕНИЮ. ОБУЧЕНИЕ РАССУЖДЕНИЯМ.</text>
+    <text x="1025" y="165" text-anchor="middle" fill="#20211c" font-family="Arial, sans-serif" font-size="87" font-weight="900" letter-spacing="-5">LLMs</text>
+    <text x="1025" y="342" text-anchor="middle" fill="#625f54" font-family="'Courier New', monospace" font-size="13" font-weight="700" letter-spacing="1.5">READ / COMPARE / EXPLORE</text>
+    <rect y="362" width="1200" height="58" fill="#20211c"/>
+    <g font-family="'Courier New', monospace" font-size="16" font-weight="700" letter-spacing="1.7">
+      <text x="43" y="398" fill="#f2eedf">SFT · RLHF · RLVR</text>
+      <circle cx="365" cy="392" r="4" fill="#f05b3e"/>
+      <text x="412" y="398" fill="#ddd9c9">REASONING · DISTILLATION · AGENTS</text>
+    </g>
+  </g>
+</svg>
