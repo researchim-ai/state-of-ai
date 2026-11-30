@@ -125,7 +125,7 @@
 \sum_{t=1}^{|y^*|}
 \\[-2pt]
 &\qquad
-\log\pi_\theta(y_t^*\mid x,y_{<t}^*)
+\log\pi_\theta(y_t^*\mid x,y_{\lt t}^*)
 \Biggr].
 \end{aligned}
 ```
@@ -273,7 +273,7 @@ L^{\mathrm{clip}}
 
 ### REINFORCE и RLOO
 
-В REINFORCE градиент усиливает действия, связанные с высокой наградой; baseline снижает дисперсию. Для $`G>1`$ генераций одного запроса leave-one-out baseline имеет вид:
+В REINFORCE градиент усиливает действия, связанные с высокой наградой; baseline снижает дисперсию. Для $`G\gt 1`$ генераций одного запроса leave-one-out baseline имеет вид:
 
 ```math
 \begin{aligned}
@@ -311,7 +311,7 @@ R_i &= R(x,y_i),
 \end{aligned}
 ```
 
-$`s_R`$ — стандартное отклонение наград, $`\delta>0`$ — малая численная стабилизация. Для outcome reward одно $`\hat A_i`$ может использоваться на всех обучаемых токенах ответа. Более подробная разметка допускает token-dependent advantage.
+$`s_R`$ — стандартное отклонение наград, $`\delta\gt 0`$ — малая численная стабилизация. Для outcome reward одно $`\hat A_i`$ может использоваться на всех обучаемых токенах ответа. Более подробная разметка допускает token-dependent advantage.
 
 ### Целевая функция
 
@@ -340,8 +340,8 @@ J_{\mathrm{GRPO}}(\theta)
 
 ```math
 \rho_{i,t}
-= \frac{\pi_\theta(y_{i,t}\mid x,y_{i,<t})}
-{\pi_{\mathrm{old}}(y_{i,t}\mid x,y_{i,<t})}.
+= \frac{\pi_\theta(y_{i,t}\mid x,y_{i,\lt t})}
+{\pi_{\mathrm{old}}(y_{i,t}\mid x,y_{i,\lt t})}.
 ```
 
 Здесь $`\ell_{i,t}`$ — клиппированный вклад токена, а $`\widehat D_{\mathrm{KL},i,t}`$ — выбранный estimator расхождения с $`\pi_{\mathrm{ref}}`$, а не с $`\pi_{\mathrm{old}}`$. В коде обычно минимизируется отрицательная цель. Современные реализации могут менять нормировку, масштабирование наград, KL-штраф и механизм ограничения обновлений. Поэтому название `GRPOTrainer` ещё не определяет точный алгоритм эксперимента. [TRL GRPO Trainer](https://huggingface.co/docs/trl/main/en/grpo_trainer).
