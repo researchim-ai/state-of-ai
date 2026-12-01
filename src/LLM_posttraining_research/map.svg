@@ -4,23 +4,23 @@
 <rect width="1200" height="940" rx="4" fill="#f2eedf"/>
 <g font-family="Arial, Helvetica, sans-serif" fill="#252620">
 <text x="36" y="42" font-size="17" letter-spacing="2.4">POST-TRAINING LLMS / FIELD MAP</text>
-<text x="1164" y="42" text-anchor="end" font-size="17">82 РАБОТЫ · 7 НАПРАВЛЕНИЙ</text>
+<text x="1164" y="42" text-anchor="end" font-size="17">90 РАБОТ · 7 НАПРАВЛЕНИЙ</text>
 <g stroke="#a9aa99" stroke-width="2" fill="none"><path d="M600 416V222M508 416L353 296M692 416L847 296M440 475H370M760 475H830M530 534L337 680M670 534L867 680"/></g>
 <rect x="440" y="416" width="320" height="118" rx="3" fill="#252620"/>
 <text x="600" y="462" text-anchor="middle" font-size="30" font-weight="700" fill="#f2eedf">POST-TRAINING</text>
 <text x="600" y="497" text-anchor="middle" font-size="20" fill="#e4c4a4">LLMs · methods · evidence</text>
 <rect x="36" y="144" width="334" height="152" rx="3" fill="#f8f5e9" stroke="#c6c1af"/>
-<text x="54" y="177" font-size="19" font-family="monospace" fill="#59644a">01 / 14 РАБОТ</text>
+<text x="54" y="177" font-size="19" font-family="monospace" fill="#59644a">01 / 15 РАБОТ</text>
 <text x="54" y="214" font-size="27" font-weight="700">SFT и alignment</text>
 <text x="54" y="247" font-size="18">Предпочтения и адаптация</text>
 <text x="54" y="277" font-size="16" fill="#5a5a4f">InstructGPT · DPO · Tülu 3</text>
 <rect x="433" y="70" width="334" height="152" rx="3" fill="#f8f5e9" stroke="#c6c1af"/>
-<text x="451" y="103" font-size="19" font-family="monospace" fill="#b94830">02 / 17 РАБОТ</text>
+<text x="451" y="103" font-size="19" font-family="monospace" fill="#b94830">02 / 21 РАБОТ</text>
 <text x="451" y="140" font-size="27" font-weight="700">RL-оптимизация</text>
 <text x="451" y="173" font-size="18">Устойчивые policy updates</text>
 <text x="451" y="203" font-size="16" fill="#5a5a4f">GRPO · DAPO · GSPO · CFPO</text>
 <rect x="830" y="144" width="334" height="152" rx="3" fill="#f8f5e9" stroke="#c6c1af"/>
-<text x="848" y="177" font-size="19" font-family="monospace" fill="#59644a">04 / 09 РАБОТ</text>
+<text x="848" y="177" font-size="19" font-family="monospace" fill="#59644a">04 / 10 РАБОТ</text>
 <text x="848" y="214" font-size="27" font-weight="700">Дистилляция</text>
 <text x="848" y="247" font-size="18">Знания, контекст, feedback</text>
 <text x="848" y="277" font-size="16" fill="#5a5a4f">OPCD · SDPO · Denser ≠ Better</text>
@@ -35,12 +35,12 @@
 <text x="848" y="508" font-size="18">Действия, среда, инструменты</text>
 <text x="848" y="538" font-size="16" fill="#5a5a4f">Search-R1 · RAGEN · SCOPE</text>
 <rect x="170" y="680" width="334" height="152" rx="3" fill="#f8f5e9" stroke="#c6c1af"/>
-<text x="188" y="713" font-size="19" font-family="monospace" fill="#59644a">07 / 08 РАБОТ</text>
+<text x="188" y="713" font-size="19" font-family="monospace" fill="#59644a">07 / 09 РАБОТ</text>
 <text x="188" y="750" font-size="27" font-weight="700">Данные и стоимость</text>
 <text x="188" y="783" font-size="18">Полезные примеры и compute</text>
 <text x="188" y="813" font-size="16" fill="#5a5a4f">IRDS · GradAlign · SURGE</text>
 <rect x="700" y="680" width="334" height="152" rx="3" fill="#f8f5e9" stroke="#c6c1af"/>
-<text x="718" y="713" font-size="19" font-family="monospace" fill="#59644a">03 / 11 РАБОТ</text>
+<text x="718" y="713" font-size="19" font-family="monospace" fill="#59644a">03 / 12 РАБОТ</text>
 <text x="718" y="750" font-size="27" font-weight="700">Обобщение</text>
 <text x="718" y="783" font-size="18">Покрытие, entropy, forgetting</text>
 <text x="718" y="813" font-size="16" fill="#5a5a4f">ProRL · Debunk SFT · Coverage</text>
