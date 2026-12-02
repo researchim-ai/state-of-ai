@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+<title id="title">Formal Mathematics — атлас исследований</title>
+<desc id="desc">Светлая типографическая обложка с фиолетовым полем, лаймовым акцентом и геометрией дерева доказательства. 64 карточки, 16 бенчмарков, 2019–2026.</desc>
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d8d5cf" stroke-width=".6"/></pattern></defs>
+<rect width="1200" height="500" fill="#f7f5ef"/>
+<rect width="1200" height="500" fill="url(#grid)"/>
+<rect x="816" width="384" height="500" fill="#6344cd"/>
+<path d="M40 66H776M40 428H776" stroke="#282331"/>
+<g fill="#282331" font-family="Arial, 'DejaVu Sans', sans-serif">
+<text x="40" y="42" font-size="13" font-weight="700" letter-spacing="2">АТЛАС ИССЛЕДОВАНИЙ</text>
+<text x="776" y="42" text-anchor="end" font-size="13" letter-spacing="1">ВЫПУСК / 2026</text>
+<g font-weight="900" letter-spacing="-5"><text x="34" y="184" font-size="110">FORMAL</text><text x="36" y="280" font-size="82" letter-spacing="-4">MATHEMATICS</text></g>
+<rect x="40" y="314" width="364" height="42" fill="#d5f466"/>
+<text x="57" y="342" font-size="19" font-weight="700" letter-spacing="1">ДОКАЗАТЕЛЬСТВА × ИИ</text>
+<text x="40" y="393" font-size="17">Статьи. Системы. Библиотеки. Результаты.</text>
+<text x="40" y="467" font-size="16" font-weight="700">64 КАРТОЧКИ</text><text x="245" y="467" font-size="16" font-weight="700">16 БЕНЧМАРКОВ</text><text x="776" y="467" text-anchor="end" font-size="16">2019–2026</text>
+</g>
+<g stroke="#e6dffb" fill="none" stroke-width="2"><path d="M864 148H954M1004 148H1152M884 268H1128M936 192V244M1080 192V244M1008 310V352"/><path d="M884 268L864 148M1128 268L1152 148" opacity=".35"/></g>
+<g fill="#f7f5ef" font-family="Georgia, 'DejaVu Serif', serif" font-size="27" font-style="italic" text-anchor="middle"><text x="908" y="132">Γ ⊢ p</text><text x="1080" y="132">Γ ⊢ q</text><text x="1008" y="300">Γ ⊢ p ∧ q</text></g>
+<circle cx="1008" cy="385" r="37" fill="#d5f466"/>
+<text x="1008" y="396" text-anchor="middle" fill="#282331" font-family="Georgia, serif" font-size="37">⊢</text>
+<text x="1008" y="46" text-anchor="middle" fill="#f7f5ef" font-family="Arial, sans-serif" font-size="12" letter-spacing="3">FROM IDEA TO PROOF</text>
+<text x="1008" y="467" text-anchor="middle" fill="#f7f5ef" font-family="Arial, sans-serif" font-size="13" letter-spacing="1">ПОИСК / ФОРМАЛИЗАЦИЯ / ПРОВЕРКА</text>
+</svg>
