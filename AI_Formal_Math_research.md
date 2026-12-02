@@ -1,6 +1,6 @@
 <a name="top"></a>
 
-![Formal Mathematics — атлас исследований](src/AI_Formal_Math_research/cover.svg)
+[![Formal Mathematics — открыть карту тем](src/AI_Formal_Math_research/cover.svg)](#atlas)
 
 # Формальная математика и ИИ · Атлас исследований
 
@@ -47,7 +47,28 @@
 
 ## Карта каталога
 
-![Восемь разделов: методы, модели, автоформализация, качество, обзоры, другие среды, новые работы, задачи тысячелетия](src/AI_Formal_Math_research/map.svg)
+Нажмите на карточку, чтобы перейти к разделу. Вся площадь каждой карточки — ссылка.
+
+
+<p>
+<a href="#foundations" title="Открыть: Истоки и методы"><img src="src/AI_Formal_Math_research/topics/foundations.svg" width="49%" alt="Истоки и методы — открыть раздел"></a>
+<a href="#models" title="Открыть: Модели и агенты"><img src="src/AI_Formal_Math_research/topics/models.svg" width="49%" alt="Модели и агенты — открыть раздел"></a>
+</p>
+
+<p>
+<a href="#autoformalization" title="Открыть: Автоформализация"><img src="src/AI_Formal_Math_research/topics/autoformalization.svg" width="49%" alt="Автоформализация — открыть раздел"></a>
+<a href="#quality" title="Открыть: Качество и инженерия"><img src="src/AI_Formal_Math_research/topics/quality.svg" width="49%" alt="Качество и инженерия — открыть раздел"></a>
+</p>
+
+<p>
+<a href="#surveys" title="Открыть: Обзоры области"><img src="src/AI_Formal_Math_research/topics/surveys.svg" width="49%" alt="Обзоры области — открыть раздел"></a>
+<a href="#beyond-lean" title="Открыть: За пределами Lean"><img src="src/AI_Formal_Math_research/topics/beyond-lean.svg" width="49%" alt="За пределами Lean — открыть раздел"></a>
+</p>
+
+<p>
+<a href="#latest" title="Открыть: Новые работы 2026"><img src="src/AI_Formal_Math_research/topics/latest.svg" width="49%" alt="Новые работы 2026 — открыть раздел"></a>
+<a href="#millennium-papers" title="Открыть: Навье—Стокс и Риман"><img src="src/AI_Formal_Math_research/topics/millennium-papers.svg" width="49%" alt="Навье—Стокс и Риман — открыть раздел"></a>
+</p>
 
 <details>
 <summary><strong>Открыть ссылки на восемь тем</strong></summary>
@@ -71,6 +92,8 @@
 
 ## 01 · Что изменилось к декабрю 2026
 
+[Карта тем](#atlas) · [Навигация](#top)
+
 **От отдельной тактики — к проекту.** [Numina-Lean-Agent](#f16), [Goedel-Architect](#f18), [OpenProver](#f21), [FormalFlow](#f27) и [Paper2Lean](#f26) работают с файлами, dependency graphs, промежуточными леммами и исправлениями. Успех принадлежит всему workflow, включая модель, инструменты и бюджет.
 
 **От solve rate — к проверке смысла.** [Faults in Our Formal Benchmarking](#f30), [LeanReviewBench](#f31) и [Safe Autoformalization](#f29) показывают разные стороны specification gap. Lean проверяет, что доказана формальная теорема; перевод исходной математической задачи требует отдельного обоснования.
@@ -87,6 +110,8 @@
 
 ## 02 · Найти материал по задаче
 
+[Карта тем](#atlas) · [Навигация](#top)
+
 - **Разобрать задачи тысячелетия:** [Навье—Стокс: введение и статус](#navier-stokes), [Риман: введение и статус](#riemann), [карточки F57–F64](#millennium-papers).
 - **Найти свежие методы и данные:** [F45–F56](#latest), в том числе [daVinci-Prover](#f49), [AutoformBench](#f45), [Lea](#f47).
 - **Понять область:** [F39](#f39), затем [F37](#f37) и [F38](#f38); для терминов и логической основы — [учебные материалы](#learn).
@@ -101,6 +126,8 @@
 
 ## 03 · Исследования и системы
 
+[Карта тем](#atlas) · [Навигация](#top)
+
 Номера **F01–F64** постоянны. Новые карточки F45–F64 добавлены отдельными тематическими подборками; прежние номера сохранены. Год — год первой работы или релиза; обновления версий отмечены отдельно. Карточка описывает вклад и условия результата, а не место в общем рейтинге.
 
 <a name="foundations"></a>
@@ -114,7 +141,7 @@
 <details>
 <summary><strong>F01 · GPT-f</strong> · 2020</summary>
 
-**Generative Language Modeling for Automated Theorem Proving**
+**[Generative Language Modeling for Automated Theorem Proving](https://arxiv.org/abs/2009.03393v1)**
 
 **Источник и охват:** [2009.03393v1](https://arxiv.org/abs/2009.03393v1) · Паспорт.
 
@@ -129,7 +156,7 @@
 <details>
 <summary><strong>F02 · HyperTree Proof Search</strong> · 2022</summary>
 
-**HyperTree Proof Search for Neural Theorem Proving**
+**[HyperTree Proof Search for Neural Theorem Proving](https://arxiv.org/abs/2205.11491v1)**
 
 **Источник и охват:** [2205.11491v1](https://arxiv.org/abs/2205.11491v1) · Паспорт.
 
@@ -144,7 +171,7 @@
 <details>
 <summary><strong>F03 · Draft, Sketch, and Prove</strong> · 2022</summary>
 
-**Draft, Sketch, and Prove: Guiding Formal Theorem Provers with Informal Proofs**
+**[Draft, Sketch, and Prove: Guiding Formal Theorem Provers with Informal Proofs](https://arxiv.org/abs/2210.12283v3)**
 
 **Источник и охват:** [2210.12283v3](https://arxiv.org/abs/2210.12283v3) · Паспорт.
 
@@ -159,7 +186,7 @@
 <details>
 <summary><strong>F04 · LeanDojo / ReProver</strong> · 2023</summary>
 
-**LeanDojo: Theorem Proving with Retrieval-Augmented Language Models**
+**[LeanDojo: Theorem Proving with Retrieval-Augmented Language Models](https://arxiv.org/abs/2306.15626v2)**
 
 **Источник и охват:** [2306.15626v2](https://arxiv.org/abs/2306.15626v2) · Паспорт.
 
@@ -174,7 +201,7 @@
 <details>
 <summary><strong>F05 · Baldur</strong> · 2023</summary>
 
-**Baldur: Whole-Proof Generation and Repair with Large Language Models**
+**[Baldur: Whole-Proof Generation and Repair with Large Language Models](https://arxiv.org/abs/2303.04910v2)**
 
 **Источник и охват:** [2303.04910v2](https://arxiv.org/abs/2303.04910v2) · Паспорт.
 
@@ -189,7 +216,7 @@
 <details>
 <summary><strong>F06 · Llemma</strong> · 2023</summary>
 
-**Llemma: An Open Language Model For Mathematics**
+**[Llemma: An Open Language Model For Mathematics](https://arxiv.org/abs/2310.10631v3)**
 
 **Источник и охват:** [2310.10631v3](https://arxiv.org/abs/2310.10631v3) · Паспорт.
 
@@ -204,7 +231,7 @@
 <details>
 <summary><strong>F07 · AlphaGeometry / AlphaGeometry2</strong> · 2024</summary>
 
-**Solving olympiad geometry without human demonstrations; Gold-medalist Performance in Solving Olympiad Geometry with AlphaGeometry2**
+**[Solving olympiad geometry without human demonstrations; Gold-medalist Performance in Solving Olympiad Geometry with AlphaGeometry2](https://github.com/google-deepmind/alphageometry)**
 
 **Источник и охват:** [alphageometry](https://github.com/google-deepmind/alphageometry) · Официальный проект.
 
@@ -219,7 +246,7 @@
 <details>
 <summary><strong>F08 · AlphaProof</strong> · 2024</summary>
 
-**AlphaProof: olympiad-level formal mathematical reasoning**
+**[AlphaProof: olympiad-level formal mathematical reasoning](https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/)**
 
 **Источник и охват:** [Официальный отчёт](https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/) · Официальный отчёт.
 
@@ -240,7 +267,7 @@
 <details>
 <summary><strong>F09 · Kimina-Prover Preview</strong> · 2025</summary>
 
-**Kimina-Prover Preview: Towards Large Formal Reasoning Models with Reinforcement Learning**
+**[Kimina-Prover Preview: Towards Large Formal Reasoning Models with Reinforcement Learning](https://arxiv.org/abs/2504.11354v1)**
 
 **Источник и охват:** [2504.11354v1](https://arxiv.org/abs/2504.11354v1) · Паспорт.
 
@@ -255,7 +282,7 @@
 <details>
 <summary><strong>F10 · DeepSeek-Prover-V2</strong> · 2025</summary>
 
-**DeepSeek-Prover-V2: Advancing Formal Mathematical Reasoning via Reinforcement Learning for Subgoal Decomposition**
+**[DeepSeek-Prover-V2: Advancing Formal Mathematical Reasoning via Reinforcement Learning for Subgoal Decomposition](https://arxiv.org/abs/2504.21801v2)**
 
 **Источник и охват:** [2504.21801v2](https://arxiv.org/abs/2504.21801v2) · Паспорт.
 
@@ -270,7 +297,7 @@
 <details>
 <summary><strong>F11 · Goedel-Prover-V2</strong> · 2025</summary>
 
-**Goedel-Prover-V2: Scaling Formal Theorem Proving with Scaffolded Data Synthesis and Self-Correction**
+**[Goedel-Prover-V2: Scaling Formal Theorem Proving with Scaffolded Data Synthesis and Self-Correction](https://arxiv.org/abs/2508.03613v1)**
 
 **Источник и охват:** [2508.03613v1](https://arxiv.org/abs/2508.03613v1) · Паспорт.
 
@@ -285,7 +312,7 @@
 <details>
 <summary><strong>F12 · Seed-Prover</strong> · 2025</summary>
 
-**Seed-Prover: Deep and Broad Reasoning for Automated Theorem Proving**
+**[Seed-Prover: Deep and Broad Reasoning for Automated Theorem Proving](https://arxiv.org/abs/2507.23726v2)**
 
 **Источник и охват:** [2507.23726v2](https://arxiv.org/abs/2507.23726v2) · Паспорт.
 
@@ -300,7 +327,7 @@
 <details>
 <summary><strong>F13 · Aristotle</strong> · 2025</summary>
 
-**Aristotle: IMO-level Automated Theorem Proving**
+**[Aristotle: IMO-level Automated Theorem Proving](https://arxiv.org/abs/2510.01346v2)**
 
 **Источник и охват:** [2510.01346v2](https://arxiv.org/abs/2510.01346v2) · Паспорт.
 
@@ -315,7 +342,7 @@
 <details>
 <summary><strong>F14 · Hilbert</strong> · 2025</summary>
 
-**Hilbert: Recursively Building Formal Proofs with Informal Reasoning**
+**[Hilbert: Recursively Building Formal Proofs with Informal Reasoning](https://arxiv.org/abs/2509.22819v2)**
 
 **Источник и охват:** [2509.22819v2](https://arxiv.org/abs/2509.22819v2) · Паспорт.
 
@@ -330,7 +357,7 @@
 <details>
 <summary><strong>F15 · Seed-Prover 1.5</strong> · 2025</summary>
 
-**Seed-Prover 1.5: Mastering Undergraduate-Level Theorem Proving via Learning from Experience**
+**[Seed-Prover 1.5: Mastering Undergraduate-Level Theorem Proving via Learning from Experience](https://arxiv.org/abs/2512.17260v1)**
 
 **Источник и охват:** [2512.17260v1](https://arxiv.org/abs/2512.17260v1) · Паспорт.
 
@@ -345,7 +372,7 @@
 <details>
 <summary><strong>F16 · Numina-Lean-Agent</strong> · 2026</summary>
 
-**Numina-Lean-Agent: An Open and General Agentic Reasoning System for Formal Mathematics**
+**[Numina-Lean-Agent: An Open and General Agentic Reasoning System for Formal Mathematics](https://arxiv.org/html/2601.14027v1)**
 
 **Источник и охват:** [2601.14027v1](https://arxiv.org/html/2601.14027v1) · Паспорт и страница кода.
 
@@ -360,7 +387,7 @@
 <details>
 <summary><strong>F17 · LongCat-Flash-Prover</strong> · 2026</summary>
 
-**LongCat-Flash-Prover: Advancing Native Formal Reasoning via Agentic Tool-Integrated Reinforcement Learning**
+**[LongCat-Flash-Prover: Advancing Native Formal Reasoning via Agentic Tool-Integrated Reinforcement Learning](https://arxiv.org/html/2603.21065v1)**
 
 **Источник и охват:** [2603.21065v1](https://arxiv.org/html/2603.21065v1) · Выборочно: §4, таблица 2.
 
@@ -375,7 +402,7 @@
 <details>
 <summary><strong>F18 · Goedel-Architect</strong> · 2026</summary>
 
-**Goedel-Architect: Streamlining Formal Theorem Proving with Blueprint Generation and Refinement**
+**[Goedel-Architect: Streamlining Formal Theorem Proving with Blueprint Generation and Refinement](https://arxiv.org/html/2606.06468v1)**
 
 **Источник и охват:** [2606.06468v1](https://arxiv.org/html/2606.06468v1) · Выборочно: §2–4 и budgets.
 
@@ -390,7 +417,7 @@
 <details>
 <summary><strong>F19 · Pythagoras-Prover</strong> · 2026</summary>
 
-**Pythagoras-Prover: Advancing Efficient Formal Proving via Augmented Lean Formalisation**
+**[Pythagoras-Prover: Advancing Efficient Formal Proving via Augmented Lean Formalisation](https://arxiv.org/html/2606.12594v1)**
 
 **Источник и охват:** [2606.12594v1](https://arxiv.org/html/2606.12594v1) · Выборочно: experimental results и Appendix C.
 
@@ -405,7 +432,7 @@
 <details>
 <summary><strong>F20 · Leanstral 1.5</strong> · 2026</summary>
 
-**Leanstral 1.5: Proof Abundance for All**
+**[Leanstral 1.5: Proof Abundance for All](https://mistral.ai/news/leanstral-1-5/)**
 
 **Источник и охват:** [Официальный отчёт](https://mistral.ai/news/leanstral-1-5/) · Официальный release: training и evaluation.
 
@@ -420,7 +447,7 @@
 <details>
 <summary><strong>F21 · OpenProver</strong> · 2026</summary>
 
-**OpenProver: Agentic and Interactive Theorem Proving with Lean 4**
+**[OpenProver: Agentic and Interactive Theorem Proving with Lean 4](https://arxiv.org/abs/2607.09217v1)**
 
 **Источник и охват:** [2607.09217v1](https://arxiv.org/abs/2607.09217v1) · Паспорт.
 
@@ -435,7 +462,7 @@
 <details>
 <summary><strong>F22 · AlphaProof Nexus</strong> · 2026</summary>
 
-**Advancing Mathematics Research with AI-Driven Formal Proof Search**
+**[Advancing Mathematics Research with AI-Driven Formal Proof Search](https://arxiv.org/html/2605.22763v2)**
 
 **Источник и охват:** [2605.22763v2](https://arxiv.org/html/2605.22763v2) · Выборочно: постановка, §2–3.
 
@@ -456,7 +483,7 @@
 <details>
 <summary><strong>F23 · StepFun-Formalizer</strong> · 2025</summary>
 
-**StepFun-Formalizer: Unlocking the Autoformalization Potential of LLMs through Knowledge-Reasoning Fusion**
+**[StepFun-Formalizer: Unlocking the Autoformalization Potential of LLMs through Knowledge-Reasoning Fusion](https://arxiv.org/abs/2508.04440v3)**
 
 **Источник и охват:** [2508.04440v3](https://arxiv.org/abs/2508.04440v3) · Паспорт.
 
@@ -471,7 +498,7 @@
 <details>
 <summary><strong>F24 · MathForm</strong> · 2026</summary>
 
-**MathForm: Scaling Mathematical Autoformalization with Knowledge Retrieval and Verification-Guided Refinement**
+**[MathForm: Scaling Mathematical Autoformalization with Knowledge Retrieval and Verification-Guided Refinement](https://arxiv.org/abs/2608.14221v1)**
 
 **Источник и охват:** [2608.14221v1](https://arxiv.org/abs/2608.14221v1) · Паспорт.
 
@@ -486,7 +513,7 @@
 <details>
 <summary><strong>F25 · Theory-Level Autoformalization</strong> · 2026</summary>
 
-**Theory-Level Autoformalization: From Isolated Statements to Unified Formal Knowledge Bases**
+**[Theory-Level Autoformalization: From Isolated Statements to Unified Formal Knowledge Bases](https://arxiv.org/abs/2607.13292v2)**
 
 **Источник и охват:** [2607.13292v2](https://arxiv.org/abs/2607.13292v2) · Паспорт; position paper.
 
@@ -501,7 +528,7 @@
 <details>
 <summary><strong>F26 · Paper2Lean / OptPaper-20</strong> · 2026</summary>
 
-**Paper2Lean: Agentic Autoformalization of Mathematical Research Papers at Scale**
+**[Paper2Lean: Agentic Autoformalization of Mathematical Research Papers at Scale](https://arxiv.org/html/2611.26272v1)**
 
 **Источник и охват:** [2611.26272v1](https://arxiv.org/html/2611.26272v1) · Выборочно: §3–5, semantic evaluation.
 
@@ -516,7 +543,7 @@
 <details>
 <summary><strong>F27 · FormalFlow / LIDT</strong> · 2026</summary>
 
-**Long-horizon autoformalization of a core theorem underlying MIP*=RE**
+**[Long-horizon autoformalization of a core theorem underlying MIP*=RE](https://arxiv.org/html/2609.19814v3)**
 
 **Источник и охват:** [2609.19814](https://arxiv.org/html/2609.19814v3) · Выборочно: результаты, scope и аудит.
 
@@ -531,7 +558,7 @@
 <details>
 <summary><strong>F28 · AutoIP</strong> · 2026</summary>
 
-**Formalizing inverse problems in the age of AI: possibilities, pitfalls, and an invitation**
+**[Formalizing inverse problems in the age of AI: possibilities, pitfalls, and an invitation](https://arxiv.org/abs/2611.06962v1)**
 
 **Источник и охват:** [2611.06962v1](https://arxiv.org/abs/2611.06962v1) · Паспорт; work in progress.
 
@@ -546,7 +573,7 @@
 <details>
 <summary><strong>F29 · Safe Autoformalization</strong> · 2026</summary>
 
-**Safe Autoformalization: Sufficiency and Necessity with Entailment Graphs**
+**[Safe Autoformalization: Sufficiency and Necessity with Entailment Graphs](https://arxiv.org/html/2611.31571v1)**
 
 **Источник и охват:** [2611.31571v1](https://arxiv.org/html/2611.31571v1) · Выборочно: постановка и фрагменты §7.
 
@@ -567,7 +594,7 @@
 <details>
 <summary><strong>F30 · Faults in Our Formal Benchmarking</strong> · 2026</summary>
 
-**Faults in Our Formal Benchmarking: Dataset Defects and Evaluation Failures in Lean Theorem Proving**
+**[Faults in Our Formal Benchmarking: Dataset Defects and Evaluation Failures in Lean Theorem Proving](https://arxiv.org/html/2606.29493v1)**
 
 **Источник и охват:** [2606.29493](https://arxiv.org/html/2606.29493v1) · Паспорт и оглавление классификации ошибок.
 
@@ -582,7 +609,7 @@
 <details>
 <summary><strong>F31 · LeanReviewBench</strong> · 2026</summary>
 
-**LeanReviewBench: Semantic Alignment Review in Mathematical Lean Projects**
+**[LeanReviewBench: Semantic Alignment Review in Mathematical Lean Projects](https://arxiv.org/abs/2611.30361v1)**
 
 **Источник и охват:** [2611.30361v1](https://arxiv.org/abs/2611.30361v1) · Паспорт.
 
@@ -597,7 +624,7 @@
 <details>
 <summary><strong>F32 · LeanSearch v2</strong> · 2026</summary>
 
-**LeanSearch v2: Global Premise Retrieval for Lean 4 Theorem Proving**
+**[LeanSearch v2: Global Premise Retrieval for Lean 4 Theorem Proving](https://arxiv.org/abs/2605.13137v2)**
 
 **Источник и охват:** [2605.13137v2](https://arxiv.org/abs/2605.13137v2) · Паспорт.
 
@@ -612,7 +639,7 @@
 <details>
 <summary><strong>F33 · Lean Finder</strong> · 2025</summary>
 
-**Lean Finder: Semantic Search for Mathlib That Understands User Intents**
+**[Lean Finder: Semantic Search for Mathlib That Understands User Intents](https://arxiv.org/abs/2510.15940v2)**
 
 **Источник и охват:** [2510.15940v2](https://arxiv.org/abs/2510.15940v2) · Паспорт; обновлено 20 февраля 2026.
 
@@ -627,7 +654,7 @@
 <details>
 <summary><strong>F34 · LeanExplore Bench</strong> · 2026</summary>
 
-**LeanExplore Bench: A Benchmark for Lean 4 Declaration Search**
+**[LeanExplore Bench: A Benchmark for Lean 4 Declaration Search](https://arxiv.org/abs/2612.00494v1)**
 
 **Источник и охват:** [2612.00494v1](https://arxiv.org/abs/2612.00494v1) · Паспорт; submitted 30 ноября 2026.
 
@@ -642,7 +669,7 @@
 <details>
 <summary><strong>F35 · Lean proof refactoring agent</strong> · 2026</summary>
 
-**A Self-Hosted, Time-Budgeted Agent for Lean Proof Refactoring with an Open-Weight Model**
+**[A Self-Hosted, Time-Budgeted Agent for Lean Proof Refactoring with an Open-Weight Model](https://arxiv.org/html/2611.41820v1)**
 
 **Источник и охват:** [2611.41820v1](https://arxiv.org/html/2611.41820v1) · Выборочно: budget accounting и submitted run.
 
@@ -657,7 +684,7 @@
 <details>
 <summary><strong>F36 · TorchLean</strong> · 2026</summary>
 
-**TorchLean: Formalizing Neural Networks in Lean**
+**[TorchLean: Formalizing Neural Networks in Lean](https://arxiv.org/abs/2602.22631v2)**
 
 **Источник и охват:** [2602.22631v2](https://arxiv.org/abs/2602.22631v2) · Паспорт.
 
@@ -678,7 +705,7 @@
 <details>
 <summary><strong>F37 · Survey: Deep Learning for Theorem Proving</strong> · 2024</summary>
 
-**A Survey on Deep Learning for Theorem Proving**
+**[A Survey on Deep Learning for Theorem Proving](https://arxiv.org/abs/2404.09939v3)**
 
 **Источник и охват:** [2404.09939v3](https://arxiv.org/abs/2404.09939v3) · Паспорт обзора.
 
@@ -693,7 +720,7 @@
 <details>
 <summary><strong>F38 · Survey: Autoformalization</strong> · 2025</summary>
 
-**Autoformalization in the Era of Large Language Models: A Survey**
+**[Autoformalization in the Era of Large Language Models: A Survey](https://arxiv.org/abs/2505.23486v2)**
 
 **Источник и охват:** [2505.23486v2](https://arxiv.org/abs/2505.23486v2) · Паспорт обзора.
 
@@ -708,7 +735,7 @@
 <details>
 <summary><strong>F39 · Survey: From Solvers to Research</strong> · 2026</summary>
 
-**From Solvers to Research: LLM-Driven Formal Mathematics at the Research Frontier**
+**[From Solvers to Research: LLM-Driven Formal Mathematics at the Research Frontier](https://arxiv.org/html/2607.07779v4)**
 
 **Источник и охват:** [2607.07779v4](https://arxiv.org/html/2607.07779v4) · Выборочно: abstract и оглавление.
 
@@ -723,7 +750,7 @@
 <details>
 <summary><strong>F40 · Common Framework for Autoformalization</strong> · 2025</summary>
 
-**Towards a Common Framework for Autoformalization**
+**[Towards a Common Framework for Autoformalization](https://arxiv.org/abs/2509.09810v3)**
 
 **Источник и охват:** [2509.09810v3](https://arxiv.org/abs/2509.09810v3) · Паспорт обзора.
 
@@ -744,7 +771,7 @@
 <details>
 <summary><strong>F41 · CoqGym / ASTactic</strong> · 2019</summary>
 
-**Learning to Prove Theorems via Interacting with Proof Assistants**
+**[Learning to Prove Theorems via Interacting with Proof Assistants](https://arxiv.org/abs/1905.09381v1)**
 
 **Источник и охват:** [Первичная публикация](https://arxiv.org/abs/1905.09381v1) · Паспорт.
 
@@ -759,7 +786,7 @@
 <details>
 <summary><strong>F42 · Tactician</strong> · 2020</summary>
 
-**The Tactician (extended version): A Seamless, Interactive Tactic Learner and Prover for Coq**
+**[The Tactician (extended version): A Seamless, Interactive Tactic Learner and Prover for Coq](https://arxiv.org/abs/2008.00120v1)**
 
 **Источник и охват:** [Первичная публикация](https://arxiv.org/abs/2008.00120v1) · Паспорт.
 
@@ -774,7 +801,7 @@
 <details>
 <summary><strong>F43 · Graph2Tac</strong> · 2024</summary>
 
-**Graph2Tac: Online Representation Learning of Formal Math Concepts**
+**[Graph2Tac: Online Representation Learning of Formal Math Concepts](https://proceedings.mlr.press/v235/blaauwbroek24a.html)**
 
 **Источник и охват:** [Первичная публикация](https://proceedings.mlr.press/v235/blaauwbroek24a.html) · Паспорт.
 
@@ -789,7 +816,7 @@
 <details>
 <summary><strong>F44 · HOList</strong> · 2019</summary>
 
-**HOList: An Environment for Machine Learning of Higher-Order Theorem Proving**
+**[HOList: An Environment for Machine Learning of Higher-Order Theorem Proving](https://arxiv.org/abs/1904.03241v3)**
 
 **Источник и охват:** [Первичная публикация](https://arxiv.org/abs/1904.03241v3) · Паспорт.
 
@@ -812,7 +839,7 @@
 <details>
 <summary><strong>F45 · AutoformBench</strong> · 2026</summary>
 
-**AutoformBench: A Lean Formalization Benchmark for Advanced Mathematics**
+**[AutoformBench: A Lean Formalization Benchmark for Advanced Mathematics](https://arxiv.org/html/2611.33165v1)**
 
 **Авторы:** Charles Arnal, Ahmad Rammal и соавторы. **Версия / релиз:** arXiv v1.
 
@@ -831,7 +858,7 @@
 <details>
 <summary><strong>F46 · AnnalsChallenge</strong> · 2026</summary>
 
-**A dataset of formalised theorem statements from the Annals of Mathematics**
+**[A dataset of formalised theorem statements from the Annals of Mathematics](https://arxiv.org/html/2610.18301v1)**
 
 **Авторы:** Thomas Browning, Katerina Hristova и соавторы. **Версия / релиз:** v1 · 13 октября.
 
@@ -850,7 +877,7 @@
 <details>
 <summary><strong>F47 · Lea · математик управляет процессом</strong> · 2026</summary>
 
-**Lea: An Agent Backbone for Mathematician-Controlled Formalization in Lean**
+**[Lea: An Agent Backbone for Mathematician-Controlled Formalization in Lean](https://arxiv.org/html/2611.08849v1)**
 
 **Авторы:** Shaswat Patel, Daniel Aarao Reis Arturi, Kevin Gomez и соавторы. **Версия / релиз:** v1 · 6 ноября.
 
@@ -869,7 +896,7 @@
 <details>
 <summary><strong>F48 · LeanMarathon</strong> · 2026</summary>
 
-**LeanMarathon: Toward Reliable AI Co-Mathematicians through Long-Horizon Lean Autoformalization**
+**[LeanMarathon: Toward Reliable AI Co-Mathematicians through Long-Horizon Lean Autoformalization](https://arxiv.org/html/2606.05400v1)**
 
 **Авторы:** Yuanhe Zhang, Yuekai Sun, Taiji Suzuki, Jason D. Lee, Fanghui Liu. **Версия / релиз:** v1 · 3 июня.
 
@@ -888,7 +915,7 @@
 <details>
 <summary><strong>F49 · daVinci-Prover</strong> · 2026</summary>
 
-**daVinci-Prover: Agent-Native Mid-Training for Formal Theorem Proving**
+**[daVinci-Prover: Agent-Native Mid-Training for Formal Theorem Proving](https://arxiv.org/html/2611.16433v1)**
 
 **Авторы:** Wenhong Zhu, Xuefeng Li и соавторы. **Версия / релиз:** v1 · 12 ноября.
 
@@ -907,7 +934,7 @@
 <details>
 <summary><strong>F50 · mini-Lean-agent</strong> · 2026</summary>
 
-**Do Theorem Provers Need Theorem-Proving Agents? mini-Lean-agent: A Coding-Agent Baseline for Lean**
+**[Do Theorem Provers Need Theorem-Proving Agents? mini-Lean-agent: A Coding-Agent Baseline for Lean](https://arxiv.org/html/2610.17331v1)**
 
 **Авторы:** Tomas Ortega, Simon Park, Ayush Khaitan и соавторы. **Версия / релиз:** v1 · 12 октября.
 
@@ -926,7 +953,7 @@
 <details>
 <summary><strong>F51 · EasyProver / Aegis</strong> · 2026</summary>
 
-**Scaling Lean Theorem Proving for Real-World Code Verification**
+**[Scaling Lean Theorem Proving for Real-World Code Verification](https://arxiv.org/html/2610.38174v1)**
 
 **Авторы:** Debargha Ganguly, Divya Raghunathan и соавторы. **Версия / релиз:** v1 · 28 октября.
 
@@ -945,7 +972,7 @@
 <details>
 <summary><strong>F52 · FLMF · проверять смысл перевода</strong> · 2026</summary>
 
-**Beyond LLM Judge: Mechanical Verification for Agentic Autoformalization**
+**[Beyond LLM Judge: Mechanical Verification for Agentic Autoformalization](https://arxiv.org/html/2610.20573v2)**
 
 **Авторы:** Anna Mei, Michael R. Douglas. **Версия / релиз:** v2 · 21 октября.
 
@@ -964,7 +991,7 @@
 <details>
 <summary><strong>F53 · Maestro</strong> · 2026</summary>
 
-**Maestro: Agentic Formal Proof Development by Coordination**
+**[Maestro: Agentic Formal Proof Development by Coordination](https://arxiv.org/html/2610.25920v2)**
 
 **Авторы:** Haoyu Li, Zeren Shui, Yuhao Zhang и соавторы. **Версия / релиз:** v2 · 27 октября.
 
@@ -983,7 +1010,7 @@
 <details>
 <summary><strong>F54 · IneqAgent</strong> · 2026</summary>
 
-**IneqAgent: Agentic Inequality Proving in Lean with Symbolic Computation**
+**[IneqAgent: Agentic Inequality Proving in Lean with Symbolic Computation](https://arxiv.org/html/2610.20681v1)**
 
 **Авторы:** Gaolei He, Jinhui Li, Ruobing Zuo, Xia Zeng, Zhengfeng Yang. **Версия / релиз:** v1 · 14 октября.
 
@@ -1002,7 +1029,7 @@
 <details>
 <summary><strong>F55 · LeanPRM</strong> · 2026</summary>
 
-**LeanPRM: Lean-Grounded Process Supervision for Natural Language Proof Verification**
+**[LeanPRM: Lean-Grounded Process Supervision for Natural Language Proof Verification](https://arxiv.org/html/2610.17697v1)**
 
 **Авторы:** Rodney Lafuente-Mercado, Salman Rahman и соавторы. **Версия / релиз:** v1 · 13 октября.
 
@@ -1021,7 +1048,7 @@
 <details>
 <summary><strong>F56 · Cost–quality routing</strong> · 2026</summary>
 
-**Optimizing the Cost-Quality Tradeoff of Agentic Theorem Provers in Lean**
+**[Optimizing the Cost-Quality Tradeoff of Agentic Theorem Provers in Lean](https://arxiv.org/html/2606.04883v4)**
 
 **Авторы:** Kári Rögnvaldsson, Chenhao Sun, Jasper Dekoninck, Martin Vechev. **Версия / релиз:** v4 · 26 ноября.
 
@@ -1048,7 +1075,7 @@
 <details>
 <summary><strong>F57 · Навье—Стокс · forced blow-up</strong> · 2026</summary>
 
-**On the Navier–Stokes Millennium Prize Problem**
+**[On the Navier–Stokes Millennium Prize Problem](https://openai.com/index/navier-stokes-solution/)**
 
 **Авторы:** OpenAI. **Версия / релиз:** 8 сентября.
 
@@ -1067,7 +1094,7 @@
 <details>
 <summary><strong>F58 · Навье—Стокс · lost in translation</strong> · 2026</summary>
 
-**Navier-Stokes lost in translation: Why Lean verification of AI autoformalisation does not guarantee correct natural language proofs**
+**[Navier-Stokes lost in translation: Why Lean verification of AI autoformalisation does not guarantee correct natural language proofs](https://arxiv.org/html/2610.08144v1)**
 
 **Авторы:** Alexander Bastounis, Fabian Circelli, Anders C. Hansen. **Версия / релиз:** v1 · 6 октября.
 
@@ -1086,7 +1113,7 @@
 <details>
 <summary><strong>F59 · Навье—Стокс · unforced claim</strong> · 2026</summary>
 
-**Finite-time blow-up for the Navier–Stokes equations**
+**[Finite-time blow-up for the Navier–Stokes equations](https://github.com/tristanbuckmaster/navier-stokes)**
 
 **Авторы:** Levent Alpöge, Tristan Buckmaster. **Версия / релиз:** manuscript от 20 ноября; README проверен 2 декабря.
 
@@ -1105,7 +1132,7 @@
 <details>
 <summary><strong>F60 · Навье—Стокс · граница по forcing</strong> · 2026</summary>
 
-**Regularity of asymptotically axisymmetric solutions to the 3D Navier-Stokes equations with analytic forcing**
+**[Regularity of asymptotically axisymmetric solutions to the 3D Navier-Stokes equations with analytic forcing](https://arxiv.org/html/2609.20803v2)**
 
 **Авторы:** Peter Constantin, Mihaela Ignatova, Vlad Vicol. **Версия / релиз:** v2 · 29 сентября.
 
@@ -1124,7 +1151,7 @@
 <details>
 <summary><strong>F61 · Риман · оригинальная формализация и аудит</strong> · 2026</summary>
 
-**Verification files for the Lean proof of the Riemann Hypothesis**
+**[Verification files for the Lean proof of the Riemann Hypothesis](https://math.mit.edu/~drew/grh/)**
 
 **Авторы:** Andrew V. Sutherland; исходный proof — Levent Alpöge с Claude. **Версия / релиз:** proof 20 ноября; журнал обновлён 27 ноября.
 
@@ -1143,7 +1170,7 @@
 <details>
 <summary><strong>F62 · Риман · короткая версия</strong> · 2026</summary>
 
-**GRH for Dirichlet L-functions, in Lean 4**
+**[GRH for Dirichlet L-functions, in Lean 4](https://github.com/lsernau/grh-lean)**
 
 **Авторы:** Luke Sernau, коллеги Anthropic и Claude. **Версия / релиз:** 25 ноября · commit 72fead10.
 
@@ -1162,7 +1189,7 @@
 <details>
 <summary><strong>F63 · Риман / Dirichlet GRH · письменное доказательство</strong> · 2026</summary>
 
-**On a complete written proof of the Generalized Riemann Hypothesis for Dirichlet L-Functions**
+**[On a complete written proof of the Generalized Riemann Hypothesis for Dirichlet L-Functions](https://arxiv.org/abs/2611.38136v2)**
 
 **Авторы:** Baiying Liu. **Версия / релиз:** v2 · 1 декабря; v1 · 27 ноября.
 
@@ -1181,7 +1208,7 @@
 <details>
 <summary><strong>F64 · Риман · учебные реконструкции</strong> · 2026</summary>
 
-**Alpöge/Claude proof of the Generalized Riemann Hypothesis**
+**[Alpöge/Claude proof of the Generalized Riemann Hypothesis](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/)**
 
 **Авторы:** Michael Rubinstein, с помощью Claude, Codex и Gemini. **Версия / релиз:** outline v1.5 · 27 ноября; guide v2 · 22 ноября.
 
@@ -1200,6 +1227,8 @@
 <a name="benchmarks"></a>
 
 ## 04 · Бенчмарки и данные
+
+[Карта тем](#atlas) · [Навигация](#top)
 
 ### Задачи для доказчиков
 
@@ -1281,6 +1310,8 @@
 
 ## 05 · Системы и математические библиотеки
 
+[Карта тем](#atlas) · [Навигация](#top)
+
 ### Lean 4
 
 **[Lean](https://lean-lang.org/)** — proof assistant и язык программирования на dependent type theory. Elaboration, tactics и внешние модели строят proof terms; kernel проверяет их тип. Mathlib — отдельная библиотека, а не сам kernel.
@@ -1320,6 +1351,8 @@
 <a name="tools"></a>
 
 ## 06 · Инструменты и проверка артефактов
+
+[Карта тем](#atlas) · [Навигация](#top)
 
 ### Взаимодействие модели с Lean
 
@@ -1363,6 +1396,8 @@
 <a name="projects"></a>
 
 ## 07 · Крупные формализации и research artifacts
+
+[Карта тем](#atlas) · [Навигация](#top)
 
 Здесь различаются **формализация известного результата**, **новая исследовательская теорема** и **коллекция outputs разного статуса**. Число строк — масштаб инженерного артефакта, а не мера математической глубины.
 
@@ -1489,6 +1524,8 @@ README закрепляет Lean 4.33.1 и описывает axiom audit, Compa
 
 ## 08 · Как читать результаты без ложных сравнений
 
+[Карта тем](#atlas) · [Навигация](#top)
+
 **Statement fidelity.** Какие mathematical objects, domains, quantifiers и side conditions формализованы? Не была ли нужная лемма подменена гипотезой? Проверка `P → P` не закрывает задачу доказать P. Для autoformalization это самостоятельная задача, хорошо видимая в [Paper2Lean](#f26) и [LeanReviewBench](#f31).
 
 **Kernel validity и axioms.** `sorry`/`admit` и добавленные axioms могут сделать файл успешно собираемым, не давая требуемого доказательства. `#print axioms` — полезный сигнал, но для недоверенного agent-generated проекта важны также trusted challenge, определения и проверка proof export. `native_decide` может менять trusted computing base; его допустимость задаётся протоколом. [Comparator](https://github.com/leanprover/comparator), [F30](#f30).
@@ -1508,6 +1545,8 @@ README закрепляет Lean 4.33.1 и описывает axiom audit, Compa
 <a name="learn"></a>
 
 ## 09 · Учебные материалы и экосистема
+
+[Карта тем](#atlas) · [Навигация](#top)
 
 - **[Mathematics in Lean](https://leanprover-community.github.io/mathematics_in_lean/)** — вход для математиков: от базовых доказательств до topology, calculus и measure theory.
 - **[Theorem Proving in Lean 4](https://leanprover.github.io/theorem_proving_in_lean4/)** — dependent types, tactics, inductive constructions, axioms и computation.
@@ -1543,6 +1582,8 @@ README закрепляет Lean 4.33.1 и описывает axiom audit, Compa
 <a name="sources"></a>
 
 ## 10 · Источники и границы проверки
+
+[Карта тем](#atlas) · [Навигация](#top)
 
 Каждая карточка F01–F64 содержит ссылку на первичный источник. У benchmark, библиотеки и инструмента ссылка ведёт на статью, авторскую страницу или официальный repository. Реестр исследовательских карточек хранит название, год, URL, scope чтения и дату проверки. Название «официальный» указывает на происхождение сообщения, а не на независимое воспроизведение его выводов.
 

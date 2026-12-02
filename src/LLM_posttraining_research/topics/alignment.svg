@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="202" viewBox="0 0 680 202" role="img" aria-labelledby="title desc">
+<title id="title">SFT, предпочтения и адаптация</title><desc id="desc">Открыть раздел. Инструкции, feedback, многоэтапные pipelines.</desc>
+<rect x="1" y="1" width="678" height="200" rx="12" fill="#f2eedf" stroke="#c6c1af" stroke-width="2"/>
+<rect x="1" y="1" width="7" height="200" rx="3" fill="#59644a"/>
+<g font-family="Arial,DejaVu Sans,sans-serif"><text x="30" y="36" font-size="14" letter-spacing="1.7" fill="#59644a">01 / 15 РАБОТ</text>
+<text x="30" y="79" font-size="27" font-weight="700" fill="#252620">SFT, предпочтения и адаптация</text>
+<text x="30" y="115" font-size="17" fill="#5a5a4f">Инструкции, feedback, многоэтапные pipelines</text>
+<text x="30" y="145" font-size="16" fill="#5a5a4f">InstructGPT · DPO · Tülu 3</text>
+<text x="30" y="179" font-size="12" letter-spacing="2" fill="#59644a">ОТКРЫТЬ РАЗДЕЛ</text></g></svg>

@@ -36,11 +36,12 @@
     "full_text_available": true,
     "text_sha256": "26f315b7fbb9e36afd3ba504f1257877fb789ec11d7b979990f8fd3bbd8234eb",
     "reading_status": "selective",
-    "review_date": null,
+    "review_date": "2026-12-02",
     "bibliographic_date": "7 июля 2021",
     "authors_short": "Chen et al",
     "category": "data-papers",
-    "paper_type": "research"
+    "paper_type": "research",
+    "review_sections": "§2.1–2.2; фрагмент приложения A об estimator pass@k"
   },
   {
     "paper_id": "P04",
@@ -50,11 +51,12 @@
     "full_text_available": true,
     "text_sha256": "85fb323090ec35f822142d944c9ad7f869cc6b0ab26d267da1528186a9a563c4",
     "reading_status": "selective",
-    "review_date": null,
+    "review_date": "2026-12-02",
     "bibliographic_date": "4 марта 2022",
     "authors_short": "Ouyang et al",
     "category": "alignment",
-    "paper_type": "research"
+    "paper_type": "research",
+    "review_sections": "Figure 1; введение и §4.1; §5.3; C.4 и E.6/E.11 о PPO-ptx и регрессиях"
   },
   {
     "paper_id": "P05",

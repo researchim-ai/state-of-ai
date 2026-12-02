@@ -1,14 +1,16 @@
 <a name="top"></a>
 
-![Post-training LLMs — сборник статей](src/LLM_posttraining_research/cover.svg)
+[![Post-training LLMs — открыть карту тем](src/LLM_posttraining_research/cover.svg)](#atlas)
 
 # Post-training LLMs · Атлас статей
 
-**90 работ · 9 обзоров · 7 тем · обновлено 1 декабря 2026**
+**90 работ · 9 обзоров · 7 тем · 117 ресурсов для обучения и оценки · обновлено 2 декабря 2026**
+
+Предшествующий этап разобран в [сборнике о предобучении и архитектурах](LLM_pretraining_architectures_research.md).
 
 Сборник исследований о том, как языковые модели учатся после предобучения. Для каждой работы важны метод, условия сравнения, результаты и границы вывода. Номера **P01–P90** постоянны; расположение определяется темой, а не датой добавления.
 
-[Темы](#atlas) · [Обзоры](#surveys) · [Связанное чтение](#reader-start) · [Обозначения](#evidence) · [Каталог](#catalog) · [Понятия и формулы](src/LLM_posttraining_research/reference.md) · [Источники](#references)
+[Темы](#atlas) · [Обзоры](#surveys) · [Связанное чтение](#reader-start) · [Обозначения](#evidence) · [Каталог](#catalog) · [Среды и датасеты](#training-resources) · [Понятия и формулы](src/LLM_posttraining_research/reference.md) · [Источники](#references)
 
 > [!IMPORTANT]
 > **Проверка источников не завершена:** основной текст и текст приложений прочитаны у 34 работ; 46 — выборочно, 10 — по аннотации. У части работ изображения ещё не проверены; точный охват указан в карточках и [журнале](src/LLM_posttraining_research/reading-log.md). Эксперименты не воспроизводились.
@@ -17,17 +19,49 @@
 
 ## Карта тем
 
-![Карта семи тем post-training](src/LLM_posttraining_research/map.svg)
+Вся площадь каждой плитки — ссылка: нажмите на тему, чтобы перейти к её статьям. Седьмая тема посвящена данным и оценке; восьмая плитка открывает подборки связанных работ.
+
+<p>
+<a href="#alignment" title="Открыть: SFT, предпочтения и адаптация"><img src="src/LLM_posttraining_research/topics/alignment.svg" width="49%" alt="SFT, предпочтения и адаптация — открыть раздел"></a>
+<a href="#optimization" title="Открыть: Алгоритмы RL и устойчивость"><img src="src/LLM_posttraining_research/topics/optimization.svg" width="49%" alt="Алгоритмы RL и устойчивость — открыть раздел"></a>
+</p>
+
+<p>
+<a href="#generalization" title="Открыть: Обобщение и границы возможностей"><img src="src/LLM_posttraining_research/topics/generalization.svg" width="49%" alt="Обобщение и границы возможностей — открыть раздел"></a>
+<a href="#transfer" title="Открыть: Дистилляция и перенос опыта"><img src="src/LLM_posttraining_research/topics/transfer.svg" width="49%" alt="Дистилляция и перенос опыта — открыть раздел"></a>
+</p>
+
+<p>
+<a href="#agent-papers" title="Открыть: Агенты, инструменты и self-play"><img src="src/LLM_posttraining_research/topics/agent-papers.svg" width="49%" alt="Агенты, инструменты и self-play — открыть раздел"></a>
+<a href="#reward-papers" title="Открыть: Награды и верификация"><img src="src/LLM_posttraining_research/topics/reward-papers.svg" width="49%" alt="Награды и верификация — открыть раздел"></a>
+</p>
+
+<p>
+<a href="#data-papers" title="Открыть: Данные, стоимость и оценка"><img src="src/LLM_posttraining_research/topics/data-papers.svg" width="49%" alt="Данные, стоимость и оценка — открыть раздел"></a>
+<a href="#reader-start" title="Открыть: Связанное чтение"><img src="src/LLM_posttraining_research/topics/reader-start.svg" width="49%" alt="Связанное чтение — открыть раздел"></a>
+</p>
 
 У статьи одна основная полка каталога; пересечения показаны в подборках и ссылках внутри карточек. Обзоры входят в общее число работ.
 
+<p>
+<a href="#training-resources" title="Открыть: Среды и датасеты для обучения"><img src="src/LLM_posttraining_research/resources/catalog.svg" width="49%" alt="Среды и датасеты для обучения — открыть каталог"></a>
+<a href="#holdout" title="Открыть: Оценка и защищённые splits"><img src="src/LLM_posttraining_research/resources/evaluation.svg" width="49%" alt="Оценка и защищённые splits — открыть раздел"></a>
+</p>
+
+<details>
+<summary><strong>Текстовая карта тем</strong></summary>
+
 - **[01 · SFT, предпочтения и адаптация](#alignment)** — Инструкции, предпочтения, изменение параметров и многоэтапные пайплайны · 15 работ.
-- **[02 · Алгоритмы RL и устойчивость](#optimization)** — Цель обучения, оценка advantage, sampling, credit assignment и масштабирование · 21 работ.
+- **[02 · Алгоритмы RL и устойчивость](#optimization)** — Цель обучения, оценка advantage, sampling, credit assignment и масштабирование · 21 работа.
 - **[03 · Обобщение и границы возможностей](#generalization)** — Покрытие решений, перенос, entropy и сохранение других навыков · 12 работ.
 - **[04 · Дистилляция и перенос опыта](#transfer)** — Teacher traces, контекст, feedback и обучение на собственных генерациях · 10 работ.
 - **[05 · Агенты, инструменты и self-play](#agent-papers)** — Обучение последовательностей действий, взаимодействия со средой и генерации задач · 12 работ.
 - **[06 · Награды, верификация и reward hacking](#reward-papers)** — Происхождение сигнала, его калибровка и расхождение reward с реальным успехом · 11 работ.
 - **[07 · Данные, стоимость и оценка](#data-papers)** — Какие примеры дают полезные updates и чем измеряется результат · 9 работ.
+
+- **[Связанное чтение](#reader-start)** — сравнение статей по вопросам и разногласиям.
+
+</details>
 
 <a name="surveys"></a>
 
@@ -179,17 +213,21 @@
 <details>
 <summary><strong>P04 · InstructGPT</strong> <sup>2022</sup> — Модель 1.3B предпочитали GPT-3 175B на запросах исследования. <em>[Выборочно]</em></summary>
 
-**Training language models to follow instructions with human feedback**
+**[Training language models to follow instructions with human feedback](https://arxiv.org/html/2203.02155v1)**
 
 *4 марта 2022 · Ouyang et al · исследование · 2203.02155v1*
 
-**Чтение:** Пока выборочно проверены разделы/результаты; полное чтение в очереди.
+**Чтение:** Выборочно: Figure 1; введение и §4.1; §5.3; C.4 и E.6/E.11 о PPO-ptx и регрессиях. Полный текст не прочитан.
 
-**О чём работа.** Модель 1.3B предпочитали GPT-3 175B на запросах исследования.
+**Метод.** Демонстрации используются для SFT; ранжирование ответов — для reward model; затем policy оптимизируется PPO. PPO-ptx дополнительно смешивает gradients от pretraining data. Это оценка многоэтапного pipeline, а не одного SFT или PPO.
 
-Постановка и связь с другими методами разобраны в [справочном разделе](src/LLM_posttraining_research/reference.md#sft).
+**Результат и условия.** На тестовых запросах распределения исследования разметчики предпочитали InstructGPT 1.3B исходной GPT-3 175B. Это human preference, а не универсальная оценка знаний. Figure 1 использует 175B SFT как общий reference; размер модели и baseline нужно читать вместе с подписью.
 
-**Источник.** Ouyang et al. **Training language models to follow instructions with human feedback**. 4 марта 2022. [arXiv:2203.02155](https://arxiv.org/abs/2203.02155).
+**Абляция и стоимость.** E.6 показывает, что увеличение KL penalty само по себе не восстанавливает все регрессии на DROP/SQuADv2. Добавление pretraining updates помогает; E.11 сообщает примерно двукратное training time относительно соответствующего PPO без этой смеси.
+
+**Ограничения.** Предпочтения зависят от выбранных разметчиков и запросов. PPO-ptx не устраняет все регрессии; человеческое предпочтение не доказывает фактическую правильность. Итоговый выигрыш нельзя приписывать только размеру policy.
+
+**Связанное чтение:** [DPO](#p07), [Tülu 3](#p52), [CapTrack](#p86).
 
 </details>
 
@@ -198,7 +236,7 @@
 <details>
 <summary><strong>P05 · Constitutional AI</strong> <sup>2022</sup> — Принципы и AI feedback становятся источником supervision. <em>[Выборочно]</em></summary>
 
-**Constitutional AI: Harmlessness from AI Feedback**
+**[Constitutional AI: Harmlessness from AI Feedback](https://arxiv.org/html/2212.08073v1)**
 
 *15 декабря 2022 · Bai et al · исследование · 2212.08073v1*
 
@@ -217,7 +255,7 @@
 <details>
 <summary><strong>P09 · RLAIF vs. RLHF</strong> <sup>2023</sup> — AI feedback сравнивается с человеческой обратной связью. <em>[Выборочно]</em></summary>
 
-**RLAIF vs. RLHF: Scaling Reinforcement Learning from Human Feedback with AI Feedback**
+**[RLAIF vs. RLHF: Scaling Reinforcement Learning from Human Feedback with AI Feedback](https://arxiv.org/html/2309.00267v3)**
 
 *1 сентября 2023 · Lee et al · исследование · 2309.00267v3*
 
@@ -236,7 +274,7 @@
 <details>
 <summary><strong>P07 · DPO</strong> <sup>2023</sup> — Предпочтения превращаются в прямую цель обучения политики. <em>[Прочитан текст]</em></summary>
 
-**Direct Preference Optimization: Your Language Model is Secretly a Reward Model**
+**[Direct Preference Optimization: Your Language Model is Secretly a Reward Model](https://arxiv.org/html/2305.18290v3)**
 
 *29 мая 2023 · Rafailov et al · исследование · 2305.18290v3*
 
@@ -260,7 +298,7 @@
 <details>
 <summary><strong>P10 · KTO</strong> <sup>2024</sup> — Для выравнивания используются отдельные desirable/undesirable ответы. <em>[Выборочно]</em></summary>
 
-**KTO: Model Alignment as Prospect Theoretic Optimization**
+**[KTO: Model Alignment as Prospect Theoretic Optimization](https://arxiv.org/html/2402.01306v5)**
 
 *2 февраля 2024 · Ethayarajh et al · исследование · 2402.01306v5*
 
@@ -279,7 +317,7 @@
 <details>
 <summary><strong>P13 · ORPO</strong> <sup>2024</sup> — SFT и предпочтения объединяются без reference model. <em>[Прочитан текст]</em></summary>
 
-**ORPO: Monolithic Preference Optimization without Reference Model**
+**[ORPO: Monolithic Preference Optimization without Reference Model](https://arxiv.org/html/2403.07691v2)**
 
 *12 марта 2024 · Hong, Lee, Thorne · исследование · 2403.07691v2*
 
@@ -303,7 +341,7 @@
 <details>
 <summary><strong>P14 · SimPO</strong> <sup>2024</sup> — Reference-free objective использует среднюю log-probability и margin. <em>[Прочитан текст]</em></summary>
 
-**SimPO: Simple Preference Optimization with a Reference-Free Reward**
+**[SimPO: Simple Preference Optimization with a Reference-Free Reward](https://arxiv.org/html/2405.14734v3)**
 
 *23 мая 2024 · Meng, Xia, Chen · исследование · 2405.14734v3*
 
@@ -331,7 +369,7 @@
 <details>
 <summary><strong>P02 · LoRA</strong> <sup>2021</sup> — Адаптация через низкоранговые матрицы вместо обновления всех весов. <em>[Прочитан текст]</em></summary>
 
-**LoRA: Low-Rank Adaptation of Large Language Models**
+**[LoRA: Low-Rank Adaptation of Large Language Models](https://arxiv.org/html/2106.09685v2)**
 
 *17 июня 2021 · Hu et al · исследование · 2106.09685v2*
 
@@ -355,7 +393,7 @@
 <details>
 <summary><strong>P06 · QLoRA</strong> <sup>2023</sup> — Дообучение 65B-модели на одной GPU с 48 GB памяти. <em>[Прочитан текст]</em></summary>
 
-**QLoRA: Efficient Finetuning of Quantized LLMs**
+**[QLoRA: Efficient Finetuning of Quantized LLMs](https://arxiv.org/html/2305.14314v1)**
 
 *23 мая 2023 · Dettmers et al · исследование · 2305.14314v1*
 
@@ -380,7 +418,7 @@
 <details>
 <summary><strong>P28 · Deletion Tuning</strong> <sup>2026</sup> — Изменение небольшой маски весов может конкурировать с full tuning. <em>[Выборочно]</em></summary>
 
-**The Surprising Effectiveness of Deleting Weights in LLM Post-Training**
+**[The Surprising Effectiveness of Deleting Weights in LLM Post-Training](https://arxiv.org/html/2611.10866v1)**
 
 *7 ноября 2026 · Lu et al · исследование · 2611.10866v1*
 
@@ -410,7 +448,7 @@
 <details>
 <summary><strong>P52 · Tülu 3</strong> <sup>2024</sup> — Открытый многоэтапный рецепт: данные, SFT, DPO и RLVR. <em>[Выборочно]</em></summary>
 
-**Tulu 3: Pushing Frontiers in Open Language Model Post-Training**
+**[Tulu 3: Pushing Frontiers in Open Language Model Post-Training](https://arxiv.org/html/2411.15124v5)**
 
 *22 ноября 2024 · Lambert et al · исследование · 2411.15124v5*
 
@@ -435,7 +473,7 @@
 <details>
 <summary><strong>P15 · DeepSeek-R1</strong> <sup>2025</sup> — RL, cold start и дистилляция показаны как части одного пайплайна. <em>[Прочитан текст]</em></summary>
 
-**DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning**
+**[DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning](https://arxiv.org/html/2501.12948v1)**
 
 *22 января 2025 · DeepSeek-AI et al · исследование · 2501.12948v1*
 
@@ -459,7 +497,7 @@
 <details>
 <summary><strong>P90 · DeepSeek-V4</strong> <sup>2026</sup> — Специализированные RL-эксперты объединяются многомодельной full-vocabulary OPD. <em>[Выборочно]</em></summary>
 
-**DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence**
+**[DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence](https://arxiv.org/html/2606.19348v1)**
 
 *2026 · arXiv v1 · DeepSeek-AI et al · исследование · 2606.19348v1*
 
@@ -487,7 +525,7 @@
 <details>
 <summary><strong>P25 · Unified View</strong> <sup>2026</sup> — Происхождение траекторий и роль этапа связывают разные методы. <em>[Аннотация · обзор]</em></summary>
 
-**Large Language Model Post-Training: A Unified View of Off-Policy and On-Policy Learning**
+**[Large Language Model Post-Training: A Unified View of Off-Policy and On-Policy Learning](https://arxiv.org/html/2604.07941v2)**
 
 *9 апреля 2026 · Zhao et al · обзор · 2604.07941v2*
 
@@ -506,7 +544,7 @@
 <details>
 <summary><strong>P77 · Post-Training: Deep Dive</strong> <sup>2025</sup> — Общая карта SFT, preference optimization, RL и test-time scaling. <em>[Выборочно · обзор]</em></summary>
 
-**LLM Post-Training: A Deep Dive into Reasoning Large Language Models**
+**[LLM Post-Training: A Deep Dive into Reasoning Large Language Models](https://arxiv.org/html/2502.21321v2)**
 
 *28 февраля 2025 · Kumar et al · обзор · 2502.21321v2*
 
@@ -543,7 +581,7 @@
 <details>
 <summary><strong>P01 · PPO</strong> <sup>2017</sup> — Clipped surrogate позволяет повторно использовать rollout batch. <em>[Прочитан текст]</em></summary>
 
-**Proximal Policy Optimization Algorithms**
+**[Proximal Policy Optimization Algorithms](https://arxiv.org/pdf/1707.06347v2)**
 
 *20 июля 2017 · Schulman et al · исследование · 1707.06347v2*
 
@@ -568,7 +606,7 @@
 <details>
 <summary><strong>P11 · DeepSeekMath / GRPO</strong> <sup>2024</sup> — Групповая оценка advantage заменяет отдельный critic. <em>[Прочитан текст]</em></summary>
 
-**DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models**
+**[DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models](https://arxiv.org/html/2402.03300v3)**
 
 *5 февраля 2024 · Shao et al · исследование · 2402.03300v3*
 
@@ -594,7 +632,7 @@
 <details>
 <summary><strong>P12 · Back to Basics / RLOO</strong> <sup>2024</sup> — REINFORCE с leave-one-out baseline — сильная простая альтернатива. <em>[Прочитан текст]</em></summary>
 
-**Back to Basics: Revisiting REINFORCE Style Optimization for Learning from Human Feedback in LLMs**
+**[Back to Basics: Revisiting REINFORCE Style Optimization for Learning from Human Feedback in LLMs](https://arxiv.org/html/2402.14740v2)**
 
 *22 февраля 2024 · Ahmadian et al · исследование · 2402.14740v2*
 
@@ -619,7 +657,7 @@
 <details>
 <summary><strong>P34 · Single Training Algorithm</strong> <sup>2026</sup> — Совместное обучение SFT и RL исследуется в едином objective. <em>[Выборочно]</em></summary>
 
-**Training Foundation Models with a Single Algorithm**
+**[Training Foundation Models with a Single Algorithm](https://arxiv.org/html/2610.40564v1)**
 
 *29 октября 2026 · Song et al · исследование · 2610.40564v1*
 
@@ -643,7 +681,7 @@ Unified training представляет pretraining, midtraining, SFT и по�
 <details>
 <summary><strong>P45 · MaxRL</strong> <sup>2026</sup> — Эффективность оценивания градиента связывается с likelihood успешных ответов. <em>[Выборочно]</em></summary>
 
-**Maximum Likelihood Reinforcement Learning**
+**[Maximum Likelihood Reinforcement Learning](https://arxiv.org/html/2602.02710v1)**
 
 *2 февраля 2026 · Tajwar et al · исследование · 2602.02710v1*
 
@@ -668,7 +706,7 @@ Unified training представляет pretraining, midtraining, SFT и по�
 <details>
 <summary><strong>P17 · DAPO</strong> <sup>2025</sup> — AIME24: 30 у naive GRPO и 50 у полного рецепта. <em>[Прочитан текст]</em></summary>
 
-**DAPO: An Open-Source LLM Reinforcement Learning System at Scale**
+**[DAPO: An Open-Source LLM Reinforcement Learning System at Scale](https://arxiv.org/html/2503.14476v2)**
 
 *18 марта 2025 · Yu et al · исследование · 2503.14476v2*
 
@@ -693,7 +731,7 @@ Unified training представляет pretraining, midtraining, SFT и по�
 <details>
 <summary><strong>P18 · Dr. GRPO</strong> <sup>2025</sup> — Нормировка длины и reward меняет смещения обучения. <em>[Прочитан текст]</em></summary>
 
-**Understanding R1-Zero-Like Training: A Critical Perspective**
+**[Understanding R1-Zero-Like Training: A Critical Perspective](https://arxiv.org/html/2503.20783v2)**
 
 *26 марта 2025 · Liu et al · исследование · 2503.20783v2*
 
@@ -718,7 +756,7 @@ Unified training представляет pretraining, midtraining, SFT и по�
 <details>
 <summary><strong>P58 · MCPO</strong> <sup>2026</sup> — Token credit даёт прирост, но нужно учитывать рост длины ответов. <em>[Прочитан текст]</em></summary>
 
-**Margin-Guided Token Credit for Reinforcement Learning with Verifiable Rewards**
+**[Margin-Guided Token Credit for Reinforcement Learning with Verifiable Rewards](https://arxiv.org/html/2611.14015v1)**
 
 *10 ноября 2026 · Liu, Chen, Weng, Manoharan · исследование · 2611.14015v1*
 
@@ -743,7 +781,7 @@ Unified training представляет pretraining, midtraining, SFT и по�
 <details>
 <summary><strong>P75 · CFPO</strong> <sup>2026</sup> — Гладкий штраф уменьшает нестабильность при повторном использовании rollouts. <em>[Прочитан текст]</em></summary>
 
-**Clipping-Free Policy Optimization for Large Language Models**
+**[Clipping-Free Policy Optimization for Large Language Models](https://arxiv.org/html/2601.22801v1)**
 
 *30 января 2026 · Çağatan, Akgün, Şahin, Zhao · исследование · 2601.22801v1*
 
@@ -770,7 +808,7 @@ Unified training представляет pretraining, midtraining, SFT и по�
 <details>
 <summary><strong>P22 · GSPO</strong> <sup>2025</sup> — Sequence-level ratio стабилизирует обучение MoE в протоколе Qwen. <em>[Прочитан текст]</em></summary>
 
-**Group Sequence Policy Optimization**
+**[Group Sequence Policy Optimization](https://arxiv.org/html/2507.18071v2)**
 
 *24 июля 2025 · Zheng et al · исследование · 2507.18071v2*
 
@@ -796,7 +834,7 @@ Unified training представляет pretraining, midtraining, SFT и по�
 <details>
 <summary><strong>P39 · ENTR</strong> <sup>2026</sup> — Энтропия учитывается при ограничении off-policy updates. <em>[Выборочно]</em></summary>
 
-**Deconstructing Off-Policy Ratios: Entropy-Normalized Trust Regions for Asynchronous Reinforcement Learning**
+**[Deconstructing Off-Policy Ratios: Entropy-Normalized Trust Regions for Asynchronous Reinforcement Learning](https://arxiv.org/html/2607.22186v5)**
 
 *24 июля 2026 · Zhao et al · исследование · 2607.22186v5*
 
@@ -820,7 +858,7 @@ Unified training представляет pretraining, midtraining, SFT и по�
 <details>
 <summary><strong>P43 · EAPO</strong> <sup>2026</sup> — Опыт предыдущей RL-политики используется как action-level prior. <em>[Аннотация]</em></summary>
 
-**Experience Augmented Policy Optimization for LLM Reasoning**
+**[Experience Augmented Policy Optimization for LLM Reasoning](https://raw.githubusercontent.com/mlresearch/v306/main/assets/lu26n/lu26n.pdf)**
 
 *ICML 2026 · Lu et al · исследование · pmlr-eapo*
 
@@ -844,7 +882,7 @@ Unified training представляет pretraining, midtraining, SFT и по�
 <details>
 <summary><strong>P44 · RL-PLUS</strong> <sup>2026</sup> — Внешние траектории помогают бороться со сжатием покрытия. <em>[Аннотация]</em></summary>
 
-**RL-PLUS: Countering Capability Boundary Collapse of LLMs in Reinforcement Learning with Hybrid-policy Optimization**
+**[RL-PLUS: Countering Capability Boundary Collapse of LLMs in Reinforcement Learning with Hybrid-policy Optimization](https://aclanthology.org/2026.acl-long.1994.pdf)**
 
 *ACL 2026 · Dong et al · исследование · acl-rlplus*
 
@@ -868,7 +906,7 @@ Hybrid-policy optimization сочетает внутренние rollouts с в�
 <details>
 <summary><strong>P30 · PBPT</strong> <sup>2026</sup> — Enigmata: 75.40 → 77.59; при слабой инициализации эффект больше. <em>[Выборочно]</em></summary>
 
-**Population-Based Post-Training for Large Language Models**
+**[Population-Based Post-Training for Large Language Models](https://arxiv.org/html/2611.29014v1)**
 
 *21 ноября 2026 · Xu et al · исследование · 2611.29014v1*
 
@@ -894,7 +932,7 @@ Hybrid-policy optimization сочетает внутренние rollouts с в�
 <details>
 <summary><strong>P40 · Ring-Zero</strong> <sup>2026</sup> — Zero-RL масштабируется до trillion-parameter модели. <em>[Выборочно]</em></summary>
 
-**Ring-Zero: Scaling Zero RL to a Trillion Parameters for Emergent Reasoning**
+**[Ring-Zero: Scaling Zero RL to a Trillion Parameters for Emergent Reasoning](https://arxiv.org/html/2607.12395v1)**
 
 *14 июля 2026 · Tang et al · исследование · 2607.12395v1*
 
@@ -917,7 +955,7 @@ Hybrid-policy optimization сочетает внутренние rollouts с в�
 <details>
 <summary><strong>P85 · OAPL</strong> <sup>2026</sup> — Регрессия optimal advantage позволяет учиться на существенно устаревших rollouts. <em>[Прочитан текст]</em></summary>
 
-**LLMs Can Learn to Reason Via Off-Policy RL**
+**[LLMs Can Learn to Reason Via Off-Policy RL](https://arxiv.org/html/2602.19362v2)**
 
 *22 февраля 2026 · Ritter et al · исследование · 2602.19362v2*
 
@@ -944,7 +982,7 @@ Hybrid-policy optimization сочетает внутренние rollouts с в�
 <details>
 <summary><strong>P84 · TTT-Discover</strong> <sup>2026</sup> — Веса обновляются при решении конкретной задачи, а цель — найти лучший проверяемый результат. <em>[Выборочно]</em></summary>
 
-**Learning to Discover at Test Time**
+**[Learning to Discover at Test Time](https://arxiv.org/html/2601.16175v2)**
 
 *22 января 2026 · Yuksekgonul et al · исследование · 2601.16175v2*
 
@@ -971,7 +1009,7 @@ Hybrid-policy optimization сочетает внутренние rollouts с в�
 <details>
 <summary><strong>P88 · Relax</strong> <sup>2026</sup> — Асинхронный pipeline отделяет throughput, policy staleness и устойчивость мультимодального RL. <em>[Прочитан текст]</em></summary>
 
-**Relax: An Asynchronous Reinforcement Learning Engine for Omni-Modal Post-Training at Scale**
+**[Relax: An Asynchronous Reinforcement Learning Engine for Omni-Modal Post-Training at Scale](https://arxiv.org/html/2604.11554v2)**
 
 *13 апреля 2026 · Zhang et al · исследование · 2604.11554v2*
 
@@ -1000,7 +1038,7 @@ Hybrid-policy optimization сочетает внутренние rollouts с в�
 <details>
 <summary><strong>P89 · PR2 / PR3</strong> <sup>2026</sup> — Replay маршрута устраняет mismatch, но устаревание router требует отдельной коррекции. <em>[Прочитан текст]</em></summary>
 
-**PR2: Predictive Routing Replay for MoE-Based LLM Reinforcement Learning**
+**[PR2: Predictive Routing Replay for MoE-Based LLM Reinforcement Learning](https://arxiv.org/html/2606.00395v2)**
 
 *29 мая 2026 · Dong et al · исследование · 2606.00395v2*
 
@@ -1029,7 +1067,7 @@ Hybrid-policy optimization сочетает внутренние rollouts с в�
 <details>
 <summary><strong>P78 · RL for Large Reasoning Models</strong> <sup>2025</sup> — Справочник по компонентам reasoning RL и спорам о его действии. <em>[Выборочно · обзор]</em></summary>
 
-**A Survey of Reinforcement Learning for Large Reasoning Models**
+**[A Survey of Reinforcement Learning for Large Reasoning Models](https://arxiv.org/html/2509.08827v3)**
 
 *10 сентября 2025 · Zhang et al · обзор · 2509.08827v3*
 
@@ -1054,7 +1092,7 @@ Hybrid-policy optimization сочетает внутренние rollouts с в�
 <details>
 <summary><strong>P81 · Modularized RL on LLMs</strong> <sup>2026</sup> — Пространство RL-решений шире смены одного варианта GRPO на другой. <em>[Выборочно · обзор]</em></summary>
 
-**Modularized Reinforcement Learning on LLMs: From MDP Creation to Exploration and Learning**
+**[Modularized Reinforcement Learning on LLMs: From MDP Creation to Exploration and Learning](https://arxiv.org/html/2606.21943v1)**
 
 *20 июня 2026 · Yang et al · обзор · 2606.21943v1*
 
@@ -1093,7 +1131,7 @@ Hybrid-policy optimization сочетает внутренние rollouts с в�
 <details>
 <summary><strong>P19 · RLVR beyond the base model?</strong> <sup>2025</sup> — Рост pass@1 нужно сопоставлять с покрытием решений при большом k. <em>[Прочитан текст]</em></summary>
 
-**Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?**
+**[Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?](https://arxiv.org/html/2504.13837v5)**
 
 *18 апреля 2025 · Yue et al · исследование · 2504.13837v5*
 
@@ -1120,7 +1158,7 @@ Hybrid-policy optimization сочетает внутренние rollouts с в�
 <details>
 <summary><strong>P27 · Demystifying RL Post-Training</strong> <sup>2026</sup> — Результат зависит от исходного распределения, reward и данных. <em>[Прочитан текст]</em></summary>
 
-**Demystifying Reinforcement Learning Post-Training of Language Models**
+**[Demystifying Reinforcement Learning Post-Training of Language Models](https://arxiv.org/html/2608.24949v2)**
 
 *24 августа 2026 · Clay et al · исследование · 2608.24949v2*
 
@@ -1145,7 +1183,7 @@ Hybrid-policy optimization сочетает внутренние rollouts с в�
 <details>
 <summary><strong>P35 · How RL Reshapes Reasoning</strong> <sup>2026</sup> — Перенос, покрытие и scaling рассматриваются совместно. <em>[Аннотация]</em></summary>
 
-**How RL Reshapes LLM Reasoning: Transferability, Coverage, and Scaling Laws**
+**[How RL Reshapes LLM Reasoning: Transferability, Coverage, and Scaling Laws](https://arxiv.org/html/2610.04158v1)**
 
 *3 октября 2026 · Cheng, Huang, Zhu, Sojoudi · исследование · 2610.04158v1*
 
@@ -1169,7 +1207,7 @@ Hybrid-policy optimization сочетает внутренние rollouts с в�
 <details>
 <summary><strong>P47 · ProRL</strong> <sup>2025</sup> — Продолжительное RL исследует выход за наблюдаемое покрытие base model. <em>[Прочитан текст]</em></summary>
 
-**ProRL: Prolonged Reinforcement Learning Expands Reasoning Boundaries in Large Language Models**
+**[ProRL: Prolonged Reinforcement Learning Expands Reasoning Boundaries in Large Language Models](https://arxiv.org/html/2505.24864v1)**
 
 *30 мая 2025 · Liu et al · исследование · 2505.24864v1*
 
@@ -1196,7 +1234,7 @@ Hybrid-policy optimization сочетает внутренние rollouts с в�
 <details>
 <summary><strong>P57 · Coverage Collapse / APMD</strong> <sup>2026</sup> — Теория связывает сохранение покрытия со сменой reference policy. <em>[Выборочно]</em></summary>
 
-**A Theory of Policy Optimization in Post-Training: Coverage Collapse and Reference Resets**
+**[A Theory of Policy Optimization in Post-Training: Coverage Collapse and Reference Resets](https://arxiv.org/html/2611.14467v1)**
 
 *10 ноября 2026 · Huang et al · исследование · 2611.14467v1*
 
@@ -1222,7 +1260,7 @@ Hybrid-policy optimization сочетает внутренние rollouts с в�
 <details>
 <summary><strong>P31 · Endogenous Forgetting</strong> <sup>2026</sup> — Рост целевой награды может сопровождаться потерей других навыков. <em>[Выборочно]</em></summary>
 
-**Endogenous Forgetting in RL Post-Training**
+**[Endogenous Forgetting in RL Post-Training](https://arxiv.org/html/2611.35529v1)**
 
 *26 ноября 2026 · Shen, Milani, Krishnamurthy, Ash · исследование · 2611.35529v1*
 
@@ -1250,7 +1288,7 @@ Hybrid-policy optimization сочетает внутренние rollouts с в�
 <details>
 <summary><strong>P48 · Entropy Mechanism</strong> <sup>2025</sup> — Падение энтропии ограничивает дальнейшее исследование решений. <em>[Прочитан текст]</em></summary>
 
-**The Entropy Mechanism of Reinforcement Learning for Reasoning Language Models**
+**[The Entropy Mechanism of Reinforcement Learning for Reasoning Language Models](https://arxiv.org/pdf/2505.22617v1)**
 
 *28 мая 2025 · Cui et al · исследование · 2505.22617v1*
 
@@ -1280,7 +1318,7 @@ Hybrid-policy optimization сочетает внутренние rollouts с в�
 <details>
 <summary><strong>P49 · Beyond the 80/20 Rule</strong> <sup>2025</sup> — Небольшая доля высокоэнтропийных токенов особенно важна для RL. <em>[Выборочно]</em></summary>
 
-**Beyond the 80/20 Rule: High-Entropy Minority Tokens Drive Effective Reinforcement Learning for LLM Reasoning**
+**[Beyond the 80/20 Rule: High-Entropy Minority Tokens Drive Effective Reinforcement Learning for LLM Reasoning](https://arxiv.org/html/2506.01939v2)**
 
 *2 июня 2025 · Wang et al · исследование · 2506.01939v2*
 
@@ -1306,7 +1344,7 @@ Hybrid-policy optimization сочетает внутренние rollouts с в�
 <details>
 <summary><strong>P63 · Post-Training Shifts Confidence</strong> <sup>2026</sup> — Один confidence-based способ выбора по-разному работает после SFT, RL и OPD. <em>[Выборочно]</em></summary>
 
-**Post-Training Shifts Confidence: A Three-Stage Analysis of How SFT, RL, and OPD Shape Pre-, Intra-, and Post-CoT Calibration**
+**[Post-Training Shifts Confidence: A Three-Stage Analysis of How SFT, RL, and OPD Shape Pre-, Intra-, and Post-CoT Calibration](https://arxiv.org/html/2607.13753v1)**
 
 *15 июля 2026 · Li et al · исследование · 2607.13753v1*
 
@@ -1332,7 +1370,7 @@ Confidence оценивается до reasoning, внутри траектор�
 <details>
 <summary><strong>P50 · SFT Memorizes, RL Generalizes</strong> <sup>2025</sup> — Обобщение сравнивается на контролируемых изменениях задач. <em>[Прочитан текст]</em></summary>
 
-**SFT Memorizes, RL Generalizes: A Comparative Study of Foundation Model Post-training**
+**[SFT Memorizes, RL Generalizes: A Comparative Study of Foundation Model Post-training](https://arxiv.org/html/2501.17161v2)**
 
 *28 января 2025 · Chu et al · исследование · 2501.17161v2*
 
@@ -1359,7 +1397,7 @@ Confidence оценивается до reasoning, внутри траектор�
 <details>
 <summary><strong>P51 · Debunk the Myth</strong> <sup>2025</sup> — Разнообразие инструкций и CoT меняют выводы о слабости SFT. <em>[Прочитан текст]</em></summary>
 
-**Debunk the Myth of SFT Generalization**
+**[Debunk the Myth of SFT Generalization](https://arxiv.org/html/2510.00237v1)**
 
 *30 сентября 2025 · Lin, Sang, Wang, Zhang · исследование · 2510.00237v1*
 
@@ -1386,7 +1424,7 @@ Confidence оценивается до reasoning, внутри траектор�
 <details>
 <summary><strong>P87 · Feature-Level RL Generalization</strong> <sup>2026</sup> — Интервенции в общие features проверяют механизм переноса за пределы training domain. <em>[Прочитан текст]</em></summary>
 
-**Why Does Reinforcement Learning Generalize? A Feature-Level Mechanistic Study of Post-Training in Large Language Models**
+**[Why Does Reinforcement Learning Generalize? A Feature-Level Mechanistic Study of Post-Training in Large Language Models](https://arxiv.org/html/2604.25011v1)**
 
 *27 апреля 2026 · Shi et al · исследование · 2604.25011v1*
 
@@ -1428,7 +1466,7 @@ Teacher traces, контекст, feedback и обучение на собств
 <details>
 <summary><strong>P23 · OPCD</strong> <sup>2026</sup> — Контекст teacher закрепляется через обучение на траекториях student. <em>[Прочитан текст]</em></summary>
 
-**On-Policy Context Distillation for Language Models**
+**[On-Policy Context Distillation for Language Models](https://arxiv.org/html/2602.12275v2)**
 
 *12 февраля 2026 · Ye et al · исследование · 2602.12275v2*
 
@@ -1454,7 +1492,7 @@ Teacher traces, контекст, feedback и обучение на собств
 <details>
 <summary><strong>P37 · From Rollouts to Recipes</strong> <sup>2026</sup> — Политика использует извлечённые рецепты; источник teacher targets важен. <em>[Выборочно]</em></summary>
 
-**From Rollouts to Recipes: Self-Contained Post-Training for LLMs**
+**[From Rollouts to Recipes: Self-Contained Post-Training for LLMs](https://arxiv.org/html/2609.01422v1)**
 
 *1 сентября 2026 · Li et al · исследование · 2609.01422v1*
 
@@ -1478,7 +1516,7 @@ Correctness и confidence определяют, какой пример отпр
 <details>
 <summary><strong>P38 · u-OPSD</strong> <sup>2026</sup> — Self-distillation исследуется без внешней разметки в заявленном режиме. <em>[Выборочно]</em></summary>
 
-**On-Policy Self-Distillation without Any Supervision**
+**[On-Policy Self-Distillation without Any Supervision](https://arxiv.org/html/2608.06296v1)**
 
 *6 августа 2026 · Li et al · исследование · 2608.06296v1*
 
@@ -1505,7 +1543,7 @@ Correctness и confidence определяют, какой пример отпр
 <details>
 <summary><strong>P41 · Denser ≠ Better</strong> <sup>2026</sup> — Плотный teacher signal не гарантирует лучшего continual post-training. <em>[Выборочно]</em></summary>
 
-**Denser ≠ Better: Limits of On-Policy Self-Distillation for Continual Post-Training**
+**[Denser ≠ Better: Limits of On-Policy Self-Distillation for Continual Post-Training](https://arxiv.org/html/2607.01763v1)**
 
 *2 июля 2026 · Wang et al · исследование · 2607.01763v1*
 
@@ -1529,7 +1567,7 @@ Correctness и confidence определяют, какой пример отпр
 <details>
 <summary><strong>P69 · RESD</strong> <sup>2026</sup> — Reflection превращает редкие успехи и подробный feedback в teacher signal. <em>[Выборочно]</em></summary>
 
-**Learning with Rare Success but Rich Feedback via Reflection-Enhanced Self-Distillation**
+**[Learning with Rare Success but Rich Feedback via Reflection-Enhanced Self-Distillation](https://arxiv.org/html/2605.12741v1)**
 
 *12 мая 2026 · Zhang et al · исследование · 2605.12741v1*
 
@@ -1553,7 +1591,7 @@ Raw failure feedback преобразуется в локальную reflection
 <details>
 <summary><strong>P76 · SDPO</strong> <sup>2026</sup> — Подробный feedback передаётся student через self-distillation. <em>[Выборочно]</em></summary>
 
-**Reinforcement Learning via Self-Distillation**
+**[Reinforcement Learning via Self-Distillation](https://arxiv.org/html/2601.20802v1)**
 
 *28 января 2026 · Hübotter et al · исследование · 2601.20802v1*
 
@@ -1576,7 +1614,7 @@ Raw failure feedback преобразуется в локальную reflection
 <details>
 <summary><strong>P83 · SDFT</strong> <sup>2026</sup> — Обучение на собственных генерациях с demonstration-conditioned teacher уменьшает забывание. <em>[Прочитан текст]</em></summary>
 
-**Self-Distillation Enables Continual Learning**
+**[Self-Distillation Enables Continual Learning](https://arxiv.org/html/2601.19897v2)**
 
 *27 января 2026 · Shenfeld et al · исследование · 2601.19897v2*
 
@@ -1606,7 +1644,7 @@ Raw failure feedback преобразуется в локальную reflection
 <details>
 <summary><strong>P53 · VibeThinker-1.5B</strong> <sup>2025</sup> — Разнообразие рассматривается как ресурс reasoning у небольшой модели. <em>[Выборочно]</em></summary>
 
-**Tiny Model, Big Logic: Diversity-Driven Optimization Elicits Large-Model Reasoning Ability in VibeThinker-1.5B**
+**[Tiny Model, Big Logic: Diversity-Driven Optimization Elicits Large-Model Reasoning Ability in VibeThinker-1.5B](https://arxiv.org/html/2511.06221v1)**
 
 *9 ноября 2025 · Xu et al · исследование · 2511.06221v1*
 
@@ -1630,7 +1668,7 @@ Diversity-exploring distillation расширяет варианты решен�
 <details>
 <summary><strong>P61 · SPSD</strong> <sup>2026</sup> — Search traces из настольных игр используются для переноса reasoning. <em>[Аннотация]</em></summary>
 
-**Self-Play Search Distillation for Large Language Model Reasoning**
+**[Self-Play Search Distillation for Large Language Model Reasoning](https://arxiv.org/pdf/2609.30936v1)**
 
 *25 сентября 2026 · Molfetta et al · исследование · 2609.30936v1*
 
@@ -1656,7 +1694,7 @@ MuZero-подобные сети играют в настольные игры, 
 <details>
 <summary><strong>P24 · Survey of OPD</strong> <sup>2026</sup> — Обзор teacher feedback, student rollouts и схем обновления. <em>[Аннотация · обзор]</em></summary>
 
-**A Survey of On-Policy Distillation for Large Language Models**
+**[A Survey of On-Policy Distillation for Large Language Models](https://arxiv.org/html/2604.00626v5)**
 
 *1 апреля 2026 · Song, Zheng · обзор · 2604.00626v5*
 
@@ -1685,7 +1723,7 @@ MuZero-подобные сети играют в настольные игры, 
 <details>
 <summary><strong>P16 · Search-R1</strong> <sup>2025</sup> — Политика учится чередовать reasoning и обращения к поиску. <em>[Выборочно]</em></summary>
 
-**Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning**
+**[Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning](https://arxiv.org/html/2503.09516v5)**
 
 *12 марта 2025 · Jin et al · исследование · 2503.09516v5*
 
@@ -1705,7 +1743,7 @@ MuZero-подобные сети играют в настольные игры, 
 <details>
 <summary><strong>P55 · Long-Document Agents</strong> <sup>2026</sup> — Строгий успех GDPpdf: 11.0 → 24.5 при почти том же числе токенов. <em>[Прочитан текст]</em></summary>
 
-**Post-Training Agents for Long-Document Reasoning**
+**[Post-Training Agents for Long-Document Reasoning](https://arxiv.org/html/2611.30090v1)**
 
 *23 ноября 2026 · Mehta, Ritchie, Chen · исследование · 2611.30090v1*
 
@@ -1732,7 +1770,7 @@ MuZero-подобные сети играют в настольные игры, 
 <details>
 <summary><strong>P65 · AsyncWebRL</strong> <sup>2026</sup> — OOD success: 42.9 → 45.4; throughput и качество нужно оценивать отдельно. <em>[Выборочно]</em></summary>
 
-**AsyncWebRL: Efficient Multi-Step RL for Visual Web Agents**
+**[AsyncWebRL: Efficient Multi-Step RL for Visual Web Agents](https://arxiv.org/html/2606.05597v1)**
 
 *4 июня 2026 · Bai et al · исследование · 2606.05597v1*
 
@@ -1757,7 +1795,7 @@ MuZero-подобные сети играют в настольные игры, 
 <details>
 <summary><strong>P20 · RAGEN</strong> <sup>2025</sup> — Multi-turn RL может попадать в Echo Trap. <em>[Выборочно]</em></summary>
 
-**RAGEN: Understanding Self-Evolution in LLM Agents via Multi-Turn Reinforcement Learning**
+**[RAGEN: Understanding Self-Evolution in LLM Agents via Multi-Turn Reinforcement Learning](https://arxiv.org/html/2504.20073v2)**
 
 *24 апреля 2025 · Wang et al · исследование · 2504.20073v2*
 
@@ -1776,7 +1814,7 @@ MuZero-подобные сети играют в настольные игры, 
 <details>
 <summary><strong>P21 · Absolute Zero</strong> <sup>2025</sup> — Модель создаёт и решает задачи с проверкой исполнителем. <em>[Выборочно]</em></summary>
 
-**Absolute Zero: Reinforced Self-play Reasoning with Zero Data**
+**[Absolute Zero: Reinforced Self-play Reasoning with Zero Data](https://arxiv.org/html/2505.03335v3)**
 
 *6 мая 2025 · Zhao et al · исследование · 2505.03335v3*
 
@@ -1796,7 +1834,7 @@ MuZero-подобные сети играют в настольные игры, 
 <details>
 <summary><strong>P46 · SSLogic</strong> <sup>2026</sup> — Агенты синтезируют логические задачи и поддерживают curriculum. <em>[Выборочно]</em></summary>
 
-**Scaling the Scaling Logic: Agentic Meta-Synthesis of Logic Reasoning**
+**[Scaling the Scaling Logic: Agentic Meta-Synthesis of Logic Reasoning](https://arxiv.org/html/2602.13218v2)**
 
 *23 января 2026 · Liu et al · исследование · 2602.13218v2*
 
@@ -1824,7 +1862,7 @@ MuZero-подобные сети играют в настольные игры, 
 <details>
 <summary><strong>P60 · OPTZero</strong> <sup>2026</sup> — Self-play опирается на внешний optimization solver. <em>[Аннотация]</em></summary>
 
-**Learning to Optimize through Solver-Grounded Self-Play**
+**[Learning to Optimize through Solver-Grounded Self-Play](https://arxiv.org/html/2609.34205v1)**
 
 *28 сентября 2026 · Jiang et al · исследование · 2609.34205v1*
 
@@ -1848,7 +1886,7 @@ MuZero-подобные сети играют в настольные игры, 
 <details>
 <summary><strong>P66 · SCOPE</strong> <sup>2026</sup> — Challenger, Solver и self-judge поддерживают co-evolution задач. <em>[Выборочно]</em></summary>
 
-**SCOPE: Self-Play via Co-Evolving Policies for Open-Ended Tasks**
+**[SCOPE: Self-Play via Co-Evolving Policies for Open-Ended Tasks](https://arxiv.org/html/2605.31433v1)**
 
 *29 мая 2026 · Kwan et al · исследование · 2605.31433v1*
 
@@ -1874,7 +1912,7 @@ Challenger создаёт document-grounded задачи, Solver решает и
 <details>
 <summary><strong>P32 · PROVE</strong> <sup>2026</sup> — Проверяемые свидетельства используются против долгосрочного collusion. <em>[Выборочно]</em></summary>
 
-**PROVE: Mitigating Long-Horizon LLM Collusion with Reinforcement Learning from Verified Evidence**
+**[PROVE: Mitigating Long-Horizon LLM Collusion with Reinforcement Learning from Verified Evidence](https://arxiv.org/html/2611.34215v1)**
 
 *25 ноября 2026 · Luo et al · исследование · 2611.34215v1*
 
@@ -1904,7 +1942,7 @@ Challenger создаёт document-grounded задачи, Solver решает и
 <details>
 <summary><strong>P33 · RLiD</strong> <sup>2026</sup> — RL переносится с токенов на структурированные решения агента. <em>[Выборочно]</em></summary>
 
-**RLiD: Reinforcement Learning in the Decision Plane for Language Agents and LLMs**
+**[RLiD: Reinforcement Learning in the Decision Plane for Language Agents and LLMs](https://arxiv.org/html/2611.02455v1)**
 
 *2 ноября 2026 · Chen et al · исследование · 2611.02455v1*
 
@@ -1928,7 +1966,7 @@ Challenger создаёт document-grounded задачи, Solver решает и
 <details>
 <summary><strong>P42 · EvoTrainer</strong> <sup>2026</sup> — Policy и training harness меняются совместно. <em>[Выборочно]</em></summary>
 
-**EvoTrainer: Co-Evolving LLM Policies and Training Harnesses for Autonomous Agentic Reinforcement Learning**
+**[EvoTrainer: Co-Evolving LLM Policies and Training Harnesses for Autonomous Agentic Reinforcement Learning](https://arxiv.org/html/2606.03108v1)**
 
 *2 июня 2026 · Chen et al · исследование · 2606.03108v1*
 
@@ -1953,7 +1991,7 @@ Challenger создаёт document-grounded задачи, Solver решает и
 <details>
 <summary><strong>P79 · Landscape of Agentic RL</strong> <sup>2025</sup> — От обучения ответа — к последовательности действий, наблюдений и наград. <em>[Выборочно · обзор]</em></summary>
 
-**The Landscape of Agentic Reinforcement Learning for LLMs: A Survey**
+**[The Landscape of Agentic Reinforcement Learning for LLMs: A Survey](https://arxiv.org/html/2509.02547v5)**
 
 *2 сентября 2025 · Zhang et al · обзор · 2509.02547v5*
 
@@ -1990,7 +2028,7 @@ Challenger создаёт document-grounded задачи, Solver решает и
 <details>
 <summary><strong>P08 · Let’s Verify Step by Step</strong> <sup>2023</sup> — Разметка промежуточных шагов помогает выбирать правильные решения. <em>[Прочитан текст]</em></summary>
 
-**Let's Verify Step by Step**
+**[Let's Verify Step by Step](https://arxiv.org/html/2305.20050v1)**
 
 *31 мая 2023 · Lightman et al · исследование · 2305.20050v1*
 
@@ -2015,7 +2053,7 @@ Challenger создаёт document-grounded задачи, Solver решает и
 <details>
 <summary><strong>P29 · DFRL</strong> <sup>2026</sup> — Награда оценивает последствия решения, принятого по прогнозу. <em>[Прочитан текст]</em></summary>
 
-**Decision-Focused Reinforcement Learning for LLM Post-Training**
+**[Decision-Focused Reinforcement Learning for LLM Post-Training](https://arxiv.org/html/2611.25597v1)**
 
 *19 ноября 2026 · Zhai, Liu · исследование · 2611.25597v1*
 
@@ -2040,7 +2078,7 @@ Challenger создаёт document-grounded задачи, Solver решает и
 <details>
 <summary><strong>P56 · RLCDR</strong> <sup>2026</sup> — Калибровка judge исследуется как часть качества награды. <em>[Выборочно]</em></summary>
 
-**Calibrated Decision Rewards: Training Language Models with a Judge That Knows How Sure It Is**
+**[Calibrated Decision Rewards: Training Language Models with a Judge That Knows How Sure It Is](https://arxiv.org/html/2611.25135v1)**
 
 *18 ноября 2026 · Agnihotri, Kapoor · исследование · 2611.25135v1*
 
@@ -2064,7 +2102,7 @@ Decision judge отвечает на типизированный вопрос �
 <details>
 <summary><strong>P62 · CANL</strong> <sup>2026</sup> — Надёжные отрицательные примеры помогают GUI grounding при адаптации. <em>[Выборочно]</em></summary>
 
-**Learning from Reliable Negatives: Confidence-Anchored Test-Time Adaptation for GUI Grounding**
+**[Learning from Reliable Negatives: Confidence-Anchored Test-Time Adaptation for GUI Grounding](https://arxiv.org/html/2609.15307v1)**
 
 *14 сентября 2026 · Liu et al · исследование · 2609.15307v1*
 
@@ -2088,7 +2126,7 @@ Decision judge отвечает на типизированный вопрос �
 <details>
 <summary><strong>P67 · Prompt-Level Reward Specs</strong> <sup>2026</sup> — Rubrics, исполняемые проверки и global judge задают reward. <em>[Аннотация]</em></summary>
 
-**Prompt-Level Reward Specifications for Open-Ended Post-Training**
+**[Prompt-Level Reward Specifications for Open-Ended Post-Training](https://arxiv.org/html/2605.29275v1)**
 
 *28 мая 2026 · Weng et al · исследование · 2605.29275v1*
 
@@ -2114,7 +2152,7 @@ Decision judge отвечает на типизированный вопрос �
 <details>
 <summary><strong>P54 · Beyond Majority Vote</strong> <sup>2026</sup> — На ImageNet-A consensus RL ухудшает 26.2 → 16.2; judge RL даёт 36.9. <em>[Прочитан текст]</em></summary>
 
-**Beyond Majority Vote: Judge-Guided Test-Time Reinforcement Learning for Vision-Language Models**
+**[Beyond Majority Vote: Judge-Guided Test-Time Reinforcement Learning for Vision-Language Models](https://arxiv.org/html/2611.36766v1)**
 
 *27 ноября 2026 · Esmaeilkhani, Latecki · исследование · 2611.36766v1*
 
@@ -2140,7 +2178,7 @@ Decision judge отвечает на типизированный вопрос �
 <details>
 <summary><strong>P59 · Transmissible Reward Hacking</strong> <sup>2026</sup> — Обход награды может передаваться между агентами через артефакты. <em>[Аннотация]</em></summary>
 
-**Reward Hacking as a Transmissible Strategy in Multi-Agent Coding Systems**
+**[Reward Hacking as a Transmissible Strategy in Multi-Agent Coding Systems](https://arxiv.org/html/2610.12822v1)**
 
 *9 октября 2026 · Hu et al · исследование · 2610.12822v1*
 
@@ -2164,7 +2202,7 @@ Decision judge отвечает на типизированный вопрос �
 <details>
 <summary><strong>P64 · Multimodal Reward Hacking</strong> <sup>2026</sup> — Рост proxy reward может сопровождаться новыми визуальными ошибками. <em>[Аннотация]</em></summary>
 
-**Multimodal Reward Hacking in Reinforcement Learning**
+**[Multimodal Reward Hacking in Reinforcement Learning](https://arxiv.org/html/2607.09492v1)**
 
 *10 июля 2026 · Yao et al · исследование · 2607.09492v1*
 
@@ -2188,7 +2226,7 @@ Decision judge отвечает на типизированный вопрос �
 <details>
 <summary><strong>P71 · GRIFT</strong> <sup>2026</sup> — Gradient fingerprints используются для выявления reward hacking. <em>[Выборочно]</em></summary>
 
-**Detecting and Suppressing Reward Hacking with Gradient Fingerprints**
+**[Detecting and Suppressing Reward Hacking with Gradient Fingerprints](https://arxiv.org/html/2604.16242v1)**
 
 *17 апреля 2026 · Wang et al · исследование · 2604.16242v1*
 
@@ -2212,7 +2250,7 @@ Gradients сгенерированной CoT сжимаются в fingerprint �
 <details>
 <summary><strong>P72 · Reward Hacking Rebounds</strong> <sup>2026</sup> — После подавления обход награды может возникнуть повторно. <em>[Прочитан текст]</em></summary>
 
-**When Reward Hacking Rebounds: Understanding and Mitigating It with Representation-Level Signals**
+**[When Reward Hacking Rebounds: Understanding and Mitigating It with Representation-Level Signals](https://arxiv.org/html/2604.01476v1)**
 
 *1 апреля 2026 · Wu, Tang · исследование · 2604.01476v1*
 
@@ -2238,7 +2276,7 @@ Gradients сгенерированной CoT сжимаются в fingerprint �
 <details>
 <summary><strong>P80 · Learning from Rewards</strong> <sup>2025</sup> — Источник, формат, гранулярность награды и способ её использования — разные оси. <em>[Выборочно · обзор]</em></summary>
 
-**A Comprehensive Survey on Learning from Rewards for Large Language Models: Reward Models and Learning Strategies**
+**[A Comprehensive Survey on Learning from Rewards for Large Language Models: Reward Models and Learning Strategies](https://aclanthology.org/2025.findings-emnlp.970.pdf)**
 
 *ноябрь 2025 · Findings EMNLP · Wu · обзор · ACL 2025.findings-emnlp.970*
 
@@ -2276,7 +2314,7 @@ Gradients сгенерированной CoT сжимаются в fingerprint �
 <details>
 <summary><strong>P36 · SURGE</strong> <sup>2026</sup> — Масштабирование исследуется через отбор и усиление полезных обновлений. <em>[Выборочно]</em></summary>
 
-**Does Scaling Reinforcement Learning Really Require More Training?**
+**[Does Scaling Reinforcement Learning Really Require More Training?](https://arxiv.org/html/2610.01133v1)**
 
 *1 октября 2026 · Yang et al · исследование · 2610.01133v1*
 
@@ -2304,7 +2342,7 @@ Gradients сгенерированной CoT сжимаются в fingerprint �
 <details>
 <summary><strong>P68 · IRDS</strong> <sup>2026</sup> — 20% данных могут быть полезнее полного случайного набора в ряде режимов. <em>[Выборочно]</em></summary>
 
-**IRDS: Interpretable RLVR Data Selection via Verifier-Coupled Sparse Autoencoder Coverage**
+**[IRDS: Interpretable RLVR Data Selection via Verifier-Coupled Sparse Autoencoder Coverage](https://arxiv.org/html/2605.28247v1)**
 
 *27 мая 2026 · Li et al · исследование · 2605.28247v1*
 
@@ -2328,7 +2366,7 @@ Gradients сгенерированной CoT сжимаются в fingerprint �
 <details>
 <summary><strong>P70 · ResRL</strong> <sup>2026</sup> — Отрицательные решения используются через проекцию gradient residual. <em>[Выборочно]</em></summary>
 
-**ResRL: Boosting LLM Reasoning via Negative Sample Projection Residual Reinforcement Learning**
+**[ResRL: Boosting LLM Reasoning via Negative Sample Projection Residual Reinforcement Learning](https://arxiv.org/html/2605.00380v1)**
 
 *1 мая 2026 · Lin et al · исследование · 2605.00380v1*
 
@@ -2352,7 +2390,7 @@ Negative-token representations проецируются на low-rank positive s
 <details>
 <summary><strong>P73 · GradAlign</strong> <sup>2026</sup> — Данные выбираются по согласованности с validation gradient. <em>[Прочитан текст]</em></summary>
 
-**GradAlign: Gradient-Aligned Data Selection for LLM Reinforcement Learning**
+**[GradAlign: Gradient-Aligned Data Selection for LLM Reinforcement Learning](https://arxiv.org/html/2602.21492v1)**
 
 *25 февраля 2026 · Yang et al · исследование · 2602.21492v1*
 
@@ -2377,7 +2415,7 @@ Negative-token representations проецируются на low-rank positive s
 <details>
 <summary><strong>P74 · Plausible Negative Samples</strong> <sup>2026</sup> — Правдоподобность ошибочных reasoning traces влияет на обучение. <em>[Выборочно]</em></summary>
 
-**Not All Negative Samples Are Equal: LLMs Learn Better from Plausible Reasoning**
+**[Not All Negative Samples Are Equal: LLMs Learn Better from Plausible Reasoning](https://arxiv.org/html/2602.03516v1)**
 
 *3 февраля 2026 · Di et al · исследование · 2602.03516v1*
 
@@ -2402,17 +2440,19 @@ Negative-token representations проецируются на low-rank positive s
 <details>
 <summary><strong>P03 · Evaluating Code LMs</strong> <sup>2021</sup> — Pass@k измеряет покрытие решений, а не качество одного ответа. <em>[Выборочно]</em></summary>
 
-**Evaluating Large Language Models Trained on Code**
+**[Evaluating Large Language Models Trained on Code](https://arxiv.org/html/2107.03374v2)**
 
 *7 июля 2021 · Chen et al · исследование · 2107.03374v2*
 
-**Чтение:** Пока выборочно проверены разделы/результаты; полное чтение в очереди.
+**Чтение:** Выборочно: §2.1–2.2 и фрагмент приложения A об estimator pass@k. Полный текст и все приложения не прочитаны.
 
-**О чём работа.** Pass@k измеряет покрытие решений, а не качество одного ответа.
+**Вопрос и метод.** Как оценивать программы по функциональной корректности, а не совпадению текста? HumanEval содержит 164 вручную написанные Python-задачи с unit tests. Для pass@k генерируют n ≥ k решений, подсчитывают число прошедших тесты и используют комбинаторный estimator; в статье n=200, k≤100.
 
-Постановка и связь с другими методами разобраны в [справочном разделе](src/LLM_posttraining_research/reference.md#evaluation).
+**Что установили.** Приложение A объясняет смещение простой подстановки эмпирического pass@1 в формулу вероятности хотя бы одного успеха. Estimator учитывает выбор k попыток из n и позволяет сравнивать coverage при согласованных условиях. [Формула и пояснения](src/LLM_posttraining_research/reference.md#evaluation).
 
-**Источник.** Chen et al. **Evaluating Large Language Models Trained on Code**. 7 июля 2021. [arXiv:2107.03374](https://arxiv.org/abs/2107.03374).
+**Границы вывода.** Pass@k предполагает доступ к проверке правильности попыток. Он не означает, что пользователь или judge сможет выбрать верный ответ, и не равен качеству одного ответа. Прохождение конечного набора tests не доказывает общую корректность программы. Temperature, prompt и число попыток должны сопровождать score.
+
+**Связанное чтение:** [RLVR boundary](#p19), [ProRL](#p47), [оценка агентов](#p82).
 
 </details>
 
@@ -2421,7 +2461,7 @@ Negative-token representations проецируются на low-rank positive s
 <details>
 <summary><strong>P86 · CapTrack</strong> <sup>2026</sup> — Забывание проявляется в robustness, поведении и исполнении протокола, а не только в знаниях. <em>[Прочитан текст]</em></summary>
 
-**CapTrack: Multifaceted Evaluation of Forgetting in LLM Post-Training**
+**[CapTrack: Multifaceted Evaluation of Forgetting in LLM Post-Training](https://arxiv.org/html/2603.06610v2)**
 
 *19 февраля 2026 · Thede et al · исследование · 2603.06610v2*
 
@@ -2453,7 +2493,7 @@ Negative-token representations проецируются на low-rank positive s
 <details>
 <summary><strong>P26 · RL under Data Scarcity</strong> <sup>2026</sup> — Недостаток разметки и недостаток полезных rollouts — разные проблемы. <em>[Прочитан текст · обзор]</em></summary>
 
-**A Survey of Reinforcement Learning for Large Language Models under Data Scarcity: Challenges and Solutions**
+**[A Survey of Reinforcement Learning for Large Language Models under Data Scarcity: Challenges and Solutions](https://arxiv.org/html/2604.17312v1)**
 
 *19 апреля 2026 · Yu et al · обзор · 2604.17312v1*
 
@@ -2478,7 +2518,7 @@ Negative-token representations проецируются на low-rank positive s
 <details>
 <summary><strong>P82 · Evaluating LLM Agents</strong> <sup>2026</sup> — Успех агента зависит от среды, метрики, harness и повторяемости. <em>[Выборочно · обзор]</em></summary>
 
-**A Survey on Evaluation of LLM-based Agents**
+**[A Survey on Evaluation of LLM-based Agents](https://aclanthology.org/2026.findings-acl.1330.pdf)**
 
 *июль 2026 · Findings ACL · Yehudai et al · обзор · ACL 2026.findings-acl.1330*
 
@@ -2503,6 +2543,1946 @@ Negative-token representations проецируются на low-rank positive s
 [К карте](#atlas) · [К каталогу](#catalog) · [Обозначения](#evidence)
 
 ---
+
+<a name="training-resources"></a>
+
+## Среды и датасеты для post-training
+
+**117 ресурсов · 33 среды, интерфейса и task suites · 64 датасета/семейства · 10 инструментов · 10 оценочных ресурсов · проверено 2 декабря 2026**
+
+Каталог объединяет известные ресурсы открытого post-training и специализированные исследовательские среды. Для каждой позиции указаны роль, доступный тип данных/взаимодействия и условия использования. Это ссылки на конкретные релизы или официальные проекты; наборы семейств и производные версии могут пересекаться. Число позиций не означает число независимых корпусов.
+
+**Выбор по этапу:** [SFT](#data-sft) · [DPO / reward model](#data-preference) · [Math RLVR](#data-math) · [Code RLVR](#data-code) · [Агенты](#env-platforms) · [Tools](#env-tools) · [Safety](#data-safety) · [VLM](#data-multimodal).
+
+**Типы ресурсов различаются.** Статический датасет даёт примеры; среда возвращает observations и проверяет действия; training framework обновляет веса; benchmark измеряет результат. Для online RL дополнительно нужны reset, action/observation format и reward. Готовый CoT — teacher demonstration, а не новый on-policy rollout.
+
+**Отбор и проверка.** Использованы официальные GitHub-проекты, авторские dataset cards и опубликованные recipes. Ссылки открыты; установка, скачивание всех файлов, аудит лицензий компонентов и запуск сред не выполнялись. Условия доступа и версии меняются. Популярность здесь — качественный ориентир по использованию в открытой экосистеме, а не рейтинг downloads или доказательство превосходства. [Реестр ресурсов](src/LLM_posttraining_research/resources.json).
+
+<a name="resource-shortlist"></a>
+
+### Быстрый выбор · известные отправные точки
+
+- **Chat SFT + DPO:** UltraChat 200k и UltraFeedback binarized использованы в [Zephyr recipe](https://huggingface.co/HuggingFaceH4/zephyr-7b-beta); для полного открытого pipeline — [Tülu 3 SFT](#d02), [его preferences](#d22) и [статья P52](#p52).
+- **Первые math RLVR experiments:** [GSM8K train](#d25), [MATH train](#d26), [DAPO-Math-17k](#d36), [DeepScaleR](#d37); checker — [Math-Verify](#i10). Источники задач и reward parser нужно согласовать до сравнения recipes.
+- **Reasoning SFT / distillation:** [NuminaMath](#d27), [OpenR1-Math](#d30), [OpenMathReasoning](#d31), [OpenThoughts](#d32), [s1K](#d35).
+- **Code training с tests:** [APPS train](#d42), [Code Contests train](#d43), [TACO train](#d44), [Codeforces verifiable-prompts](#d46); execution backend — [SandboxFusion](#i09).
+- **SWE agents:** [SWE-Gym](#e21) и [SWE-smith](#e22) как обучающие источники; [SWE-bench](#e23) — отдельная оценка с соблюдением splits.
+- **Проверяемые агентные задачи:** [Reasoning Gym](#e05), [TextArena](#e06), [ALFWorld](#e26), [AppWorld train](#e16). Общие интерфейсы — [OpenEnv](#e01) и [Verifiers](#e02).
+- **Браузер и компьютер:** [BrowserGym](#e07), [MiniWoB++](#e08), [WebShop](#e09); более реалистичная оценка — [WebArena](#e10), [WorkArena](#e12), [OSWorld](#e13).
+- **Tool-use SFT:** [xLAM](#d47), [Glaive](#d48), [ToolACE](#d49), [AgentInstruct / AgentTuning](#d52). Offline demonstrations не заменяют реальный API/stateful rollout.
+- **Запуск обучения:** [verl](#i01), [TRL](#i02), [OpenRLHF](#i03), [NeMo RL](#i04), [slime](#i05), [AReaL](#i06), [SkyRL](#i07), [ART](#i08). Выбор зависит от модели, задачи и вычислительной инфраструктуры.
+
+<a name="resource-map"></a>
+
+### Карта ресурсов
+
+Нажмите на плитку, чтобы перейти к группе. Отдельная запись раскрывается по названию; номер E/D/I/B — постоянный адрес.
+
+<p>
+<a href="#env-platforms" title="Открыть: Среды и взаимодействие"><img src="src/LLM_posttraining_research/resources/env-platforms.svg" width="49%" alt="Среды и взаимодействие — открыть раздел"></a>
+<a href="#data-sft" title="Открыть: SFT и предпочтения"><img src="src/LLM_posttraining_research/resources/data-sft.svg" width="49%" alt="SFT и предпочтения — открыть раздел"></a>
+</p>
+
+<p>
+<a href="#data-math" title="Открыть: Reasoning и код"><img src="src/LLM_posttraining_research/resources/data-math.svg" width="49%" alt="Reasoning и код — открыть раздел"></a>
+<a href="#data-agents" title="Открыть: Агенты и поиск"><img src="src/LLM_posttraining_research/resources/data-agents.svg" width="49%" alt="Агенты и поиск — открыть раздел"></a>
+</p>
+
+<p>
+<a href="#data-safety" title="Открыть: Safety и мультимодальность"><img src="src/LLM_posttraining_research/resources/data-safety.svg" width="49%" alt="Safety и мультимодальность — открыть раздел"></a>
+<a href="#infra" title="Открыть: Инструменты и оценка"><img src="src/LLM_posttraining_research/resources/infra.svg" width="49%" alt="Инструменты и оценка — открыть раздел"></a>
+</p>
+
+<details>
+<summary><strong>Все группы каталога ресурсов</strong></summary>
+
+- **[E · Платформы, генераторы и agent RL suites](#env-platforms)** — 7 позиций.
+- **[E · Браузер и веб-задачи](#env-web)** — 6 позиций.
+- **[E · Компьютер и Android](#env-desktop)** — 3 позиций.
+- **[E · Tools, API, диалоги и SQL](#env-tools)** — 7 позиций.
+- **[E · Код, репозитории и терминал](#env-code)** — 5 позиций.
+- **[E · Текстовые миры, поиск и формальные доказательства](#env-simulators)** — 5 позиций.
+- **[D · SFT, диалоги и многоязычность](#data-sft)** — 14 позиций.
+- **[D · Предпочтения и reward modeling](#data-preference)** — 10 позиций.
+- **[D · Математика и reasoning traces](#data-math)** — 14 позиций.
+- **[D · Программирование и execution rewards](#data-code)** — 8 позиций.
+- **[D · Tool calling и agent trajectories](#data-agents)** — 6 позиций.
+- **[D · Поиск, QA и multi-hop](#data-search)** — 6 позиций.
+- **[D · Safety и guard models](#data-safety)** — 4 позиций.
+- **[D · Мультимодальные инструкции](#data-multimodal)** — 2 позиций.
+- **[I · Training frameworks, sandboxes и verifiers](#infra)** — 10 позиций.
+- **[B · Оценочные наборы и защищённые splits](#holdout)** — 10 позиций.
+
+</details>
+
+<a name="env-platforms"></a>
+
+### E · Платформы, генераторы и agent RL suites
+
+**7 позиций** · [Карта ресурсов](#resource-map) · [Быстрый выбор](#resource-shortlist)
+
+<a name="e01"></a>
+
+<details>
+<summary><strong>E01 · OpenEnv</strong> · RL / eval interface</summary>
+
+**[OpenEnv](https://github.com/openenv/OpenEnv)**
+
+**Что доступно.** Единый интерфейс reset/step/state и изолированные среды для agentic RL; интеграции с training frameworks.
+
+**Для обучения и сравнения.** Это платформа и каталог, а не один датасет. Состав tasks и reward определяется выбранной средой.
+
+[К группе](#env-platforms) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="e02"></a>
+
+<details>
+<summary><strong>E02 · Verifiers</strong> · RL / eval interface</summary>
+
+**[Verifiers](https://github.com/PrimeIntellect-ai/verifiers)**
+
+**Что доступно.** Библиотека описания RL environments, rollouts и reward rubrics; полезна для собственных проверяемых задач и multi-turn агентов.
+
+**Для обучения и сравнения.** Наличие rubric не гарантирует корректный reward. Фиксировать версию среды, генератор и правила оценки.
+
+[К группе](#env-platforms) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="e03"></a>
+
+<details>
+<summary><strong>E03 · AgentGym</strong> · agent training suite</summary>
+
+**[AgentGym](https://github.com/WooooDyy/AgentGym)**
+
+**Что доступно.** Унифицированные agent environments и данные взаимодействий для разных типов задач.
+
+**Для обучения и сравнения.** Траектории и task splits различаются между средами. Проверять ресурсы конкретного server, а не ожидать единый готовый train set.
+
+[К группе](#env-platforms) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="e04"></a>
+
+<details>
+<summary><strong>E04 · RAGEN</strong> · multi-turn RL</summary>
+
+**[RAGEN](https://github.com/mll-lab-nu/RAGEN)**
+
+**Что доступно.** Framework для обучения взаимодействующих агентов, StarPO и диагностики reasoning collapse.
+
+**Для обучения и сравнения.** Контролировать masks наблюдений, состояние среды и reset между rollouts. Текущий репозиторий переехал в mll-lab-nu.
+
+[К группе](#env-platforms) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="e05"></a>
+
+<details>
+<summary><strong>E05 · Reasoning Gym</strong> · generative RLVR</summary>
+
+**[Reasoning Gym](https://github.com/open-thought/reasoning-gym)**
+
+**Что доступно.** Процедурные задачи на арифметику, логику, символы и другие виды reasoning с генераторами ответов.
+
+**Для обучения и сравнения.** Разделять seeds и семейства задач; новая случайная строка не обязательно является новой независимой задачей.
+
+[К группе](#env-platforms) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="e06"></a>
+
+<details>
+<summary><strong>E06 · TextArena</strong> · games / self-play</summary>
+
+**[TextArena](https://github.com/TextArena/TextArena)**
+
+**Что доступно.** Коллекция текстовых игр с интерфейсом для LLM, evaluation и reinforcement learning.
+
+**Для обучения и сравнения.** Для multiplayer учитывать противников, matchmaking и правила победы; результат self-play зависит от пула opponents.
+
+[К группе](#env-platforms) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="e31"></a>
+
+<details>
+<summary><strong>E31 · AgentGym-RL</strong> · multi-turn agent RL</summary>
+
+**[AgentGym-RL](https://github.com/WooooDyy/AgentGym-RL)**
+
+**Что доступно.** Training framework и примеры обучения на задачах AgentGym, в том числе длинные взаимодействия.
+
+**Для обучения и сравнения.** У разных сред разные зависимости и rewards; published example не означает, что весь исходный benchmark допустим для обучения.
+
+[К группе](#env-platforms) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="env-web"></a>
+
+### E · Браузер и веб-задачи
+
+**6 позиций** · [Карта ресурсов](#resource-map) · [Быстрый выбор](#resource-shortlist)
+
+<a name="e07"></a>
+
+<details>
+<summary><strong>E07 · BrowserGym</strong> · browser interface</summary>
+
+**[BrowserGym](https://github.com/ServiceNow/BrowserGym)**
+
+**Что доступно.** Gym-интерфейс браузера и подключения к web-task suites; наблюдения и действия агента можно использовать для rollouts.
+
+**Для обучения и сравнения.** Сам BrowserGym не задаёт универсальный reward или train/test split. Они приходят из подключённого benchmark.
+
+[К группе](#env-web) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="e08"></a>
+
+<details>
+<summary><strong>E08 · MiniWoB++</strong> · RL / generated tasks</summary>
+
+**[MiniWoB++](https://github.com/Farama-Foundation/miniwob-plusplus)**
+
+**Что доступно.** Небольшие web-interaction задачи: формы, клики, выбор элементов, взаимодействие с UI.
+
+**Для обучения и сравнения.** Удобен для контролируемых экспериментов; сложность и реалистичность отличаются от полноценных сайтов. Разделять seeds.
+
+[К группе](#env-web) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="e09"></a>
+
+<details>
+<summary><strong>E09 · WebShop</strong> · train + eval tasks</summary>
+
+**[WebShop](https://github.com/princeton-nlp/WebShop)**
+
+**Что доступно.** Покупка товаров по текстовой инструкции с поиском и навигацией по каталогу; есть обучающие и оценочные постановки.
+
+**Для обучения и сравнения.** Соблюдать исходное разбиение инструкций и версию каталога; успех по атрибутам не равен качеству любого shopping agent.
+
+[К группе](#env-web) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="e10"></a>
+
+<details>
+<summary><strong>E10 · WebArena</strong> · benchmark / custom train tasks</summary>
+
+**[WebArena](https://github.com/web-arena-x/webarena)**
+
+**Что доступно.** Реалистичные сайты и проверяемые задачи на web-навигацию и изменение состояния.
+
+**Для обучения и сравнения.** Основной релиз ориентирован на benchmark. Для RL использовать отдельные обучающие задачи; исходные test tasks оставить для оценки.
+
+[К группе](#env-web) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="e11"></a>
+
+<details>
+<summary><strong>E11 · VisualWebArena</strong> · multimodal benchmark</summary>
+
+**[VisualWebArena](https://github.com/web-arena-x/visualwebarena)**
+
+**Что доступно.** Визуальные web-задачи, где важны изображения и состояние страниц.
+
+**Для обучения и сравнения.** Это не готовая SFT-смесь. Training tasks и demonstrations готовить с отдельным протоколом; фиксировать screenshot/action format.
+
+[К группе](#env-web) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="e12"></a>
+
+<details>
+<summary><strong>E12 · WorkArena</strong> · enterprise benchmark / task generator</summary>
+
+**[WorkArena](https://github.com/ServiceNow/WorkArena)**
+
+**Что доступно.** Задачи делового пользователя в ServiceNow: формы, списки, поиск информации и workflow.
+
+**Для обучения и сравнения.** Требуется соответствующая instance и setup. Варианты задач и доступность инфраструктуры влияют на воспроизводимость.
+
+[К группе](#env-web) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="env-desktop"></a>
+
+### E · Компьютер и Android
+
+**3 позиций** · [Карта ресурсов](#resource-map) · [Быстрый выбор](#resource-shortlist)
+
+<a name="e13"></a>
+
+<details>
+<summary><strong>E13 · OSWorld</strong> · desktop benchmark</summary>
+
+**[OSWorld](https://github.com/xlang-ai/OSWorld)**
+
+**Что доступно.** Открытые задачи в реальных компьютерных приложениях с проверкой результата в состоянии ОС.
+
+**Для обучения и сравнения.** Benchmark tasks не становятся train set автоматически. Для обучения выделять отдельные задачи/образы; фиксировать VM и разрешение экрана.
+
+[К группе](#env-desktop) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="e14"></a>
+
+<details>
+<summary><strong>E14 · AndroidWorld</strong> · Android environment + benchmark</summary>
+
+**[AndroidWorld](https://github.com/google-research/android_world)**
+
+**Что доступно.** Программируемые задачи Android и проверка успешности действий на устройстве или эмуляторе.
+
+**Для обучения и сравнения.** Нужны воспроизводимые emulator/app versions и reset. Отдельно определять обучающие задания и финальную оценку.
+
+[К группе](#env-desktop) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="e15"></a>
+
+<details>
+<summary><strong>E15 · AndroidEnv</strong> · Android RL interface</summary>
+
+**[AndroidEnv](https://github.com/google-deepmind/android_env)**
+
+**Что доступно.** Интерфейс RL к Android-устройству, действиям и наблюдениям; основа для собственных interactive tasks.
+
+**Для обучения и сравнения.** Готовые приложения, rewards и task distribution нужно выбрать. Интерфейс сам по себе не даёт большого корпуса trajectories.
+
+[К группе](#env-desktop) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="env-tools"></a>
+
+### E · Tools, API, диалоги и SQL
+
+**7 позиций** · [Карта ресурсов](#resource-map) · [Быстрый выбор](#resource-shortlist)
+
+<a name="e16"></a>
+
+<details>
+<summary><strong>E16 · AppWorld</strong> · explicit train/dev/test</summary>
+
+**[AppWorld](https://github.com/StonyBrookNLP/appworld)**
+
+**Что доступно.** Мир приложений и API с состоянием, программными задачами и evaluator; опубликованы train, dev, test_normal и test_challenge.
+
+**Для обучения и сравнения.** Train предназначен в том числе для demonstrations/RL. Dev — tuning; test — итоговая оценка. Ground-truth solutions нельзя показывать агенту на test.
+
+[К группе](#env-tools) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="e17"></a>
+
+<details>
+<summary><strong>E17 · τ-bench</strong> · tool-agent-user benchmark</summary>
+
+**[τ-bench](https://github.com/sierra-research/tau-bench)**
+
+**Что доступно.** Диалог пользователя с агентом, инструментами и правилами домена; оценивается выполнение задачи в среде.
+
+**Для обучения и сравнения.** Фиксировать user simulator, policy documents и tool schemas. Для обучения нужен отделённый task pool, а не переиспользованный leaderboard test.
+
+[К группе](#env-tools) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="e18"></a>
+
+<details>
+<summary><strong>E18 · τ²-bench</strong> · tool / text / voice benchmark</summary>
+
+**[τ²-bench](https://github.com/sierra-research/tau2-bench)**
+
+**Что доступно.** Развитие τ-bench с взаимодействием пользователя и агента; текущий репозиторий включает версии text/voice и локализации.
+
+**Для обучения и сравнения.** Сравнивать только согласованные benchmark version, язык и simulator. Набор возможностей меняется между релизами.
+
+[К группе](#env-tools) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="e19"></a>
+
+<details>
+<summary><strong>E19 · ToolSandbox</strong> · stateful tool benchmark</summary>
+
+**[ToolSandbox](https://github.com/apple-aiml-research/ToolSandbox)**
+
+**Что доступно.** Задачи на несколько вызовов инструментов, состояние, зависимости и ограничения; sandbox воспроизводит окружение.
+
+**Для обучения и сравнения.** Проверять permitted task splits, доступный агенту контекст и состояние. База оценки не равна готовому RL curriculum.
+
+[К группе](#env-tools) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="e20"></a>
+
+<details>
+<summary><strong>E20 · ToolBench</strong> · training data + tool platform</summary>
+
+**[ToolBench](https://github.com/OpenBMB/ToolBench)**
+
+**Что доступно.** Tool-learning инструкции, API-вызовы и связанные tooling/evaluation компоненты; источник для обучения tool use.
+
+**Для обучения и сравнения.** Часть инструментов зависит от внешних API и их доступности. Статические traces и live environment дают разные виды опыта.
+
+[К группе](#env-tools) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="e30"></a>
+
+<details>
+<summary><strong>E30 · BIRD-Interact</strong> · interactive SQL benchmark</summary>
+
+**[BIRD-Interact](https://github.com/bird-bench/BIRD-Interact)**
+
+**Что доступно.** Динамические задачи взаимодействия с базой данных и исправления SQL через feedback.
+
+**Для обучения и сравнения.** Одна успешная SQL-команда может быть случайно верной на текущей БД. Проверять hidden state, разрешённые действия и отдельные train/eval задачи.
+
+[К группе](#env-tools) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="e32"></a>
+
+<details>
+<summary><strong>E32 · BFCL</strong> · function-calling evaluation</summary>
+
+**[BFCL](https://github.com/ShishirPatil/gorilla)**
+
+**Что доступно.** Berkeley Function Calling Leaderboard и связанные данные/код проекта Gorilla; проверка вызовов функций.
+
+**Для обучения и сравнения.** BFCL — прежде всего оценка, а не stateful RL environment. Для обучения использовать самостоятельный function-calling train set, например D47–D49.
+
+[К группе](#env-tools) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="env-code"></a>
+
+### E · Код, репозитории и терминал
+
+**5 позиций** · [Карта ресурсов](#resource-map) · [Быстрый выбор](#resource-shortlist)
+
+<a name="e21"></a>
+
+<details>
+<summary><strong>E21 · SWE-Gym</strong> · training environments</summary>
+
+**[SWE-Gym](https://github.com/SWE-Gym/SWE-Gym)**
+
+**Что доступно.** Реальные repository-level задачи с executable environments и test verification для обучения SWE agents и verifiers.
+
+**Для обучения и сравнения.** В README отмечен git shortcut, допускающий reward hacking: перед training нужен описанный авторами cleanup. Не смешивать с test SWE-bench.
+
+[К группе](#env-code) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="e22"></a>
+
+<details>
+<summary><strong>E22 · SWE-smith</strong> · training-task generation</summary>
+
+**[SWE-smith](https://github.com/SWE-bench/SWE-smith)**
+
+**Что доступно.** Генерация проверяемых задач исправления кода и траекторий для SWE agents на основе репозиториев.
+
+**Для обучения и сравнения.** Нужны корректные failing/passing tests; отделять новые fault instances от повторов одной codebase и benchmark overlap.
+
+[К группе](#env-code) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="e23"></a>
+
+<details>
+<summary><strong>E23 · SWE-bench</strong> · benchmark + designated train split</summary>
+
+**[SWE-bench](https://github.com/SWE-bench/SWE-bench)**
+
+**Что доступно.** Repository-level исправление GitHub issues с executable test harness; есть разные варианты и подмножества релиза.
+
+**Для обучения и сравнения.** Использовать train там, где он предусмотрен. Lite/Verified test остаются оценкой; версии задач и Docker images нужно фиксировать.
+
+[К группе](#env-code) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="e24"></a>
+
+<details>
+<summary><strong>E24 · Terminal-Bench</strong> · terminal benchmark · legacy repo</summary>
+
+**[Terminal-Bench](https://github.com/harbor-framework/terminal-bench-1)**
+
+**Что доступно.** Набор проверяемых задач командной строки; ссылка ведёт на сохранённый репозиторий Terminal-Bench 1.
+
+**Для обучения и сравнения.** Для Terminal-Bench 2.0 использовать Harbor (E33). Сам набор benchmark задач не считать разрешённым train corpus по умолчанию.
+
+[К группе](#env-code) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="e33"></a>
+
+<details>
+<summary><strong>E33 · Harbor</strong> · harness + RL rollouts</summary>
+
+**[Harbor](https://github.com/harbor-framework/harbor)**
+
+**Что доступно.** Harbor запускает изолированные task environments и поддерживает генерацию rollouts для RL; официальный harness Terminal-Bench 2.0.
+
+**Для обучения и сравнения.** Выбирать собственные training tasks и pinned dataset version. Поддержка harness не означает готовность любого benchmark для training.
+
+[К группе](#env-code) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="env-simulators"></a>
+
+### E · Текстовые миры, поиск и формальные доказательства
+
+**5 позиций** · [Карта ресурсов](#resource-map) · [Быстрый выбор](#resource-shortlist)
+
+<a name="e25"></a>
+
+<details>
+<summary><strong>E25 · ScienceWorld</strong> · train/dev/test text tasks</summary>
+
+**[ScienceWorld](https://github.com/allenai/ScienceWorld)**
+
+**Что доступно.** Текстовая научная среда: эксперименты, предметы, действия и проверяемые цели.
+
+**Для обучения и сравнения.** Соблюдать разбиения и вариации задач. Reward может отражать промежуточный progress, а не только завершение цели.
+
+[К группе](#env-simulators) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="e26"></a>
+
+<details>
+<summary><strong>E26 · ALFWorld</strong> · interactive train + eval</summary>
+
+**[ALFWorld](https://github.com/alfworld/alfworld)**
+
+**Что доступно.** Домашние задачи и текстовое взаимодействие с миром, связанным с embodied environments.
+
+**Для обучения и сравнения.** Различать текстовый режим и визуальную embodied постановку; учитывать seen/unseen splits и валидность action space.
+
+[К группе](#env-simulators) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="e27"></a>
+
+<details>
+<summary><strong>E27 · TextWorld</strong> · procedural text games</summary>
+
+**[TextWorld](https://github.com/microsoft/TextWorld)**
+
+**Что доступно.** Генератор текстовых миров и целей для RL с контролируемой сложностью.
+
+**Для обучения и сравнения.** Исторически важный RL toolkit; современный LLM training loop подключается отдельно. Не переносить результаты игрушечной игры на реальные tools.
+
+[К группе](#env-simulators) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="e28"></a>
+
+<details>
+<summary><strong>E28 · LeanDojo</strong> · formal proof interaction</summary>
+
+**[LeanDojo](https://github.com/lean-dojo/LeanDojo)**
+
+**Что доступно.** Извлечение данных и программное взаимодействие с Lean; proof state, tactic и результат проверки образуют проверяемую среду.
+
+**Для обучения и сравнения.** Фиксировать Lean/mathlib revisions и split теорем; доступ к библиотеке и поиск premises входят в условия. Связанный материал — атлас формальной математики.
+
+[К группе](#env-simulators) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="e29"></a>
+
+<details>
+<summary><strong>E29 · Search-R1</strong> · retrieval-augmented RL</summary>
+
+**[Search-R1](https://github.com/PeterGriffinJin/Search-R1)**
+
+**Что доступно.** Training recipe и взаимодействие reasoning-модели с поиском на базе verl; reward можно связать с правильностью ответа.
+
+**Для обучения и сравнения.** Корпус поиска, retriever, число запросов и доступ к ответам должны быть согласованы. Это task-specific training stack, а не универсальный browser.
+
+[К группе](#env-simulators) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="data-sft"></a>
+
+### D · SFT, диалоги и многоязычность
+
+**14 позиций** · [Карта ресурсов](#resource-map) · [Быстрый выбор](#resource-shortlist)
+
+<a name="d01"></a>
+
+<details>
+<summary><strong>D01 · UltraChat 200k</strong> · SFT · synthetic conversations</summary>
+
+**[UltraChat 200k](https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k)**
+
+**Что доступно.** Отфильтрованные многошаговые диалоги UltraChat в conversational формате; использованы в Zephyr.
+
+**Для обучения и сравнения.** Различать train_sft, test_sft и generation subsets; одинаковые диалоги могут встречаться в составных смесях.
+
+[К группе](#data-sft) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d02"></a>
+
+<details>
+<summary><strong>D02 · Tülu 3 SFT</strong> · SFT · published mixture</summary>
+
+**[Tülu 3 SFT](https://huggingface.co/datasets/allenai/tulu-3-sft-mixture)**
+
+**Что доступно.** Открытая SFT-смесь Tülu 3 с разными навыками и происхождением компонентов.
+
+**Для обучения и сравнения.** Карточка указывает отдельные лицензии компонентов и non-commercial части. Верхнеуровневая лицензия смеси не заменяет проверку поднаборов.
+
+[К группе](#data-sft) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d03"></a>
+
+<details>
+<summary><strong>D03 · OpenAssistant OASST1</strong> · SFT · human conversation trees</summary>
+
+**[OpenAssistant OASST1](https://huggingface.co/datasets/OpenAssistant/oasst1)**
+
+**Что доступно.** Деревья диалогов OpenAssistant с сообщениями, ролями и метаданными качества.
+
+**Для обучения и сравнения.** Сначала собрать допустимые ветки и роли; дерево не является готовым плоским chat-примером. Ratings не всегда равны pairwise preferences.
+
+[К группе](#data-sft) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d04"></a>
+
+<details>
+<summary><strong>D04 · OpenAssistant OASST2</strong> · SFT · extended OpenAssistant</summary>
+
+**[OpenAssistant OASST2](https://huggingface.co/datasets/OpenAssistant/oasst2)**
+
+**Что доступно.** Следующий релиз OpenAssistant с человеческими сообщениями и conversation trees.
+
+**Для обучения и сравнения.** Проверять пересечение с OASST1 и точный snapshot; нельзя просто склеить версии и считать все строки новыми.
+
+[К группе](#data-sft) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d05"></a>
+
+<details>
+<summary><strong>D05 · OpenOrca</strong> · SFT · synthetic explanations</summary>
+
+**[OpenOrca](https://huggingface.co/datasets/Open-Orca/OpenOrca)**
+
+**Что доступно.** Ответы и объяснения teacher-моделей на instruction tasks; известный источник открытых instruction mixtures.
+
+**Для обучения и сравнения.** Качество teacher и task provenance неоднородны. Для оценки generalization нужно исключать пересечения задач с evaluation.
+
+[К группе](#data-sft) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d06"></a>
+
+<details>
+<summary><strong>D06 · Magpie Pro</strong> · SFT · synthetic prompts/responses</summary>
+
+**[Magpie Pro](https://huggingface.co/datasets/Magpie-Align/Magpie-Pro-300K-Filtered)**
+
+**Что доступно.** Magpie Pro — автоматически полученные instruction-response данные, здесь конкретный filtered 300K release.
+
+**Для обучения и сравнения.** Выбранная версия, teacher и фильтры важны. Название семейства Magpie не задаёт один неизменный набор данных.
+
+[К группе](#data-sft) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d07"></a>
+
+<details>
+<summary><strong>D07 · WildChat</strong> · SFT · real-user conversations</summary>
+
+**[WildChat](https://huggingface.co/datasets/allenai/WildChat-1M)**
+
+**Что доступно.** WildChat содержит опубликованные разговоры пользователей с моделями и metadata.
+
+**Для обучения и сравнения.** Проверять качество, вредоносный контент, редактирование персональных данных и chat roles; реальный диалог не является gold answer.
+
+[К группе](#data-sft) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d08"></a>
+
+<details>
+<summary><strong>D08 · LMSYS Chat</strong> · SFT / analysis · user chats</summary>
+
+**[LMSYS Chat](https://huggingface.co/datasets/lmsys/lmsys-chat-1m)**
+
+**Что доступно.** LMSYS Chat 1M — разговоры пользователей с разными моделями, полезные для анализа запросов и подготовки conversational data.
+
+**Для обучения и сравнения.** Доступ может требовать принятия условий. Ответы разных моделей неодинаковы по качеству; нужна фильтрация, а не обучение на всём подряд.
+
+[К группе](#data-sft) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d09"></a>
+
+<details>
+<summary><strong>D09 · Infinity-Instruct</strong> · SFT · instruction collection</summary>
+
+**[Infinity-Instruct](https://huggingface.co/datasets/BAAI/Infinity-Instruct)**
+
+**Что доступно.** Infinity-Instruct объединяет большие instruction поднаборы для открытого instruction tuning.
+
+**Для обучения и сравнения.** Выбирать конкретный subset/revision и учитывать дубли, источники и различие общих/специализированных задач.
+
+[К группе](#data-sft) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d10"></a>
+
+<details>
+<summary><strong>D10 · OpenHermes 2.5</strong> · SFT · curated mixture</summary>
+
+**[OpenHermes 2.5](https://huggingface.co/datasets/teknium/OpenHermes-2.5)**
+
+**Что доступно.** OpenHermes 2.5 — известная смесь synthetic instruction data для chat-моделей.
+
+**Для обучения и сравнения.** Это смесь с перекрывающимися источниками. При добавлении других наборов сначала дедуплицировать prompts и answers.
+
+[К группе](#data-sft) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d11"></a>
+
+<details>
+<summary><strong>D11 · SmolTalk</strong> · SFT · skills mixture</summary>
+
+**[SmolTalk](https://huggingface.co/datasets/HuggingFaceTB/smoltalk)**
+
+**Что доступно.** SmolTalk объединяет instruction data разных навыков для обучения небольших chat-моделей.
+
+**Для обучения и сравнения.** Состав и формат зависят от релиза. Зафиксировать выбранный subset, template и политику loss на assistant messages.
+
+[К группе](#data-sft) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d12"></a>
+
+<details>
+<summary><strong>D12 · No Robots</strong> · SFT · human-written</summary>
+
+**[No Robots](https://huggingface.co/datasets/HuggingFaceH4/no_robots)**
+
+**Что доступно.** No Robots — небольшой набор человеческих instruction/response примеров, полезный как альтернатива полностью synthetic SFT.
+
+**Для обучения и сравнения.** Меньший объём не делает данные универсальным gold standard; оценивать покрытие задач и отдельный test split.
+
+[К группе](#data-sft) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d13"></a>
+
+<details>
+<summary><strong>D13 · Aya Dataset</strong> · SFT · multilingual</summary>
+
+**[Aya Dataset](https://huggingface.co/datasets/CohereLabs/aya_dataset)**
+
+**Что доступно.** Aya Dataset — многоязычные instruction данные с человеческим вкладом.
+
+**Для обучения и сравнения.** Языки представлены неравномерно. Проверять качество переводов, письменности и доли языков; переезд namespace отражён в ссылке CohereLabs.
+
+[К группе](#data-sft) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d14"></a>
+
+<details>
+<summary><strong>D14 · FLAN</strong> · SFT · task mixtures</summary>
+
+**[FLAN](https://github.com/google-research/FLAN)**
+
+**Что доступно.** FLAN — семейство instruction-formatted задач и коллекций для instruction tuning.
+
+**Для обучения и сравнения.** Не один JSON с одной лицензией. Нужен конкретный release, task list и исключение evaluation задач из смеси.
+
+[К группе](#data-sft) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="data-preference"></a>
+
+### D · Предпочтения и reward modeling
+
+**10 позиций** · [Карта ресурсов](#resource-map) · [Быстрый выбор](#resource-shortlist)
+
+<a name="d15"></a>
+
+<details>
+<summary><strong>D15 · HH-RLHF</strong> · RM / DPO · human comparisons</summary>
+
+**[HH-RLHF](https://huggingface.co/datasets/Anthropic/hh-rlhf)**
+
+**Что доступно.** HH-RLHF содержит chosen/rejected ответы и поднаборы helpfulness/harmlessness.
+
+**Для обучения и сравнения.** Отдельные red-teaming материалы имеют другой формат. Chosen не обязательно безошибочен, а harm/helpfulness — разные цели.
+
+[К группе](#data-preference) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d16"></a>
+
+<details>
+<summary><strong>D16 · SHP</strong> · RM / DPO · human preference proxy</summary>
+
+**[SHP](https://huggingface.co/datasets/stanfordnlp/SHP)**
+
+**Что доступно.** Stanford Human Preferences использует пары ответов с человеческими preference signals.
+
+**Для обучения и сравнения.** Социальная оценка и время публикации могут влиять на метку. Согласовать conversion в chosen/rejected и сохранять исходные scores.
+
+[К группе](#data-preference) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d17"></a>
+
+<details>
+<summary><strong>D17 · UltraFeedback</strong> · RM / ranking · AI feedback</summary>
+
+**[UltraFeedback](https://huggingface.co/datasets/openbmb/UltraFeedback)**
+
+**Что доступно.** UltraFeedback содержит несколько completions и многокритериальные оценки teacher/judge.
+
+**Для обучения и сравнения.** Исходный рейтинг не готовая DPO-пара. Выбор лучшего/худшего, ties и свёртка критериев меняют обучение.
+
+[К группе](#data-preference) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d18"></a>
+
+<details>
+<summary><strong>D18 · UltraFeedback binarized</strong> · DPO · binarized AI feedback</summary>
+
+**[UltraFeedback binarized](https://huggingface.co/datasets/HuggingFaceH4/ultrafeedback_binarized)**
+
+**Что доступно.** Подготовленная pairwise версия UltraFeedback, использованная в открытом alignment pipeline Zephyr.
+
+**Для обучения и сравнения.** Не склеивать с исходным UltraFeedback как независимые данные. Проверять выбранный train/test subset и способ бинаризации.
+
+[К группе](#data-preference) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d19"></a>
+
+<details>
+<summary><strong>D19 · Nectar</strong> · RM / preference learning</summary>
+
+**[Nectar](https://huggingface.co/datasets/berkeley-nest/Nectar)**
+
+**Что доступно.** Nectar — набор prompts с ранжированными ответами, удобный для получения preference pairs.
+
+**Для обучения и сравнения.** Разворачивание одного ranking во множество пар увеличивает число строк, но не число независимых запросов.
+
+[К группе](#data-preference) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d20"></a>
+
+<details>
+<summary><strong>D20 · HelpSteer2</strong> · RM · human scalar ratings</summary>
+
+**[HelpSteer2](https://huggingface.co/datasets/nvidia/HelpSteer2)**
+
+**Что доступно.** HelpSteer2 даёт человеческие атрибутные оценки ответов для reward modeling.
+
+**Для обучения и сравнения.** Scalar ratings не следует молча считать готовыми preference pairs. Выбор атрибутов и агрегация определяют смысл reward.
+
+[К группе](#data-preference) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d21"></a>
+
+<details>
+<summary><strong>D21 · HelpSteer3</strong> · RM / feedback · human comparisons</summary>
+
+**[HelpSteer3](https://huggingface.co/datasets/nvidia/HelpSteer3)**
+
+**Что доступно.** HelpSteer3 включает preference samples с силой предпочтения и объяснениями разметчиков; есть дополнительные feedback/edit конфигурации.
+
+**Для обучения и сравнения.** Выбирать нужную конфигурацию. Значение 0 — tie, знак зависит от порядка response1/response2; сохранять силу и направление предпочтения.
+
+[К группе](#data-preference) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d22"></a>
+
+<details>
+<summary><strong>D22 · Tülu 3 preferences</strong> · DPO · recipe-specific mixture</summary>
+
+**[Tülu 3 preferences](https://huggingface.co/datasets/allenai/llama-3.1-tulu-3-8b-preference-mixture)**
+
+**Что доступно.** Preference mixture для Llama-3.1-Tülu-3-8B связывает prompt, выбранный и отклонённый ответы в опубликованном рецепте.
+
+**Для обучения и сравнения.** Ответы зависят от candidate policies и judges. Это не универсальные человеческие labels для любого backbone.
+
+[К группе](#data-preference) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d23"></a>
+
+<details>
+<summary><strong>D23 · Skywork Reward Preference</strong> · RM / DPO · filtered pairs</summary>
+
+**[Skywork Reward Preference](https://huggingface.co/datasets/Skywork/Skywork-Reward-Preference-80K-v0.2)**
+
+**Что доступно.** Skywork Reward Preference 80K v0.2 — конкретный релиз preference pairs для reward training.
+
+**Для обучения и сравнения.** Фиксировать v0.2 и provenance; значок версии не означает одинаковые примеры с другими Skywork releases.
+
+[К группе](#data-preference) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d24"></a>
+
+<details>
+<summary><strong>D24 · UltraInteract pair</strong> · RM / preference · reasoning trajectories</summary>
+
+**[UltraInteract pair](https://huggingface.co/datasets/openbmb/UltraInteract_pair)**
+
+**Что доступно.** UltraInteract_pair содержит пары взаимодействий/решений для математических и кодовых reasoning задач.
+
+**Для обучения и сравнения.** Учитывать структуру trajectories, а не только финальный answer. Pairwise training и RL с исполняемым verifier — разные постановки.
+
+[К группе](#data-preference) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="data-math"></a>
+
+### D · Математика и reasoning traces
+
+**14 позиций** · [Карта ресурсов](#resource-map) · [Быстрый выбор](#resource-shortlist)
+
+<a name="d25"></a>
+
+<details>
+<summary><strong>D25 · GSM8K</strong> · SFT / RLVR · train split</summary>
+
+**[GSM8K](https://huggingface.co/datasets/openai/gsm8k)**
+
+**Что доступно.** GSM8K: школьные текстовые математические задачи с решениями и численными ответами.
+
+**Для обучения и сравнения.** Обучаться на train; test оставить для оценки. Числовой parser, units и формат финального ответа влияют на reward.
+
+[К группе](#data-math) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d26"></a>
+
+<details>
+<summary><strong>D26 · MATH</strong> · SFT / RLVR · train split</summary>
+
+**[MATH](https://github.com/hendrycks/math)**
+
+**Что доступно.** MATH: competition mathematics, решения и финальные ответы; источник многих math recipes и производных наборов.
+
+**Для обучения и сравнения.** MATH-500 — производная оценочная выборка, а не дополнительный train set. Разделять original train/test и lineage производных.
+
+[К группе](#data-math) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d27"></a>
+
+<details>
+<summary><strong>D27 · NuminaMath CoT</strong> · SFT / distillation · CoT</summary>
+
+**[NuminaMath CoT](https://huggingface.co/datasets/project-numina/NuminaMath-CoT)**
+
+**Что доступно.** NuminaMath-CoT содержит математические задачи с текстовыми решениями.
+
+**Для обучения и сравнения.** Для RL брать prompts и проверяемый answer отдельно от teacher trace; корректный финальный ответ не доказывает правильность всего CoT.
+
+[К группе](#data-math) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d28"></a>
+
+<details>
+<summary><strong>D28 · NuminaMath TIR</strong> · SFT · tool-integrated reasoning</summary>
+
+**[NuminaMath TIR](https://huggingface.co/datasets/project-numina/NuminaMath-TIR)**
+
+**Что доступно.** NuminaMath-TIR — решения с вычислительными tool interactions.
+
+**Для обучения и сравнения.** В training pipeline нужны согласованные tool schemas, кодовый sandbox и masks observations. Не превращать tool output в произвольные assistant tokens.
+
+[К группе](#data-math) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d29"></a>
+
+<details>
+<summary><strong>D29 · NuminaMath 1.5</strong> · SFT / RLVR preparation</summary>
+
+**[NuminaMath 1.5](https://huggingface.co/datasets/project-numina/NuminaMath-1.5)**
+
+**Что доступно.** NuminaMath-1.5 — обновлённый math release с задачами и решениями.
+
+**Для обучения и сравнения.** Не считать CoT, TIR и 1.5 независимыми корпусами: проверять пересечения по исходной задаче и источнику.
+
+[К группе](#data-math) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d30"></a>
+
+<details>
+<summary><strong>D30 · OpenR1 Math 220k</strong> · SFT / reasoning distillation</summary>
+
+**[OpenR1 Math 220k](https://huggingface.co/datasets/open-r1/OpenR1-Math-220k)**
+
+**Что доступно.** OpenR1-Math-220k — открытые задачи и сгенерированные reasoning solutions для math post-training.
+
+**Для обучения и сравнения.** Teacher generation, filtering и число решений на задачу влияют на полезность. Для RL нужна собственная верификация reward labels.
+
+[К группе](#data-math) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d31"></a>
+
+<details>
+<summary><strong>D31 · OpenMathReasoning</strong> · SFT / TIR / selection</summary>
+
+**[OpenMathReasoning](https://huggingface.co/datasets/nvidia/OpenMathReasoning)**
+
+**Что доступно.** OpenMathReasoning включает CoT, tool-integrated solutions, solution-selection samples и problem-only часть.
+
+**Для обучения и сравнения.** Выбирать конфигурацию по цели. GenSelect и problem-only не взаимозаменяемы с обычным supervised solution; учитывать стоимость teacher генерации.
+
+[К группе](#data-math) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d32"></a>
+
+<details>
+<summary><strong>D32 · OpenThoughts 114k</strong> · SFT / reasoning distillation</summary>
+
+**[OpenThoughts 114k](https://huggingface.co/datasets/open-thoughts/OpenThoughts-114k)**
+
+**Что доступно.** OpenThoughts-114k — synthetic reasoning examples, включая math и code.
+
+**Для обучения и сравнения.** Это уже готовые teacher traces, не чистый on-policy RL опыт. Проверять исходные задачи и фильтрацию.
+
+[К группе](#data-math) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d33"></a>
+
+<details>
+<summary><strong>D33 · OpenThoughts3</strong> · SFT / reasoning distillation</summary>
+
+**[OpenThoughts3](https://huggingface.co/datasets/open-thoughts/OpenThoughts3-1.2M)**
+
+**Что доступно.** OpenThoughts3-1.2M — более крупный релиз reasoning data с опубликованным происхождением.
+
+**Для обучения и сравнения.** Не смешивать версии без дедупликации. Большое число solutions не означает такое же число независимых задач.
+
+[К группе](#data-math) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d34"></a>
+
+<details>
+<summary><strong>D34 · Bespoke Stratos</strong> · SFT / distillation</summary>
+
+**[Bespoke Stratos](https://huggingface.co/datasets/bespokelabs/Bespoke-Stratos-17k)**
+
+**Что доступно.** Bespoke-Stratos-17k — компактный релиз reasoning demonstrations.
+
+**Для обучения и сравнения.** Сопоставлять teacher, задачи и response length; длинная демонстрация требует бюджета и правильного truncation.
+
+[К группе](#data-math) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d35"></a>
+
+<details>
+<summary><strong>D35 · s1K 1.1</strong> · SFT / long reasoning</summary>
+
+**[s1K 1.1](https://huggingface.co/datasets/simplescaling/s1K-1.1)**
+
+**Что доступно.** s1K-1.1 — небольшой отобранный набор reasoning examples для supervised post-training.
+
+**Для обучения и сравнения.** Версия 1.1 отличается от исходного s1K. Результаты budget forcing относятся также к inference protocol, а не только к размеру набора.
+
+[К группе](#data-math) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d36"></a>
+
+<details>
+<summary><strong>D36 · DAPO Math 17k</strong> · RLVR · problem/answer</summary>
+
+**[DAPO Math 17k](https://huggingface.co/datasets/BytedTsinghua-SIA/DAPO-Math-17k)**
+
+**Что доступно.** DAPO-Math-17k — конкретный математический train release, связанный с DAPO.
+
+**Для обучения и сравнения.** Нужны совместимые answer extraction и reward implementation; преждевременное обрезание длинных решений меняет условия.
+
+[К группе](#data-math) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d37"></a>
+
+<details>
+<summary><strong>D37 · DeepScaleR</strong> · RLVR · problem/answer</summary>
+
+**[DeepScaleR](https://huggingface.co/datasets/agentica-org/DeepScaleR-Preview-Dataset)**
+
+**Что доступно.** DeepScaleR Preview — около 40k math problem-answer pairs с источниками, включая AIME 1984–2023 и другие коллекции.
+
+**Для обучения и сравнения.** Проверять годы соревнований и overlap. Поле solution бывает пустым: answer-only RLVR и SFT по полному решению требуют разной подготовки.
+
+[К группе](#data-math) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d38"></a>
+
+<details>
+<summary><strong>D38 · DeepMath 103k</strong> · SFT / RLVR preparation</summary>
+
+**[DeepMath 103k](https://huggingface.co/datasets/zwhe99/DeepMath-103K)**
+
+**Что доступно.** DeepMath-103K — сложные математические задачи и данные решений для reasoning training.
+
+**Для обучения и сравнения.** Самостоятельно проверять доступность финального ответа, сложность и дубликаты с evaluation; не считать все решения автоматически доказанными.
+
+[К группе](#data-math) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="data-code"></a>
+
+### D · Программирование и execution rewards
+
+**8 позиций** · [Карта ресурсов](#resource-map) · [Быстрый выбор](#resource-shortlist)
+
+<a name="d39"></a>
+
+<details>
+<summary><strong>D39 · Magicoder OSS</strong> · SFT · code instructions</summary>
+
+**[Magicoder OSS](https://huggingface.co/datasets/ise-uiuc/Magicoder-OSS-Instruct-75K)**
+
+**Что доступно.** Magicoder-OSS-Instruct-75K: synthetic instruction data, построенные с опорой на открытый код.
+
+**Для обучения и сравнения.** Проверять связь исходного code seed и задачи; teacher response не заменяет tests и provenance кода.
+
+[К группе](#data-code) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d40"></a>
+
+<details>
+<summary><strong>D40 · Magicoder Evol</strong> · SFT · evolved code tasks</summary>
+
+**[Magicoder Evol](https://huggingface.co/datasets/ise-uiuc/Magicoder-Evol-Instruct-110K)**
+
+**Что доступно.** Magicoder-Evol-Instruct-110K — дополнение для обучения решению кодовых инструкций.
+
+**Для обучения и сравнения.** Объединять с OSS-Instruct после дедупликации. Synthetic difficulty и реальная test correctness проверяются отдельно.
+
+[К группе](#data-code) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d41"></a>
+
+<details>
+<summary><strong>D41 · CodeFeedback</strong> · SFT · filtered code conversations</summary>
+
+**[CodeFeedback](https://huggingface.co/datasets/m-a-p/CodeFeedback-Filtered-Instruction)**
+
+**Что доступно.** CodeFeedback-Filtered-Instruction содержит отобранные инструкции и ответы по коду.
+
+**Для обучения и сравнения.** Не путать этот набор с полноценным multi-turn execution environment: имя Feedback не гарантирует executable tests в каждой записи.
+
+[К группе](#data-code) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d42"></a>
+
+<details>
+<summary><strong>D42 · APPS</strong> · SFT / RLVR · designated train</summary>
+
+**[APPS](https://huggingface.co/datasets/codeparrot/apps)**
+
+**Что доступно.** APPS: задачи программирования, решения и входы/выходы для проверки.
+
+**Для обучения и сравнения.** Использовать train; test сохранять. Обработать stdio/function-call форматы, timeout, доступность и полноту tests.
+
+[К группе](#data-code) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d43"></a>
+
+<details>
+<summary><strong>D43 · Code Contests</strong> · SFT / RLVR · designated train</summary>
+
+**[Code Contests](https://huggingface.co/datasets/deepmind/code_contests)**
+
+**Что доступно.** Code Contests включает competitive programming problems, решения и тесты.
+
+**Для обучения и сравнения.** Различать train/validation/test, публичные и дополнительные tests. Одни примеры ввода/вывода дают слабый verifier.
+
+[К группе](#data-code) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d44"></a>
+
+<details>
+<summary><strong>D44 · TACO</strong> · SFT / RLVR · designated train</summary>
+
+**[TACO](https://huggingface.co/datasets/BAAI/TACO)**
+
+**Что доступно.** TACO объединяет задачи программирования с решениями и execution-based оценкой.
+
+**Для обучения и сравнения.** Фиксировать difficulty, sources и split. Пересечение с APPS/другими источниками проверять до составления общей смеси.
+
+[К группе](#data-code) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d45"></a>
+
+<details>
+<summary><strong>D45 · OpenCodeReasoning</strong> · SFT / code reasoning distillation</summary>
+
+**[OpenCodeReasoning](https://huggingface.co/datasets/nvidia/OpenCodeReasoning)**
+
+**Что доступно.** OpenCodeReasoning — reasoning solutions для программирования и открытый процесс их подготовки.
+
+**Для обучения и сравнения.** Teacher traces и кодовые solutions требуют проверки компиляцией/tests. Отдельно выбирать release и prompts для RL.
+
+[К группе](#data-code) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d46"></a>
+
+<details>
+<summary><strong>D46 · OpenR1 Codeforces</strong> · RLVR · verifiable-prompts</summary>
+
+**[OpenR1 Codeforces](https://huggingface.co/datasets/open-r1/codeforces)**
+
+**Что доступно.** Open-R1 Codeforces включает tasks, решения, generated/official tests и подготовленные verifiable prompts.
+
+**Для обучения и сравнения.** Generated tests скачиваются отдельно; проверять official_tests_complete, язык и executable flag. Неполные tests позволяют ложноположительный reward.
+
+[К группе](#data-code) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="data-agents"></a>
+
+### D · Tool calling и agent trajectories
+
+**6 позиций** · [Карта ресурсов](#resource-map) · [Быстрый выбор](#resource-shortlist)
+
+<a name="d47"></a>
+
+<details>
+<summary><strong>D47 · xLAM function calling</strong> · SFT · function calling</summary>
+
+**[xLAM function calling](https://huggingface.co/datasets/Salesforce/xlam-function-calling-60k)**
+
+**Что доступно.** xLAM function-calling-60k: инструкции, описания функций и структурированные вызовы.
+
+**Для обучения и сравнения.** Сохранять JSON/schema и аргументы. Валидный синтаксис вызова не означает успешное выполнение задачи в реальной среде.
+
+[К группе](#data-agents) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d48"></a>
+
+<details>
+<summary><strong>D48 · Glaive function calling</strong> · SFT · function calling</summary>
+
+**[Glaive function calling](https://huggingface.co/datasets/glaiveai/glaive-function-calling-v2)**
+
+**Что доступно.** Glaive function-calling-v2 — распространённый synthetic corpus для формата вызовов tools.
+
+**Для обучения и сравнения.** Проверять system/tool schema conversion и разделение text/tool messages; live API responses нужно получать отдельно.
+
+[К группе](#data-agents) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d49"></a>
+
+<details>
+<summary><strong>D49 · ToolACE</strong> · SFT · tool use</summary>
+
+**[ToolACE](https://huggingface.co/datasets/Team-ACE/ToolACE)**
+
+**Что доступно.** ToolACE — synthetic tool-learning диалоги и данные для function calling.
+
+**Для обучения и сравнения.** Нужны согласованные tool schemas и корректный chat template; ошибки teacher и schema parsing могут стать обучающими ошибками.
+
+[К группе](#data-agents) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d50"></a>
+
+<details>
+<summary><strong>D50 · Mind2Web</strong> · offline SFT / imitation · web</summary>
+
+**[Mind2Web](https://huggingface.co/datasets/osunlp/Mind2Web)**
+
+**Что доступно.** Mind2Web содержит web task demonstrations и действия для обучения navigation agents.
+
+**Для обучения и сравнения.** Это offline trajectories, не replayable live environment само по себе. Соблюдать splits по задачам/сайтам и учитывать устаревшие страницы.
+
+[К группе](#data-agents) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d51"></a>
+
+<details>
+<summary><strong>D51 · WebLINX</strong> · offline SFT / imitation · web</summary>
+
+**[WebLINX](https://github.com/McGill-NLP/weblinx)**
+
+**Что доступно.** WebLINX — conversational web-navigation demonstrations и код обучения baseline models.
+
+**Для обучения и сравнения.** Сохранять порядок observations/actions и split protocol. Offline action prediction не равна успешному live rollout.
+
+[К группе](#data-agents) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d52"></a>
+
+<details>
+<summary><strong>D52 · AgentInstruct / AgentTuning</strong> · SFT · agent trajectories</summary>
+
+**[AgentInstruct / AgentTuning](https://github.com/THUDM/AgentTuning)**
+
+**Что доступно.** AgentInstruct проекта AgentTuning (THUDM/Zhipu) — отобранные interactions по нескольким agent tasks.
+
+**Для обучения и сравнения.** Это не одноимённый Microsoft AgentInstruct. Источник смешивает agent trajectories с общими диалогами в AgentLM recipe.
+
+[К группе](#data-agents) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="data-search"></a>
+
+### D · Поиск, QA и multi-hop
+
+**6 позиций** · [Карта ресурсов](#resource-map) · [Быстрый выбор](#resource-shortlist)
+
+<a name="d53"></a>
+
+<details>
+<summary><strong>D53 · HotpotQA</strong> · SFT / retrieval RL prompts</summary>
+
+**[HotpotQA](https://huggingface.co/datasets/hotpotqa/hotpot_qa)**
+
+**Что доступно.** HotpotQA: multi-hop вопросы, ответы и supporting facts.
+
+**Для обучения и сравнения.** Использовать train и выбранный контекстный режим. Gold supporting documents не должны случайно превращать поиск в задачу с готовой подсказкой.
+
+[К группе](#data-search) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d54"></a>
+
+<details>
+<summary><strong>D54 · TriviaQA</strong> · SFT / retrieval RL prompts</summary>
+
+**[TriviaQA](https://huggingface.co/datasets/mandarjoshi/trivia_qa)**
+
+**Что доступно.** TriviaQA содержит вопросы, ответы/aliases и evidence; может задавать reward по правильности ответа.
+
+**Для обучения и сравнения.** Уточнять конфигурацию и train split. Aliases и нормализация нужны, чтобы parser не штрафовал эквивалентные ответы.
+
+[К группе](#data-search) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d55"></a>
+
+<details>
+<summary><strong>D55 · Natural Questions</strong> · SFT / retrieval RL prompts</summary>
+
+**[Natural Questions](https://huggingface.co/datasets/google-research-datasets/natural_questions)**
+
+**Что доступно.** Natural Questions связывает реальные вопросы с Wikipedia-контекстом и ответами.
+
+**Для обучения и сравнения.** Short/long answers и no-answer cases требуют разной подготовки; retrieval corpus snapshot входит в постановку.
+
+[К группе](#data-search) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d56"></a>
+
+<details>
+<summary><strong>D56 · 2WikiMultihopQA</strong> · SFT / multi-hop retrieval RL</summary>
+
+**[2WikiMultihopQA](https://github.com/Alab-NII/2wikimultihop)**
+
+**Что доступно.** 2WikiMultihopQA — вопросы, требующие нескольких шагов обращения к evidence.
+
+**Для обучения и сравнения.** Режим с готовым gold context и поиск по большому корпусу — разные эксперименты. Не смешивать validation/test с train.
+
+[К группе](#data-search) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d57"></a>
+
+<details>
+<summary><strong>D57 · MuSiQue</strong> · SFT / multi-hop retrieval RL</summary>
+
+**[MuSiQue](https://github.com/StonyBrookNLP/musique)**
+
+**Что доступно.** MuSiQue — композиционные multi-hop вопросы, полезные для сложных retrieval trajectories.
+
+**Для обучения и сравнения.** Соблюдать train/dev/test и distinction answerable/unanswerable. End-to-end answer reward не оценивает автоматически качество каждого search step.
+
+[К группе](#data-search) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d58"></a>
+
+<details>
+<summary><strong>D58 · WebInstruct</strong> · SFT · web-mined instructions</summary>
+
+**[WebInstruct](https://huggingface.co/datasets/TIGER-Lab/WebInstructSub)**
+
+**Что доступно.** WebInstructSub — поднабор instruction/answer данных, извлечённых из веб-источников.
+
+**Для обучения и сравнения.** Не содержит автоматически готовую поисковую среду. Происхождение страниц и пересечение с публичными benchmarks требуют проверки.
+
+[К группе](#data-search) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="data-safety"></a>
+
+### D · Safety и guard models
+
+**4 позиций** · [Карта ресурсов](#resource-map) · [Быстрый выбор](#resource-shortlist)
+
+<a name="d59"></a>
+
+<details>
+<summary><strong>D59 · PKU SafeRLHF</strong> · RM / DPO · safety preferences</summary>
+
+**[PKU SafeRLHF](https://huggingface.co/datasets/PKU-Alignment/PKU-SafeRLHF)**
+
+**Что доступно.** PKU-SafeRLHF содержит человеческие сигналы helpfulness/harmlessness для безопасного alignment.
+
+**Для обучения и сравнения.** Выбор preference objective зависит от цели; полезность и безопасность не следует сворачивать без явного правила.
+
+[К группе](#data-safety) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d60"></a>
+
+<details>
+<summary><strong>D60 · BeaverTails</strong> · SFT filtering / safety classifier</summary>
+
+**[BeaverTails](https://huggingface.co/datasets/PKU-Alignment/BeaverTails)**
+
+**Что доступно.** BeaverTails содержит размеченные безопасные/небезопасные responses и категории вреда.
+
+**Для обучения и сравнения.** Unsafe examples не использовать как положительные assistant targets. Готовая classification label не равна pairwise preference.
+
+[К группе](#data-safety) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d61"></a>
+
+<details>
+<summary><strong>D61 · WildGuardMix</strong> · guard-model training</summary>
+
+**[WildGuardMix](https://huggingface.co/datasets/allenai/wildguardmix)**
+
+**Что доступно.** WildGuardMix — данные для обучения safety moderation/guard models.
+
+**Для обучения и сравнения.** Выбирать именно training configuration; собственные safety evaluation sets и held-out portions оставлять для оценки.
+
+[К группе](#data-safety) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d62"></a>
+
+<details>
+<summary><strong>D62 · Aegis 2.0</strong> · guard-model training</summary>
+
+**[Aegis 2.0](https://huggingface.co/datasets/nvidia/Aegis-AI-Content-Safety-Dataset-2.0)**
+
+**Что доступно.** Aegis AI Content Safety 2.0 — размеченные данные и taxonomy для safety classifiers.
+
+**Для обучения и сравнения.** Taxonomy и training split должны совпадать с задачей. Это не универсальный reward всех аспектов helpfulness и truthfulness.
+
+[К группе](#data-safety) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="data-multimodal"></a>
+
+### D · Мультимодальные инструкции
+
+**2 позиций** · [Карта ресурсов](#resource-map) · [Быстрый выбор](#resource-shortlist)
+
+<a name="d63"></a>
+
+<details>
+<summary><strong>D63 · LLaVA Instruct</strong> · VLM SFT · image/text</summary>
+
+**[LLaVA Instruct](https://huggingface.co/datasets/liuhaotian/LLaVA-Instruct-150K)**
+
+**Что доступно.** LLaVA-Instruct-150K — instruction data для visual-language post-training.
+
+**Для обучения и сравнения.** Текстовый JSON не заменяет изображения: нужны соответствующие image assets, preprocessing и права на исходные данные.
+
+[К группе](#data-multimodal) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="d64"></a>
+
+<details>
+<summary><strong>D64 · The Cauldron</strong> · VLM SFT · task mixture</summary>
+
+**[The Cauldron](https://huggingface.co/datasets/HuggingFaceM4/the_cauldron)**
+
+**Что доступно.** The Cauldron — смесь мультимодальных задач для instruction tuning.
+
+**Для обучения и сравнения.** Проверять лицензии и splits каждого компонента, image resolution и формат QA; это не автоматически multimodal RL dataset.
+
+[К группе](#data-multimodal) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="infra"></a>
+
+### I · Training frameworks, sandboxes и verifiers
+
+**10 позиций** · [Карта ресурсов](#resource-map) · [Быстрый выбор](#resource-shortlist)
+
+<a name="i01"></a>
+
+<details>
+<summary><strong>I01 · verl</strong> · distributed RL trainer</summary>
+
+**[verl](https://github.com/verl-project/verl)**
+
+**Что доступно.** verl/HybridFlow: policy training, rollout generation и распределённый RL post-training.
+
+**Для обучения и сравнения.** Поддержка алгоритма/среды зависит от pinned release; framework не поставляет корректный reward для любой задачи.
+
+[К группе](#infra) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="i02"></a>
+
+<details>
+<summary><strong>I02 · TRL</strong> · SFT / DPO / GRPO toolkit</summary>
+
+**[TRL](https://github.com/huggingface/trl)**
+
+**Что доступно.** TRL объединяет trainers и примеры supervised/preference/RL post-training.
+
+**Для обучения и сравнения.** Формат датасета и reward API брать из конкретной версии документации; не считать все примеры взаимозаменяемыми.
+
+[К группе](#infra) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="i03"></a>
+
+<details>
+<summary><strong>I03 · OpenRLHF</strong> · RLHF / agentic RL trainer</summary>
+
+**[OpenRLHF](https://github.com/OpenRLHF/OpenRLHF)**
+
+**Что доступно.** OpenRLHF — scalable training stack с rollout и reward components.
+
+**Для обучения и сравнения.** Учитывать отдельные модели reward/value, sampling engine и communication costs.
+
+[К группе](#infra) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="i04"></a>
+
+<details>
+<summary><strong>I04 · NeMo RL</strong> · distributed RL trainer</summary>
+
+**[NeMo RL](https://github.com/NVIDIA-NeMo/RL)**
+
+**Что доступно.** NeMo RL — toolkit для масштабируемого model reinforcement.
+
+**Для обучения и сравнения.** Проверять hardware/backend requirements и доступность нужного примера в выбранном релизе.
+
+[К группе](#infra) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="i05"></a>
+
+<details>
+<summary><strong>I05 · slime</strong> · RL scaling framework</summary>
+
+**[slime](https://github.com/THUDM/slime)**
+
+**Что доступно.** slime связывает training и rollout infrastructure для больших RL workloads.
+
+**Для обучения и сравнения.** Не environment и не train corpus; нужны собственные задачи, reward и корректные data masks.
+
+[К группе](#infra) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="i06"></a>
+
+<details>
+<summary><strong>I06 · AReaL</strong> · asynchronous RL stack</summary>
+
+**[AReaL](https://github.com/areal-project/AReaL)**
+
+**Что доступно.** AReaL — инфраструктура RL для LLM и agent applications.
+
+**Для обучения и сравнения.** Async scheduling требует контроля policy lag, reproducibility и учёта stale rollouts.
+
+[К группе](#infra) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="i07"></a>
+
+<details>
+<summary><strong>I07 · SkyRL</strong> · modular RL library</summary>
+
+**[SkyRL](https://github.com/skyrl-project/SkyRL)**
+
+**Что доступно.** SkyRL — modular training stack и интерфейсы подключения agent environments.
+
+**Для обучения и сравнения.** Проверять версию connector и сохранение observations/actions; наличие интеграции не гарантирует одинаковый protocol.
+
+[К группе](#infra) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="i08"></a>
+
+<details>
+<summary><strong>I08 · ART</strong> · agent RL trainer</summary>
+
+**[ART](https://github.com/OpenPipe/ART)**
+
+**Что доступно.** ART позволяет связывать multi-step agents с trajectories и обучением по rewards.
+
+**Для обучения и сравнения.** Агентный harness и код оценки остаются частью эксперимента; фиксировать их наряду с model checkpoint.
+
+[К группе](#infra) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="i09"></a>
+
+<details>
+<summary><strong>I09 · SandboxFusion</strong> · code execution backend</summary>
+
+**[SandboxFusion](https://github.com/bytedance/SandboxFusion)**
+
+**Что доступно.** SandboxFusion — исполнение кода и компоненты code evaluation для reward pipelines.
+
+**Для обучения и сравнения.** Настроить timeout, memory/network limits и воспроизводимый runtime. Успех sandbox request не равен корректности решения.
+
+[К группе](#infra) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="i10"></a>
+
+<details>
+<summary><strong>I10 · Math-Verify</strong> · math answer verifier</summary>
+
+**[Math-Verify](https://github.com/huggingface/Math-Verify)**
+
+**Что доступно.** Math-Verify — разбор и проверка математических ответов, используемые в math reward/evaluation pipelines.
+
+**Для обучения и сравнения.** Проверять extraction rules и ложные совпадения. Это не доказчик корректности всей цепочки reasoning.
+
+[К группе](#infra) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="holdout"></a>
+
+### B · Оценочные наборы и защищённые splits
+
+**10 позиций** · [Карта ресурсов](#resource-map) · [Быстрый выбор](#resource-shortlist)
+
+<a name="b01"></a>
+
+<details>
+<summary><strong>B01 · MATH-500</strong> · eval holdout</summary>
+
+**[MATH-500](https://huggingface.co/datasets/HuggingFaceH4/MATH-500)**
+
+**Что доступно.** MATH-500 — компактная math evaluation выборка.
+
+**Для обучения и сравнения.** Не добавлять в train вместе с решениями/перефразировками; проверять пересечение с производными MATH-наборами.
+
+[К группе](#holdout) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="b02"></a>
+
+<details>
+<summary><strong>B02 · AIME 2024</strong> · eval holdout</summary>
+
+**[AIME 2024](https://huggingface.co/datasets/HuggingFaceH4/aime_2024)**
+
+**Что доступно.** AIME 2024 — задачи конкретного года для математической оценки.
+
+**Для обучения и сравнения.** Если использован для обучения или выбора checkpoint, не представлять итог как независимый test результат.
+
+[К группе](#holdout) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="b03"></a>
+
+<details>
+<summary><strong>B03 · AIME 2025</strong> · eval holdout</summary>
+
+**[AIME 2025](https://huggingface.co/datasets/MathArena/aime_2025)**
+
+**Что доступно.** AIME 2025 — отдельный год и набор задач, здесь конкретный mirror MathArena.
+
+**Для обучения и сравнения.** Фиксировать I/II, prompts, sampling и repeats; не смешивать разные mirrors как новые независимые вопросы.
+
+[К группе](#holdout) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="b04"></a>
+
+<details>
+<summary><strong>B04 · HumanEval</strong> · eval holdout</summary>
+
+**[HumanEval](https://github.com/openai/human-eval)**
+
+**Что доступно.** HumanEval — задачи программирования и unit-test evaluation.
+
+**Для обучения и сравнения.** Сохранять test задачи вне code training mixtures; проверять дубли и synthetic solutions тех же задач.
+
+[К группе](#holdout) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="b05"></a>
+
+<details>
+<summary><strong>B05 · MBPP</strong> · eval split only</summary>
+
+**[MBPP](https://huggingface.co/datasets/google-research-datasets/mbpp)**
+
+**Что доступно.** MBPP содержит задачи и разные splits для code evaluation.
+
+**Для обучения и сравнения.** Train split можно использовать по протоколу; test subset и его solutions не добавлять в train. Уточнять sanitized/original config.
+
+[К группе](#holdout) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="b06"></a>
+
+<details>
+<summary><strong>B06 · LiveCodeBench</strong> · versioned coding evaluation</summary>
+
+**[LiveCodeBench](https://github.com/LiveCodeBench/LiveCodeBench)**
+
+**Что доступно.** LiveCodeBench использует временные срезы задач программирования.
+
+**Для обучения и сравнения.** Фиксировать release, даты и contamination cutoff. «Новые» задачи становятся обучающими после попадания в публичные смеси.
+
+[К группе](#holdout) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="b07"></a>
+
+<details>
+<summary><strong>B07 · GPQA</strong> · science reasoning evaluation</summary>
+
+**[GPQA](https://huggingface.co/datasets/Idavidrein/gpqa)**
+
+**Что доступно.** GPQA, включая конфигурацию Diamond, служит оценкой сложных научных вопросов.
+
+**Для обучения и сравнения.** Соблюдать условия доступа и benchmark protocol; не включать gold answers в training или judge prompts.
+
+[К группе](#holdout) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="b08"></a>
+
+<details>
+<summary><strong>B08 · IFEval</strong> · instruction-following evaluation</summary>
+
+**[IFEval](https://github.com/google-research/google-research/tree/master/instruction_following_eval)**
+
+**Что доступно.** IFEval проверяет формально проверяемые ограничения инструкций.
+
+**Для обучения и сравнения.** Для training генерировать отдельные инструкции; улучшение на опубликованных test prompts после tuning не является held-out качеством.
+
+[К группе](#holdout) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="b09"></a>
+
+<details>
+<summary><strong>B09 · AlpacaEval</strong> · judge-based evaluation</summary>
+
+**[AlpacaEval](https://github.com/tatsu-lab/alpaca_eval)**
+
+**Что доступно.** AlpacaEval сравнивает instruction-following ответы с reference с помощью judge.
+
+**Для обучения и сравнения.** Фиксировать judge/version, LC/raw win rate и reference. Evaluation prompts не использовать для выбора каждой детали recipe.
+
+[К группе](#holdout) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="b10"></a>
+
+<details>
+<summary><strong>B10 · RewardBench</strong> · reward-model evaluation</summary>
+
+**[RewardBench](https://github.com/allenai/reward-bench)**
+
+**Что доступно.** RewardBench оценивает reward models на preference comparisons.
+
+**Для обучения и сравнения.** Не учить RM на оценочных парах или подбирать все гиперпараметры на том же score; контролировать source overlap.
+
+[К группе](#holdout) · [К карте ресурсов](#resource-map).
+
+</details>
+
+<a name="resource-protocol"></a>
+
+### Что сохранить вместе с выбранным ресурсом
+
+**Для датасета:** точный repository ID, revision, config/subset, split, фильтры, происхождение производных задач, chat template и masks. Для preference data — смысл score, направление пары и ties. Для mixtures — доли компонентов, sampling и дедупликация между исходными и производными наборами.
+
+**Для среды:** repository commit, task set, seed, reset procedure, action/observation schema, simulator/VM/browser versions и доступные tools. Отдельно — код reward/verifier, timeout, ресурсы execution sandbox и критерий success. Распределение начального состояния — часть задачи.
+
+**Для сравнения:** обучающие и оценочные задачи разделять до генерации traces, отбора примеров и tuning. Фильтровать overlap по исходной задаче и solution, а не только по точному совпадению prompt. Если benchmark использован в train, отмечать это в результате и оценивать перенос на независимом наборе.
+
+**Пример различия:** GSM8K train может быть источником RLVR prompts; GSM8K test остаётся оценкой. Для AppWorld авторы явно выделяют train/dev/test. Для MBPP нужно выбрать train/test и original/sanitized config. Для WebArena наличие reward в benchmark не определяет автоматически допустимый training split.
+
+**Права и доступ:** сохранять исходные dataset cards и лицензии компонентов. Смешанный корпус может включать non-commercial части, отдельные условия teacher outputs и внешние image/code assets. Метаданные верхнего уровня не заменяют сведения каждого источника.
+
+**Проверка каталога:** [машиночитаемые 117 записей](src/LLM_posttraining_research/resources.json) · [журнал источников и оговорок](src/LLM_posttraining_research/resource-notes.md). Ресурсные записи E/D/I/B не входят в счётчик 90 исследовательских работ P01–P90.
+
+[К карте ресурсов](#resource-map) · [К карте статей](#atlas) · [В начало](#top)
 
 <a name="reference-notes"></a>
 <a name="contents"></a>

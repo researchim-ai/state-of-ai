@@ -1,0 +1,100 @@
+# Источники и журнал проверки
+
+**Сборник:** [Предобучение LLM и архитектуры](../../LLM_pretraining_architectures_research.md)
+
+**Срез:** 2 декабря 2026. **96 карточек**, включая 1 обзор, 2 web-релиза и 1 отдельный технический отчёт Olmicro. Статус `paper` в реестре включает arXiv technical reports; это тип источника, не отметка рецензирования.
+
+## Что сделано
+
+Для 93 arXiv-источников проверены название, список авторов, первая дата, текущая на момент проверки версия и abstract. Для трёх остальных — официальный источник. Пересказ краткий; отсутствие карточки у другой работы не означает, что она неважна. Временной диапазон коллекции — 2015–2026; отбор тематический, не систематический bibliometric review.
+
+Полного чтения всех 96 источников, всех приложений или независимых запусков не было. **28 карточек** дополнительно проверены по выбранным фрагментам: 26 arXiv-работ, blueprint SmolLM3 и отчёт/README Olmicro. **67** имеют статус «Паспорт / abstract». **1** (Olmo-core 3) — основные результаты официального анонса. Ни одной карточке не присвоен статус полного чтения.
+
+Большинство текстов открывались как HTML. Ссылка Ai2 на Olmicro непосредственно отдаёт PDF: использован текст, предоставленный браузерным инструментом, локальная загрузка PDF не выполнялась.
+
+## Выборочное чтение: точный охват
+
+- **[T04 · Chinchilla](../../LLM_pretraining_architectures_research.md#t04)** — §3: методы fit, allocation, таблицы 2–3. [Текст](https://arxiv.org/html/2203.15556v1).
+- **[T08 · Повторение данных в смеси · 2026](../../LLM_pretraining_architectures_research.md#t08)** — §4: repetition; §22: ограничения и масштаб. [Текст](https://arxiv.org/html/2605.12715v2).
+- **[T09 · MIR и SoftQ · 2026](../../LLM_pretraining_architectures_research.md#t09)** — §3.4: setup, validation loss, baseline; abstract SoftQ. [Текст](https://arxiv.org/html/2606.06888v2).
+- **[T14 · FineWeb и FineWeb-Edu](../../LLM_pretraining_architectures_research.md#t14)** — §4: educational classifier, абляция 1.71B/350B. [Текст](https://arxiv.org/html/2406.17557v2).
+- **[T16 · DataComp-LM · DCLM](../../LLM_pretraining_architectures_research.md#t16)** — результат 7B; §4.5–4.6: mixing и decontamination. [Текст](https://arxiv.org/html/2406.11794v4).
+- **[T26 · CoBPE · 2026](../../LLM_pretraining_architectures_research.md#t26)** — §4.1–4.2 и таблица 2: compute и raw-text exposure. [Текст](https://arxiv.org/html/2610.05597v1).
+- **[T27 · Как оценивать tokenizer · 2026](../../LLM_pretraining_architectures_research.md#t27)** — §6, §6.1–6.2: перенос корреляций между suites. [Текст](https://arxiv.org/html/2610.21679v2).
+- **[T28 · Alignment without Transfer · 2026](../../LLM_pretraining_architectures_research.md#t28)** — §4.2: bilingual transfer и matched exposure. [Текст](https://arxiv.org/html/2611.27491v1).
+- **[T36 · FlashAttention-4 · 2026](../../LLM_pretraining_architectures_research.md#t36)** — §5–6: B200, baselines, параметры benchmark, compile time. [Текст](https://arxiv.org/html/2603.05451v1).
+- **[T44 · DeepSeek-V3](../../LLM_pretraining_architectures_research.md#t44)** — введение, таблица 1 и оговорка о training costs. [Текст](https://arxiv.org/html/2412.19437v2).
+- **[T45 · DeepSeek-V4 · 2026](../../LLM_pretraining_architectures_research.md#t45)** — §4.2: параметры Flash/Pro и training setups. [Текст](https://arxiv.org/html/2606.19348v1).
+- **[T52 · mHC · версия 2026](../../LLM_pretraining_architectures_research.md#t52)** — §4.3: overhead; §5.1–5.3: 27B и таблица 4. [Текст](https://arxiv.org/html/2512.24880v2).
+- **[T54 · Compute gap diffusion / AR · 2026](../../LLM_pretraining_architectures_research.md#t54)** — §6: выводы, ограничения fit, seed и sampler. [Текст](https://arxiv.org/html/2610.17590v2).
+- **[T61 · Muon в большом обучении](../../LLM_pretraining_architectures_research.md#t61)** — §2.2 и §3.2: weight decay, update RMS, scaling fits. [Текст](https://arxiv.org/html/2502.16982v1).
+- **[T62 · TorchTitan](../../LLM_pretraining_architectures_research.md#t62)** — §3: таблица 2, 8B/128 H100 и другие конфигурации. [Текст](https://arxiv.org/html/2410.06511v3).
+- **[T69 · SmolLM3 · открытый рецепт](../../LLM_pretraining_architectures_research.md#t69)** — Architecture and training details; Data mixture and training stages. [Текст](https://huggingface.co/blog/smollm3).
+- **[T70 · Olmicro · 2026](../../LLM_pretraining_architectures_research.md#t70)** — abstract; приложение D.2; README: checkpoints и data reproducibility. [Текст](https://allenai.org/papers/olmicro).
+
+- **[T73 · RMSNorm](../../LLM_pretraining_architectures_research.md#t73)** — таблица 1: invariance; abstract: задачи и running time. [Текст](https://arxiv.org/html/1910.07467v1).
+- **[T74 · SwiGLU и GEGLU](../../LLM_pretraining_architectures_research.md#t74)** — описание matched parameter/compute setup и таблица 1. [Текст](https://arxiv.org/html/2002.05202v1).
+- **[T80 · DeepSeek-V2 и MLA](../../LLM_pretraining_architectures_research.md#t80)** — §2.1.2: MLA compression; введение: сравнение с DeepSeek 67B. [Текст](https://arxiv.org/html/2405.04434v5).
+- **[T82 · MegaBlocks: dropless MoE](../../LLM_pretraining_architectures_research.md#t82)** — §5: A100 setup, dense/Tutel сравнения; описание dropless blocks. [Текст](https://arxiv.org/html/2211.15841v1).
+- **[T84 · Ring Attention](../../LLM_pretraining_architectures_research.md#t84)** — §2–3: blockwise attention, кольцо, условия перекрытия коммуникаций. [Текст](https://arxiv.org/html/2310.01889v4).
+- **[T85 · DeepSpeed Ulysses](../../LLM_pretraining_architectures_research.md#t85)** — §3.1–3.2: sequence/head redistribution и communication analysis; evaluation setup. [Текст](https://arxiv.org/html/2309.14509v2).
+- **[T86 · Почему Kaplan и Chinchilla расходятся](../../LLM_pretraining_architectures_research.md#t86)** — введение и Figure 1: output-layer cost, warmup, optimizer tuning. [Текст](https://arxiv.org/html/2406.19146v4).
+- **[T88 · Textbooks Are All You Need · phi-1](../../LLM_pretraining_architectures_research.md#t88)** — §2.3–3: phi-1-base, epochs, CodeExercises и fine-tuning. [Текст](https://arxiv.org/html/2306.11644v2).
+- **[T90 · Multi-token Prediction](../../LLM_pretraining_architectures_research.md#t90)** — §2, таблица 1 и таблицы S3/S5: heads, decoding, температуры и overhead. [Текст](https://arxiv.org/html/2404.19737v1).
+- **[T96 · D4: deduplication и diversity](../../LLM_pretraining_architectures_research.md#t96)** — §4.1–4.4: fixed compute/data, цена отбора и validation distributions. [Текст](https://arxiv.org/html/2308.12284v1).
+
+- **[T17 · DoReMi](../../LLM_pretraining_architectures_research.md#t17)** — §3.1–3.2, Figure 3; две малые модели, 8% FLOPs и пять one-shot задач. [Текст](https://arxiv.org/html/2305.10429v4).
+
+## Неоднозначности, которые сохранены явно
+
+- **Год и ID:** The Pile впервые опубликована 31.12.2020; OLMo 2 — 31.12.2024, хотя идентификаторы начинаются с 2101 и 2501. Год карточки — первая дата, не год последней версии.
+- **mHC:** первая версия 31.12.2025; использована v2 от 05.01.2026. Это не полностью новая статья 2026.
+- **DeepSeek-V4:** метаданные источника указывают первую дату 26.04.2026 при ID 2606.19348. Дата записана по submission history; ID не использовался как основание для вычисления месяца.
+- **Olmicro:** в BibTeX официального README указан ноябрь 2026. Для `first_published` сохранена точность до месяца (`2026-11`); утверждение о точном дне релиза не делается. Источник web-отчёта не имеет закреплённой arXiv-версии.
+- **Zero Bubble:** arXiv v1 и ICLR публикация имеют различия в заголовке и численных результатах. Карточка использует v1 с 23%/31%; числа 15%/30% из ICLR с ней не смешиваются.
+- **SmolLM3:** дата web-публикации — 08.07.2025. У источника есть округления и различия token counts в сводке и описании стадий. В карточке используется приблизительный общий объём; это не аудит числа токенов из всех configs.
+
+## Численные результаты и границы интерпретации
+
+- Для **Chinchilla** не утверждается универсальность коэффициента 20 токенов на параметр. Для новых работ о повторении сохранены ограничения по размеру моделей и данным.
+- Для **CoBPE** явно указано различие raw-text exposure при сопоставимом train compute. **159 моделей** и **200+ model–language оценок** в работе о tokenizer metrics не объединены в неверное утверждение о 200 моделях.
+- Для **FlashAttention-4** приведены B200, BF16 и версия cuDNN. 20–30× — время компиляции, не обучения. Более новые cuDNN могут менять сравнение.
+- Для **DeepSeek-V3** 2.664M H800 GPU-hours относятся к предобучению, 2.788M — к совокупности официальных стадий. Перевод в доллары зависит от принятой авторами цены и не включает прежние исследования.
+- Для **DeepSeek-V4** параметры и данные Pro/Flash различаются; экономия на контексте 1M относится к inference, а не training.
+- Для **Muon** 52% — оценка train FLOPs по fitted curves при сопоставимом loss. Для **TorchTitan** приросты разных конфигураций не суммируются и не перемножаются.
+- Для **Olmo-core 3** рассмотрен официальный systems benchmark, не независимый запуск. Условия MXFP8 опыта отделены от других сравнений.
+- Для **Olmicro** учтены не только описание открытости, но и опубликованные различия данных между стадиями. Отчётное приложение D.2 содержит исправления evaluation; это не повод считать все прежние показатели ошибочными.
+
+## Расширение T73–T96
+
+Добавлены 24 ранее отсутствовавшие работы. Их IDs сохранены независимо от положения внутри тематических разделов: старые T01–T72 не переименованы. Дополнительное выборочное чтение выполнено для десяти источников; четырнадцать имеют статус «Паспорт / abstract». Полное чтение всех приложений не заявляется.
+
+- **GLU:** учитывается уменьшение FFN width для совпадения параметров и операций; приведён log-perplexity, а не perplexity.
+- **RMSNorm / AdamW:** исторические результаты на других задачах не объявлены прямой абляцией современных LLM.
+- **phi-1:** 29% HumanEval у base отделены от 50,6% после CodeExercises. Размер подготовленного корпуса отделён от repeated train tokens.
+- **D4:** 20% меньше update steps отделены от чистой экономии с учётом embedding/selection; оценки для 65B/175B названы экстраполяциями.
+- **MTP:** 12%/17% — относительный прирост решений. Учтены oracle temperatures из таблицы 1 и измеренный overhead из S5; «нулевой overhead» из вводного описания не превращён в универсальную гарантию.
+- **Ring Attention / Ulysses:** распределение последовательности и скрытие коммуникаций не объявлены снижением dense attention до линейных общих FLOPs.
+- **YaRN:** проверены паспорт и abstract v3 от 06.02.2026. Содержание изменений v3 относительно прежних версий отдельно не исследовано.
+- **RETRO:** сравнение по числу параметров не включает цену внешней базы и поиска.
+
+## Как читать реестр
+
+`sources.json` содержит 96 записей с постоянными `paper_id`, названием, первым автором/коллективом, первой датой, редакцией, ссылкой, темой и охватом. `independently_reproduced` везде `false`. Полный список соавторов доступен по ссылке статьи; сокращённое поле `authors` не является готовой BibTeX-записью.
+
+Восемнадцать официальных software-проектов открыты и сопоставлены с назначением в коллекции. Установка, совместимость зависимостей, запуск kernels и воспроизведение моделей не проверялись. Ссылки на `main`/web-релизы изменяемы; дата доступа не превращает их в immutable snapshot. Перед воспроизведением нужна конкретная revision.
+
+## Проверка оформления
+
+Локально проверены наличие файлов и anchors, совпадение 96 карточек с реестром, раскрывающиеся блоки, родительские ссылки у восьми SVG-плиток и корректность XML девяти SVG. Все семь математических блоков успешно разобраны KaTeX в строгом режиме; запрещённый макрос `operatorname` не используется. Обложка и восемь плиток отрендерены локально и просмотрены. `git diff --check` прошёл. Проверка не эквивалентна проверке на сервере GitHub; Markdown не публиковался.
+
+[К сборнику](../../LLM_pretraining_architectures_research.md#sources)
+
+## Контроль качества · 2 декабря 2026
+
+- **T16 / DCLM:** уточнены смесь StarCoder/ProofPile2, cooldown, model souping и context extension. 63,7% MMLU относится к финальному рецепту из таблицы 8, а не к одной фильтрации. В таблице 8 указан бюджет 2.6T, в приложении Q.2 различаются 2.5T и 2.6T checkpoints, а таблица 33 указывает 3T при тех же сводных метриках. Эти обозначения не сведены к единому точному бюджету; карточка явно ссылается на таблицу 8. [§5 и Appendix Q](https://arxiv.org/html/2406.11794v4).
+- **T17 / DoReMi:** охват повышен до выборочного после чтения §3.1–3.2. Уточнены one-shot exact match на пяти задачах, 75k/200k steps и стоимость reference+proxy (8% FLOPs большого запуска). [Источник](https://arxiv.org/html/2305.10429v4).
+- Проверка 96 карточек с реестром не выявила расхождений полных названий. Проверяются точные ссылки на зафиксированные редакции, существование локальных целей и anchors, а не только наличие синего текста.
+- Семь display formulas успешно разобраны KaTeX в строгом режиме. Проверка синтаксиса не является независимой проверкой всех математических утверждений или серверного рендеринга GitHub.
+
+Проверка выборочная по содержанию: остальные карточки сохраняют указанный охват. Полное чтение и независимое воспроизведение не заявляются.

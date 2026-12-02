@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="190" viewBox="0 0 680 190" role="img" aria-labelledby="title desc">
+<title id="title">Оценка и защищённые splits</title><desc id="desc">10 оценочных ресурсов. Открыть раздел ресурсов.</desc>
+<rect x="1" y="1" width="678" height="188" rx="12" fill="#f2eedf" stroke="#c6c1af" stroke-width="2"/><rect x="1" y="1" width="7" height="188" rx="3" fill="#b94830"/>
+<g font-family="Arial,DejaVu Sans,sans-serif"><text x="30" y="32" font-size="13" letter-spacing="2" fill="#b94830">POST-TRAINING / RESOURCES</text>
+<text x="30" y="76" font-size="27" font-weight="700" fill="#252620">Оценка и защищённые splits</text>
+<text x="30" y="111" font-size="18" fill="#5a5a4f">10 оценочных ресурсов</text>
+<text x="30" y="140" font-size="16" fill="#5a5a4f">Метрики, contamination, reproducibility</text>
+<text x="30" y="171" font-size="12" letter-spacing="2" fill="#b94830">ОТКРЫТЬ РАЗДЕЛ</text></g></svg>
