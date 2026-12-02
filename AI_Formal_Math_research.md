@@ -1,6 +1,6 @@
 <a name="top"></a>
 
-[![Formal Mathematics — открыть карту тем](src/AI_Formal_Math_research/cover.svg)](#atlas)
+[![Формальная математика — открыть карту тем](src/AI_Formal_Math_research/cover.svg)](#atlas)
 
 # Формальная математика и ИИ · Атлас исследований
 

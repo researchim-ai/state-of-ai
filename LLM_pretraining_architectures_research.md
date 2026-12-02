@@ -1,6 +1,6 @@
 <a name="top"></a>
 
-[![LLM Pretraining & Architectures — открыть карту тем](src/LLM_pretraining_architectures_research/cover.svg)](#atlas)
+[![Предобучение и архитектуры — открыть карту тем](src/LLM_pretraining_architectures_research/cover.svg)](#atlas)
 
 # Предобучение LLM и архитектуры · Атлас исследований
 
