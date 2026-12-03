@@ -653,14 +653,16 @@
     "kind": "resource",
     "category": "practice-reading",
     "source": "https://huggingface.co/spaces/nanotron/ultrascale-playbook",
-    "description": "Иллюстрированный материал Hugging Face о training на GPU clusters: память, parallelism, коммуникации и производительность.",
-    "conditions": "Примеры зависят от hardware и версий; не готовая гарантия throughput своего кластера.",
+    "description": "Иллюстрированная systems-книга: память, parallelism, коммуникации и kernels; прямой HTML доступен через карточку.",
+    "conditions": "Systems recipes и benchmark зависят от hardware/версий; не гарантия throughput и не универсальный data/LR recipe. Срез FP8 содержит исторические оговорки начала 2025.",
     "checked_on": "2026-12-03",
-    "verification_scope": "Официальная страница/назначение; выборочный просмотр. Не полный аудит всей документации.",
+    "verification_scope": "Прочитаны HTML-разделы: память, recomputation, accumulation, DP/ZeRO, TP/SP, CP, PP, EP, подбор конфигурации и mixed precision; выборочно profiling/benchmark. Код и эксперименты не воспроизводились.",
     "download_tested": false,
     "execution_tested": false,
     "license_audited": false,
-    "popularity_rank": null
+    "popularity_rank": null,
+    "reviewed_url": "https://nanotron-ultrascale-playbook.static.hf.space/index.html",
+    "reading_status": "Прочитаны разделы"
   },
   {
     "resource_id": "U02",

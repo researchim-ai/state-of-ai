@@ -185,6 +185,8 @@ MoE таблица использует headline total/active counts Nemotron Ul
 
 ### Порядок и воспроизводимость каталога
 
+> Историческая запись: описанный ниже локальный HTML впоследствии удалён по требованию использовать сборник непосредственно на GitHub; актуальна Markdown-навигация в конце журнала.
+
 В восьми темах и текстовой карте работы идут по первой дате, новые сверху. Отдельный указатель группирует все 124 записи по годам. Для частичной даты YYYY-MM используется ключ YYYY-MM-00: она идёт после известных дней того же месяца. Равные даты упорядочены по числовому ID по возрастанию. Редакция не подменяет первую дату; T104 и T120 имеют явные ограничения датировки.
 
 `LLM_pretraining_catalog.html` — автономный файл со встроенными данными и описаниями, без CDN, сетевого fetch или сервера. Для поиска не нужен интернет; внешние источники требуют сети, а ссылки на полный Markdown — соседнего файла коллекции. Поиск охватывает описания, title и authors; фильтры — year/topic/kind/review_scope. Доступны два направления даты, название и темы с новыми работами сверху. Переход на связанную карточку раскрывает её, сбрасывая мешающие фильтры.
@@ -221,3 +223,74 @@ MoE таблица использует headline total/active counts Nemotron Ul
 Добавлены 10 маршрутов «задача → работы → инструменты → проверяемый результат», включая multilingual, code/math, multimodal, encoder-only, numerics, resume и contamination. Ограничения полноты явно обозначены. Каталог поддерживает поиск среди papers, corpora и tools; частичные и отсутствующие даты не выдумываются. Генератор читает оба JSON и описания из Markdown.
 
 Сравнение со срезом до этой итерации подтвердило сохранение **всех 178 прежних карточек** (124 исследования + 54 ресурса) и соответствующих записей JSON без изменений. Проверены 203 уникальных ID/карточки, точные основные источники, порядок восьми тем, локальные anchors/файлы, GFM tables/details и XML SVG. Chrome проверил 37 research-записей 2026, 38 corpora, 30 tools, combined filters, поиск, пустой результат, оба направления даты, hash и переход из paper в скрытый filter-ом ресурс. Проверены desktop/mobile 390 px и отсутствие сетевых запросов при работе UI. Это не верификация результатов научных источников. Изменения локальные.
+
+<a name="training-recommendations-audit"></a>
+
+## Проверка рекомендаций по обучению · 3 декабря 2026
+
+**Объект проверки:** весь практический синтез `training-recipe` (включая large dense/MoE), десять task routes, выбор корпусов, связанные определения reference.md, арифметика planning.py и использование U01. Это аудит рекомендаций и предпосылок, а не повторное полное чтение всех 135 research-карточек. Ранее проверенные фрагменты исследований учитываются согласно их reading scopes; ниже отдельно зафиксированы источники, повторно открытые для этого аудита. Training на GPU, hardware fit и независимая репликация опубликованных запусков не выполнялись.
+
+### Ultra-Scale Playbook: фактический охват
+
+Прочитаны HTML-разделы о памяти, recomputation, accumulation, DP/ZeRO, TP/SP, CP, PP, EP, композиции, выборе конфигурации и mixed precision; выборочно profiling и benchmark discussion. [Прямой HTML](https://nanotron-ultrascale-playbook.static.hf.space/index.html). Код, интерактивные графики, все приложения и приведённые ссылки полностью не проверены. Карточка U01 и её JSON reading scope обновлены.
+
+### Итоги по всему практическому разделу
+
+| Блок | Итог сверки | Изменение / предел утверждения |
+| --- | --- | --- |
+| Выбор задачи и масштаба | Инженерный маршрут, не эмпирический закон | 125–350M и 1–3B оставлены как авторские масштабы опыта; adaptation/retrieval — варианты для сравнения, не гарантированно лучшие методы |
+| Синтез свидетельств | Обобщения ограничены соответствующими recipes | Нет универсальных 20N, смеси, scheduler или ускорения от замены optimizer; gains разных работ не складываются |
+| Память dense | Требовалось дополнение | Добавлены три inventory-примера 16/18/20N и отдельная колонка 20N; диапазон больше не выглядит универсальным. Разделены постоянные sharded states и временные copies |
+| Parallel layout | Ранее не хватало операционного порядка | Добавлены bottleneck → candidate → constraint, различение SP/CP и счёт data replicas; topology не заменена правилом «TP=8 везде» |
+| Compute и сроки | Арифметика подтверждена | 6ND остаётся приближением; единица D согласована с measured throughput. Отдельно loss-bearing tokens, masked positions, переменный batch и двойной учёт availability |
+| Large dense/MoE | Параметры и условия сверены по перечисленным ниже частям reports | Сроки расчётные; states только по total. MoE comparison теперь 16–20N с идеальным states-only минимумом по 20N; это не рабочий GPU count |
+| Published large runs | Числа не переприсвоены расчётным сценариям | Hardware, MFU, effective-time ratio и GPU-hours не взаимозаменяемы; snapshot не назван полной длительностью запуска |
+| CPU/storage/network | Формулы условны по format/layout | Добавлен native 12N checkpoint рядом с 14N примером. Оба исключают gradients и не предсказывают staging RAM/serialization overhead |
+| Данные и splits | Порядок требовал уточнения | Freeze protected test до подбора tokenizer/filter/mixture. Train-only fit; dev для выбора. Grouping/dedup и deterministic stages не выданы за единственный DAG |
+| Exposure и tokenizer | Формула верна для средней доли источника | U — token positions, не vocabulary types; переменную смесь считать по стадиям. Перенос tokenizer в CPT не рекомендован без отдельной процедуры |
+| Архитектурный baseline | Авторский инженерный выбор | Согласованный config вместо произвольного набора модификаций. Окно 2K–4K — pilot assumption при подходящей задаче, не максимум современной модели |
+| Hyperparameters и schedule | Часть чисел — только предложенный sweep | Абсолютный LR sweep заменён на варианты около LR из config. 1% warmup больше не переносится автоматически на длинный run. Settings AdamW не объявлены универсальными для всех optimizer/layouts |
+| Accumulation / objective | Ранее был существенный пропуск | Добавлены token-weighted normalization, учёт DDP reductions, no_sync forward scope и отдельная FSDP2 accumulation memory |
+| Pilot и измерения | Уточнена измерительная процедура | Async device timing, warmup/lazy optimizer initialization, худший rank, real/synthetic I/O и strong/weak scaling разделены |
+| Основной run и checkpoints | Уточнена согласованность состояния | Не предписано произвольно уменьшать смесь после пилота. Resume boundary и async completion отделены от появления файла весов |
+| Оценка и три сценария | Расчёты и ограничения проверены | Closed test отделён от dev. Сценарии не обещают качество; для memory также показан 20N вариант. Повторный аудит после post-training сохранён |
+| Диагностика и manifest | Сохранены как проверяемые инженерные требования | Симптомы не выданы за диагноз. Полный manifest включает data cursor, RNG, optimizer, schedule, topology и определения throughput; наличие весов не доказывает resume |
+
+### Проверенные первоисточники и необходимые различия
+
+- **Memory:** [HF anatomy v4.50.0](https://huggingface.co/docs/transformers/v4.50.0/model_memory_anatomy), подраздел memory: 6N model copies + 8N moments + 4N gradients. [FSDP2 tutorial](https://docs.pytorch.org/tutorials/intermediate/FSDP_tutorial.html), lifecycle, mixed precision и state_dict: sharded FP32 и unsharded BF16 не обязаны быть двумя постоянными полными моделями. Варианты 12N/14N checkpoint — наш inventory расчёт для явно указанных tensors, не опубликованный размер конкретного serializer.
+- **Distributed implementations:** [TP tutorial](https://docs.pytorch.org/tutorials/intermediate/TP_tutorial.html), SP и loss parallel; [pipeline API 2.15](https://docs.pytorch.org/docs/2.15/distributed.pipelining.html), schedules; [FSDP2 API 2.15](https://docs.pytorch.org/docs/2.15/distributed.fsdp.fully_shard.html), accumulation; [DDP 2.15](https://docs.pytorch.org/docs/2.15/generated/torch.nn.parallel.DistributedDataParallel.html), no_sync. Новая layout-таблица — инженерный синтез по механизмам, а не benchmark ранжирования этих библиотек.
+- **Compute:** [Chinchilla v1, Appendix F и таблица A4](https://arxiv.org/html/2203.15556v1) непосредственно сравнивает подробный counter с 6ND. Поэтому его не выдаём за точное число всех kernels. Пример 3B/600B — 1.08e22 FLOPs, 15,000 training GPUh и 18,750 allocated GPUh при принятом a; r и scaling остаются допущениями.
+- **Hyperparameters:** [Smol Training Playbook](https://huggingfacetb-smol-training-playbook.hf.space/), выбор tokenizer, optimizer/LR/warmup/batch и WSD/cosine: рассмотрены различия по горизонту и необходимость retuning. [Kimi K2 §2.5](https://arxiv.org/html/2507.20534v2) даёт конкретный короткий warmup для длинного run. Собственные grids, доменные 10%/30%, budget split 15/70/15 и масштабы учебного опыта не превращены в выводы авторов.
+- **Проверяемый batch пример:** [nanoGPT train_gpt2.py](https://raw.githubusercontent.com/karpathy/nanoGPT/master/config/train_gpt2.py). Комментарий около 300B — округление 294.912B; не перенесён на наш 20B учебный сценарий. Срок из комментария для другого hardware не используется.
+- **Loss:** [Fixing Gradient Accumulation](https://huggingface.co/blog/gradient_accumulation), объяснение и исправление token-level normalization. Это математическое условие token-mean objective; stochastic/stateful операции могут нарушать численное совпадение microbatch/full-batch runs.
+- **Measurement:** [PyTorch benchmark Timer](https://docs.pytorch.org/docs/2.15/benchmark_utils.html), runtime-aware warmups и synchronization; локальный training throughput не измерялся.
+- **Data hygiene:** [Tokenizers iterator API](https://huggingface.co/docs/tokenizers/training_from_memory) проверена как API-страница; её учебный пример объединяет train/test/validation и не служит подтверждением независимого eval protocol. Train-only fit и frozen test — наши условия корректного сравнения, указанные отдельно.
+- **Resume:** [DCP 2.15](https://docs.pytorch.org/docs/2.15/distributed.checkpoint.html), async_save, AsyncSaveResponse и compatibility. Рекомендация ждать согласованное завершение записи не означает, что любой remote storage writer проверен нами.
+
+### Повторная сверка опубликованных примеров крупных запусков
+
+- [Llama 3 v3](https://arxiv.org/html/2407.21783v3), §3.3, таблица 4, надёжность: подтверждены показанные TP/CP/PP/DP layouts, диапазон BF16 MFU и определение effective training time; 54-дневный период остаётся snapshot. Эти числа не калибруют автоматически наш r=200 сценарий.
+- [DeepSeek-V3 v2](https://arxiv.org/html/2412.19437v2), введение/таблица 1: GPUh pretraining отделены от context extension/post-training и от исключённых R&D/абляций.
+- [Kimi K2 v2](https://arxiv.org/html/2507.20534v2), §2.4.1–2.4.2 и §2.5: проверены параметры узла, гибкость числа узлов, EP/PP/ZeRO и training schedule. Общее число GPU не придумано.
+- [Nemotron Ultra v1](https://arxiv.org/html/2606.15007v1), §2.2 и §2.7: mixed NVFP4 не равно low-precision всей модели; rollback и изменение конечного горизонта не позволяют обещать автоматическую stability при смене dtype.
+- [DeepSeek-V4 v1](https://arxiv.org/html/2606.19348v1), §4.2: контекстные стадии и token budget относятся к конкретному preview report, а не любому будущему API snapshot.
+
+### Что подтверждено и что остаётся измерить
+
+Подтверждена арифметика сценариев и проверены приведённые определения/условия. Learning-rate optimum, memory fit, tokens/s, лучшие смеси, стоимость эксплуатации и качество итоговой модели нельзя подтвердить чтением документации: их по-прежнему необходимо измерять на выбранном config и данных. В тексте такие значения остаются гипотезами или расчётами.
+
+### Выполненные локальные проверки аудита
+
+- Пять воспроизводимых standard-library tests в `test_planning.py`: dense 3B/600B, отдельные memory/checkpoint layouts, влияние GPU/r/a, total/active invariance у MoE, large dense пример и отклонение некорректных входов. Команда: `PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s src/LLM_pretraining_architectures_research -p 'test_planning.py'`.
+- Все три Markdown calculation tables совпали с CLI-выводом; независимо проверены примеры exposure, optimizer updates, batch accounting, token storage, throughput-based времени и checkpoint transfer. Fixed-budget time tables не изменились.
+- Детерминированный CPU toy example с Linear logits и неодинаковым числом valid labels подтвердил равенство full-batch gradients и token-normalized accumulation; простое среднее microbatch means дало другой gradient. Это проверка формулы, не training модели и не тест реального DDP/FSDP.
+- Все 135 paper-карточек и прежние ресурсы, кроме дополненной U01, сохранены; 203 IDs, основные источники, локальные links/anchors, баланс details и 16 GFM tables проверены. Все 13 math blocks основного файла/справочника прошли строгий KaTeX.
+- HTML пересобран и проверен на соответствие manifests. Chrome подтвердил фильтр U01 «Прочитаны разделы», прямую ссылку на книгу, counts/year/sort и отсутствие горизонтального overflow на 390 px. `git diff --check` прошёл. Изменения остались локальными.
+
+
+## Навигация непосредственно в GitHub Markdown · 3 декабря 2026
+
+По уточнению пользователя отдельный HTML-каталог, его шаблон и генератор удалены. Все 135 исследований, 38 корпусов и 30 практических ресурсов сохранены в основном Markdown вместе с описаниями и источниками. В README и маршрутах ссылки ведут в Markdown. Указатель по годам дополнен группировкой по восьми темам; внутри каждой группы сохранён порядок по первой дате, новые сверху. Карта, якоря, раскрываемые карточки и прежние ID сохранены. Произвольная интерактивная сортировка и комбинируемые фильтры не заявляются как возможности GitHub Markdown. Прежние записи о проверке локального HTML описывают удалённый вариант, а не текущую реализацию.
+
+Проверены полнота годового указателя (135 уникальных ID), соответствие года и темы реестру, порядок дат, локальные ссылки и баланс details. Тексты исследовательских карточек и ресурсных карточек при переносе навигации не менялись.

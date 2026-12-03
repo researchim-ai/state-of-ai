@@ -8,9 +8,17 @@
     "sensitivity_effective_model_tflops_per_gpu": [100, 350],
     "memory_unit": "decimal GB, not GiB",
     "weights_bytes_per_parameter": 2,
-    "training_states_bytes_per_parameter_range": [16, 18],
+    "training_states_bytes_per_parameter_examples": [16, 18, 20],
+    "training_states_layouts_are_universal_bounds": false,
     "checkpoint_bytes_per_parameter_assumed_no_gradients": 14,
+    "checkpoint_bytes_per_parameter_native_fp32_model_and_moments_no_gradients": 12,
     "uint32_token_id_bytes": 4,
+    "token_budget_unit": "processed input positions incl repeats; padding/masked-position policy must match measured rate",
+    "memory_sources": [
+      "https://huggingface.co/docs/transformers/v4.50.0/model_memory_anatomy",
+      "https://nanotron-ultrascale-playbook.static.hf.space/index.html",
+      "https://docs.pytorch.org/tutorials/intermediate/FSDP_tutorial.html"
+    ],
     "memory_fit_validated": false,
     "throughput_measured": false,
     "linear_scaling_assumed": true,
@@ -47,7 +55,8 @@
     "total_params_determine_memory": true,
     "active_parameter_compute_is_proxy_only": true,
     "GPU_memory_gb": 80,
-    "GPU_lower_bound_uses_bytes_per_total_parameter": 18,
+    "GPU_lower_bound_uses_bytes_per_total_parameter": 20,
+    "illustrative_bytes_per_total_parameter": [16, 18, 20],
     "excludes": ["activations", "live layer gathers", "replication", "communication buffers", "architecture specific optimizer layouts"]
   },
   "moe_memory_scenarios": [

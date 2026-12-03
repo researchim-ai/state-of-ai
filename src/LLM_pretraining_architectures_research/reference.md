@@ -80,7 +80,7 @@ Q — ожидаемое количество запросов; стоимост
 
 **Дополнительные распределения:** [The Stack](../../LLM_pretraining_architectures_research.md#t92) и [StarCoder2](../../LLM_pretraining_architectures_research.md#t93) посвящены коду; [phi-1](../../LLM_pretraining_architectures_research.md#t88) и [TinyStories](../../LLM_pretraining_architectures_research.md#t89) — отбору и синтетике. [D4](../../LLM_pretraining_architectures_research.md#t96) связывает deduplication, diversity и полезное повторение, учитывая затраты на selection.
 
-**Unique tokens** — объём после выбранного определения уникальности; **seen tokens** — сколько модель фактически обработала с повторами. Если корпус размера U проходит E раз, D приблизительно равно EU, но многодоменный sampling и фильтры усложняют подсчёт. Десять повторов не равны десятикратному пополнению независимыми данными.
+**Unique tokens** — число token positions в сохранённом корпусе после выбранной обработки, а не число разных token IDs словаря; **seen tokens** — сколько модель фактически обработала с повторами. Если корпус размера U проходит E раз, D приблизительно равно EU, но многодоменный sampling и фильтры усложняют подсчёт. Десять повторов не равны десятикратному пополнению независимыми данными.
 
 **Дедупликация внутри train** уменьшает повторы и memorization. **Train–test decontamination** ищет пересечение с оценочными наборами. Exact duplicates, похожие документы и общие длинные подстроки требуют разных процедур. В [работе о дедупликации](../../LLM_pretraining_architectures_research.md#t19) эти эффекты исследуются отдельно.
 
@@ -175,12 +175,13 @@ SSM и recurrent models сжимают префикс в состояние; д�
 - **Sharded data parallelism / ZeRO:** training states разделены между workers; нужные части собираются по мере вычислений.
 - **Tensor parallelism:** одна большая операция слоя разделена между устройствами, с регулярными collective communications.
 - **Pipeline parallelism:** разные слои размещены на разных stages; microbatches помогают заполнять pipeline, но появляются bubbles.
-- **Context/sequence parallelism:** распределяются измерения последовательности; термины и конкретно шардируемые операции зависят от реализации.
+- **Sequence parallelism в TP/SP:** шардирует norm/residual activations по sequence dimension на тех же TP ranks.
+- **Context parallelism:** делит полный контекст и требует обмена в attention; не новая data replica. Терминология библиотек может отличаться.
 - **Expert parallelism:** разные experts находятся на разных устройствах, tokens отправляются к выбранным experts.
 
 Основы — [Megatron](../../LLM_pretraining_architectures_research.md#t56), [ZeRO](../../LLM_pretraining_architectures_research.md#t57), [3D parallelism](../../LLM_pretraining_architectures_research.md#t58). Современная композиция — [TorchTitan](../../LLM_pretraining_architectures_research.md#t62).
 
-Для оценки памяти отдельно считать веса, gradients, optimizer states, activations, временные buffers и communication workspace. В одном распространённом mixed-precision варианте на параметр приходится 2 байта весов + 2 gradients + 4 master weights + 4 первого момента + 4 второго момента: **16 байтов до activations и buffers**. Если gradients или другие состояния хранятся иначе, оценка меняется; это не универсальный минимум и не формула памяти на GPU после sharding.
+Для оценки памяти отдельно считать веса, gradients, optimizer states, activations, временные buffers и communication workspace. В одном распространённом mixed-precision варианте на параметр приходится 2 байта весов + 2 gradients + 4 master weights + 4 первого момента + 4 второго момента: **16 байтов до activations и buffers**. Единственный FP32 gradient buffer вместо BF16 даёт 18N; BF16 gradients вместе с отдельным FP32 accumulation buffer — 20N. Это примеры layouts, не универсальные нижняя/верхняя границы; FSDP mixed precision имеет собственный lifecycle копий. [Подробный расчёт](../../LLM_pretraining_architectures_research.md#recipe-memory) отделяет states от activations, gathers и buffers.
 
 **Activation checkpointing/recomputation** сохраняет часть промежуточных значений и пересчитывает остальные в backward. Память экономится ценой работы. [Selective recomputation](../../LLM_pretraining_architectures_research.md#t59) показывает, почему пересчитывать всё необязательно. [Zero Bubble](../../LLM_pretraining_architectures_research.md#t60) использует структуру backward, чтобы улучшить расписание.
 
@@ -206,6 +207,6 @@ BF16, FP16, FP8 и другие форматы имеют разные дина�
 
 Для base evaluation фиксировать dataset revision, prompt, few-shot examples, scoring, BOS/EOS, stop sequences, context truncation и seed. Для генеративных задач — ещё sampling parameters, число попыток и extraction ответа. Результат reasoning checkpoint с большим sampling budget нельзя сравнивать с single-pass base score как результат предобучения.
 
-Воспроизводимый запуск должен описывать код и зависимости, данные и их порядок, tokenizer, initialization, seeds, parallel layout, optimizer/scheduler и восстановление dataloader. Checkpoint только с weights не возвращает training trajectory. Даже с полными состояниями разные kernels и hardware могут дать численно различную траекторию. Открытые [Pythia](../../LLM_pretraining_architectures_research.md#t71), [OLMo 2](../../LLM_pretraining_architectures_research.md#t66) и [Olmicro](../../LLM_pretraining_architectures_research.md#t70) удобны для исследования этих вопросов.
+Воспроизводимый запуск должен описывать код и зависимости, данные и их порядок, tokenizer, initialization, seeds, parallel layout, optimizer/scheduler и восстановление dataloader. Checkpoint только с weights не возвращает training trajectory. Остановку по возможности делать на optimizer boundary; async checkpoint считать готовым только после завершения записи согласованных состояний. 12N/14N — примеры serializers, не обязательный размер файла. Даже с полными состояниями разные kernels и hardware могут дать численно различную траекторию. Открытые [Pythia](../../LLM_pretraining_architectures_research.md#t71), [OLMo 2](../../LLM_pretraining_architectures_research.md#t66) и [Olmicro](../../LLM_pretraining_architectures_research.md#t70) удобны для исследования этих вопросов.
 
 [Вернуться к карте статей](../../LLM_pretraining_architectures_research.md#atlas) · [Начало справочника](#top)

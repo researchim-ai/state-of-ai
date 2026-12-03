@@ -23,6 +23,8 @@ def estimate(params_b, tokens_b, gpus, effective_tflops, availability, active_pa
         raise ValueError("all inputs must be finite and positive")
     if availability > 1:
         raise ValueError("availability must be in (0, 1]")
+    if isinstance(gpus, bool) or not float(gpus).is_integer():
+        raise ValueError("gpus must be a positive integer")
     if active_params_b is not None:
         if not math.isfinite(active_params_b) or not 0 < active_params_b <= params_b:
             raise ValueError("active parameters must be finite and in (0, total parameters]")
@@ -45,8 +47,11 @@ def estimate(params_b, tokens_b, gpus, effective_tflops, availability, active_pa
         "bf16_weights_gb": 2 * params_b,
         "adam_training_states_gb_16_bytes": 16 * params_b,
         "adam_training_states_gb_18_bytes": 18 * params_b,
+        "adam_training_states_gb_20_bytes_separate_fp32_accumulation": 20 * params_b,
         "token_ids_gb_if_all_seen_tokens_materialized_uint32": 4 * tokens_b,
+        "native_fp32_model_and_moments_checkpoint_gb_12_bytes_no_gradients": 12 * params_b,
         "full_checkpoint_gb_14_bytes_approx_no_gradients": 14 * params_b,
+        "memory_scope": "alternative illustrative layouts, not universal bounds; excludes activations, live gathers, buffers and replication",
     }
 
 
@@ -79,12 +84,12 @@ def main():
                       f"{result['full_checkpoint_gb_14_bytes_approx_no_gradients']/1000:.2f} |")
             return
         if args.moe_table:
-            print("| Модель / сценарий | Total, B | Active, B | BF16 weights, TB | Adam states 16–18N, TB | Только states: нижняя граница GPU 80 GB |")
+            print("| Модель / сценарий | Total, B | Active, B | BF16 weights, TB | Примеры Adam states 16–20N, TB | Только states: идеальный минимум GPU 80 GB при 20N |")
             print("| --- | ---: | ---: | ---: | ---: | ---: |")
             for row in data["moe_memory_scenarios"]:
                 n = row["params_b"]
                 print(f"| {row['name']} | {n:g} | {row['active_params_b']:g} | {2*n/1000:.2f} | "
-                      f"{16*n/1000:.2f}–{18*n/1000:.2f} | {math.ceil(18*n/80)} |")
+                      f"{16*n/1000:.2f}–{20*n/1000:.2f} | {math.ceil(20*n/80)} |")
             return
         print("| Параметры | D = 20N, B токенов | D = 200N, B токенов | GPU в сценарии | Дни при 20N | Дни при 200N |")
         print("| --- | ---: | ---: | ---: | ---: | ---: |")
