@@ -36,7 +36,7 @@
 ## Исследования по технологиям ИИ
 
 ### Языковые модели и NLP
-- [**Предобучение LLM и архитектуры**](LLM_pretraining_architectures_research.md) - сборник 96 статей, отчётов и открытых рецептов: данные, токенизация, scaling laws, attention, MoE, альтернативные архитектуры и распределённое обучение; [понятия и формулы](src/LLM_pretraining_architectures_research/reference.md)
+- [**Предобучение LLM и архитектуры**](LLM_pretraining_architectures_research.md) - сборник 116 статей, отчётов и открытых релизов, включая расширение 2025–2026: данные, токенизация, scaling laws, attention, MoE, альтернативные архитектуры и распределённое обучение; [практический рецепт с таблицами ресурсов](LLM_pretraining_architectures_research.md#training-recipe), включая [100B–2T модели](LLM_pretraining_architectures_research.md#recipe-large); [36 корпусов для обучения](LLM_pretraining_architectures_research.md#datasets), [Hugging Face и практика](LLM_pretraining_architectures_research.md#practical-resources); [понятия и формулы](src/LLM_pretraining_architectures_research/reference.md)
 - [**NLP исследования**](NLP_research.md) - Исследования в области обработки естественного языка
 - [**Модели семейства DeepSeek-R1**](Модели_семейства_DeepSeek-R1.md) - Анализ моделей DeepSeek-R1
 - [**LLM квантование**](LLM_quantization_research.md) - Исследования по квантованию больших языковых моделей

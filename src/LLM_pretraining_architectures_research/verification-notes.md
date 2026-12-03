@@ -2,13 +2,13 @@
 
 **Сборник:** [Предобучение LLM и архитектуры](../../LLM_pretraining_architectures_research.md)
 
-**Срез:** 2 декабря 2026. **96 карточек**, включая 1 обзор, 2 web-релиза и 1 отдельный технический отчёт Olmicro. Статус `paper` в реестре включает arXiv technical reports; это тип источника, не отметка рецензирования.
+**Срез:** 3 декабря 2026. **116 карточек**, включая 1 обзор, официальные web-релизы, технический отчёт Olmicro и dataset release FinePDFs. Статус `paper` в реестре включает arXiv technical reports; это тип источника, не отметка рецензирования.
 
 ## Что сделано
 
-Для 93 arXiv-источников проверены название, список авторов, первая дата, текущая на момент проверки версия и abstract. Для трёх остальных — официальный источник. Пересказ краткий; отсутствие карточки у другой работы не означает, что она неважна. Временной диапазон коллекции — 2015–2026; отбор тематический, не систематический bibliometric review.
+Для 111 arXiv-источников проверены название, список авторов, первая дата, текущая на момент проверки версия и abstract. Для пяти остальных — официальные web-страницы и EACL proceedings. Пересказ краткий; отсутствие карточки у другой работы не означает, что она неважна. Временной диапазон коллекции — 2015–2026; отбор тематический, не систематический bibliometric review.
 
-Полного чтения всех 96 источников, всех приложений или независимых запусков не было. **28 карточек** дополнительно проверены по выбранным фрагментам: 26 arXiv-работ, blueprint SmolLM3 и отчёт/README Olmicro. **67** имеют статус «Паспорт / abstract». **1** (Olmo-core 3) — основные результаты официального анонса. Ни одной карточке не присвоен статус полного чтения.
+Полного чтения всех 116 источников, всех приложений или независимых запусков не было. **46 карточек** дополнительно проверены по выбранным фрагментам: 43 arXiv-работы, blueprint SmolLM3, отчёт/README Olmicro и dataset card FinePDFs. **69** имеют статус «Паспорт / abstract». **1** (Olmo-core 3) — основные результаты официального анонса. Ни одной карточке не присвоен статус полного чтения.
 
 Большинство текстов открывались как HTML. Ссылка Ai2 на Olmicro непосредственно отдаёт PDF: использован текст, предоставленный браузерным инструментом, локальная загрузка PDF не выполнялась.
 
@@ -80,7 +80,7 @@
 
 ## Как читать реестр
 
-`sources.json` содержит 96 записей с постоянными `paper_id`, названием, первым автором/коллективом, первой датой, редакцией, ссылкой, темой и охватом. `independently_reproduced` везде `false`. Полный список соавторов доступен по ссылке статьи; сокращённое поле `authors` не является готовой BibTeX-записью.
+`sources.json` содержит 116 записей с постоянными `paper_id`, названием, первым автором/коллективом, первой датой, редакцией, ссылкой, темой и охватом. `independently_reproduced` везде `false`. Полный список соавторов доступен по ссылке статьи; сокращённое поле `authors` не является готовой BibTeX-записью.
 
 Восемнадцать официальных software-проектов открыты и сопоставлены с назначением в коллекции. Установка, совместимость зависимостей, запуск kernels и воспроизведение моделей не проверялись. Ссылки на `main`/web-релизы изменяемы; дата доступа не превращает их в immutable snapshot. Перед воспроизведением нужна конкретная revision.
 
@@ -98,3 +98,71 @@
 - Семь display formulas успешно разобраны KaTeX в строгом режиме. Проверка синтаксиса не является независимой проверкой всех математических утверждений или серверного рендеринга GitHub.
 
 Проверка выборочная по содержанию: остальные карточки сохраняют указанный охват. Полное чтение и независимое воспроизведение не заявляются.
+
+## Расширение 3 декабря 2026 · T97–T116
+
+Добавлены 19 статей/отчётов и один официальный релиз корпуса. Первая публикация и свежая редакция не смешиваются. Для EACL T104 установлена дата proceedings, но не первая дата возможного препринта. Ни один новый источник не помечен как полностью прочитанный или воспроизведённый.
+
+- **[T97 · daVinci-LLM · наука о предобучении](../../LLM_pretraining_architectures_research.md#t97)** — Выборочно: §2.2, таблица 2; §4.2: насыщение доменов и переход к QA. [Источник](https://arxiv.org/html/2603.27164v1).
+- **[T98 · Nemotron 3 Ultra · NVFP4 и гибридный MoE](../../LLM_pretraining_architectures_research.md#t98)** — Выборочно: §2.1–2.3: архитектура, NVFP4-абляции и новые данные. [Источник](https://arxiv.org/html/2606.15007v1).
+- **[T99 · DAiSy · отбор данных во время обучения](../../LLM_pretraining_architectures_research.md#t99)** — Выборочно: §3.2–3.3; §4: setup, target sets и baselines. [Источник](https://arxiv.org/html/2611.32294v1).
+- **[T100 · Lev · разнообразие вместо одного quality score](../../LLM_pretraining_architectures_research.md#t100)** — Выборочно: §4.1–4.2, таблица 1: смеси, метрики, selection ratios. [Источник](https://arxiv.org/html/2609.32484v1).
+- **[T101 · Small Initialization · стабильность начинается до первого шага](../../LLM_pretraining_architectures_research.md#t101)** — Выборочно: §2.1: scaling initialization, RMSNorm epsilon и gated attention. [Источник](https://arxiv.org/html/2606.17945v2).
+- **[T102 · Архитектура зависит от домена данных](../../LLM_pretraining_architectures_research.md#t102)** — Выборочно: §4: семь datasets, transfer нелинейностей и multiple seeds. [Источник](https://arxiv.org/html/2611.03756v1).
+- **[T103 · LIFT · передача латентного состояния между токенами](../../LLM_pretraining_architectures_research.md#t103)** — Выборочно: §5.1–5.2: benchmark families, matched tokens и matched compute. [Источник](https://arxiv.org/html/2609.38149v1).
+- **[T104 · Curriculum learning · порядок данных](../../LLM_pretraining_architectures_research.md#t104)** — Паспорт / abstract: метаданные и abstract. [Источник](https://aclanthology.org/2026.eacl-long.271/).
+- **[T105 · LatentMoE · эксперты в меньшем пространстве](../../LLM_pretraining_architectures_research.md#t105)** — Выборочно: введение/Figure 1; §4–4.1: параметры моделей и compression ablations. [Источник](https://arxiv.org/html/2601.18089v1).
+- **[T106 · Head Parallel · коммуникации MoE](../../LLM_pretraining_architectures_research.md#t106)** — Выборочно: §3.3: IO-aware routing; §4.1, таблица 1: качество и часы обучения. [Источник](https://arxiv.org/html/2602.04870v1).
+- **[T107 · Spectral Control · декабрь 2026](../../LLM_pretraining_architectures_research.md#t107)** — Паспорт / abstract: метаданные и abstract. [Источник](https://arxiv.org/abs/2612.01316v1).
+- **[T108 · Kimi K2 · MuonClip на триллионной модели](../../LLM_pretraining_architectures_research.md#t108)** — Выборочно: §2–2.1: рецепт и источник нестабильности attention logits. [Источник](https://arxiv.org/html/2507.20534v2).
+- **[T109 · Kimi Linear · KDA и MLA](../../LLM_pretraining_architectures_research.md#t109)** — Выборочно: §5.4.1: сопоставимый рецепт 1.4T и релиз 5.7T; evaluation setup. [Источник](https://arxiv.org/html/2510.26692v2).
+- **[T110 · Gated Attention · нелинейность после SDPA](../../LLM_pretraining_architectures_research.md#t110)** — Выборочно: §3.1–3.2, таблица 1: model sizes, бюджет и gating variants. [Источник](https://arxiv.org/html/2505.06708v1).
+- **[T111 · SmolLM2 · как меняют смесь по ходу обучения](../../LLM_pretraining_architectures_research.md#t111)** — Выборочно: §4.1–4.3: setup, смесь первой стадии и вмешательства. [Источник](https://arxiv.org/html/2502.02737v1).
+- **[T112 · MegaMath · веб, код и синтетика](../../LLM_pretraining_architectures_research.md#t112)** — Выборочно: §2.5 и таблица 1; §3.1–3.2: setup и extraction ablation. [Источник](https://arxiv.org/html/2504.02807v1).
+- **[T113 · Nemotron-CC-Math · сохранять формулы при extraction](../../LLM_pretraining_architectures_research.md#t113)** — Выборочно: §3: setup и два annealing budgets, таблица 1. [Источник](https://arxiv.org/html/2508.15096v2).
+- **[T114 · Gemma 3 · distillation и локальный attention](../../LLM_pretraining_architectures_research.md#t114)** — Выборочно: §2, таблица 1; §2.2: бюджеты и teacher distillation. [Источник](https://arxiv.org/html/2503.19786v1).
+- **[T115 · MiniMax-01 · Lightning Attention и миллионы токенов](../../LLM_pretraining_architectures_research.md#t115)** — Выборочно: §4.1.1–4.1.3: quality, разнообразие и repetition-aware proxy. [Источник](https://arxiv.org/html/2501.08313v1).
+- **[T116 · FinePDFs · официальный релиз корпуса](../../LLM_pretraining_architectures_research.md#t116)** — Выборочно: dataset card: comparison, ~36B-token ablations, changelog и extraction limitations. [Источник](https://huggingface.co/datasets/HuggingFaceFW/finepdfs).
+
+### Уточнения результатов нового расширения
+
+- **T99 DAiSy:** 124M/720M и 33.6B токенов; task-targeted обучение видит train-части задач. Предварительные embeddings не бесплатны.
+- **T100 Lev:** 1.31 — процентного пункта относительно DSIR; до 72× относится к curation, не к pretraining.
+- **T106 Head Parallel:** 34.41 против 55.34 часа в ~4B total опыте; ускорение не объявлено аппаратно независимым.
+- **T107:** опубликована 1 декабря; HTML недоступен, PDF не скачивался, статус остался «Паспорт / abstract».
+- **T109:** сравнения 1.4T отделены от выпущенного 5.7T checkpoint. Скорость decoding не выдана за скорость обучения.
+- **T110:** таблица 1 использует 400B токенов из 3.5T пула; added parameters явно указаны.
+- **T113:** это 100B/300B annealing из 9T checkpoint, math-компонент 30%; не from-scratch comparison.
+- **T114:** 1B имеет 32K контекст и text-only; distillation является частью pretraining.
+- **T116:** дата 07.09.2025 — changelog релиза, а не ошибочная дата блога. ID 2506.18421 в metadata card не присвоен FinePDFs как собственная статья. Внутреннее расхождение 105/106 snapshots не устранено догадкой.
+
+Исторический раздел проверки 96 карточек выше описывает предыдущую итерацию. Актуальный реестр содержит 116 карточек; ресурсы и датасеты проверяются отдельно в `resource-notes.md` и не увеличивают число научных работ.
+
+## Практический синтез · 3 декабря 2026
+
+Добавлен отдельный [раздел принятия решений](../../LLM_pretraining_architectures_research.md#training-recipe). Это авторский синтез по проверенным фрагментам работ и документации, а не новый систематический обзор и не подтверждение полного чтения всех 116 источников. Число карточек и их reading scopes не изменены.
+
+- Таблицы VRAM показывают BF16 weights и 16–18N training states отдельно от activations, live gathers и buffers. Диапазон объясняет BF16/FP32 gradients в разных layouts; sharding учитывается по своей группе.
+- 20N и 200N токенов — два расчётных сценария; второй не объявлен современным оптимумом. Время предполагает effective model rate 200 TFLOP/s/GPU, availability 0.8 и линейное scaling, которое здесь не измерялось.
+- `planning-scenarios.json` сохраняет допущения, `planning.py` воспроизводит арифметику без сетевых обращений. В storage оценке 4D — условный случай полного materialized seen-token stream; реальный token storage определяется U. Checkpoint 14N исключает gradients и предполагает конкретный layout.
+- Hyperparameters, доли доменов, резерв бюджета и GPU layouts явно названы начальными гипотезами, не оптимальными измеренными recipes. Ни training, ни memory-fit testing не выполнены.
+- Официальная [Hugging Face training anatomy v4.50.0](https://huggingface.co/docs/transformers/v4.50.0/model_memory_anatomy) проверена по разделу памяти; [PyTorch FSDP2](https://docs.pytorch.org/tutorials/intermediate/FSDP_tutorial.html) и [Distributed Checkpoint](https://docs.pytorch.org/docs/2.15/distributed.checkpoint.html) — по назначению. [H100 specifications](https://www.nvidia.com/en-us/data-center/h100/) проверены с оговоркой sparse peak; аппаратный peak не подставлялся в расчёты как measured rate.
+- Формула 6ND сверена с [Chinchilla, приложение F](https://arxiv.org/html/2203.15556v1); дополнительно просмотрены части batch/LR и budget обсуждения [Smol Training Playbook](https://huggingfacetb-smol-training-playbook.hf.space/) и определение MFU в [Ultra-Scale Playbook](https://nanotron-ultrascale-playbook.static.hf.space/index.html). Полное чтение этих web-материалов не заявляется.
+
+### Проверка практического раздела
+
+Все 10 GFM-таблиц разобраны с согласованным числом ячеек. Сгенерированная таблица сроков побайтно совпала с выводом `planning.py --table`. Проверены контрольный пример 3B/600B, изменение срока при числе GPU и скорости, отклонение NaN/отрицательных входов и availability > 1. Числа являются арифметикой сценария, не benchmark.
+
+Сохранены 116 точных ссылок карточек на источники; локальные файлы и anchors, баланс details и 11 кликабельных плиток проверены. Все 12 блоков `math` в сборнике и справочнике прошли строгий KaTeX. Новая SVG-плитка отрендерена для просмотра. `git diff --check` прошёл; публикация и training запуск не выполнялись.
+
+## Расширение рецепта: крупные модели · 3 декабря 2026
+
+Dense память и 20N/200N сценарии расширены до 100B, 175B, 405B и 1T. Отдельная таблица сравнивает одинаковый D = 15T при условных r = 200 TFLOP/s/GPU, a = 0.8 и заданном числе GPU. Предполагаемое scaling не проверено. 200N у 1T — 200T предъявленных токенов, не обещание качества или наличия unique data.
+
+MoE таблица использует headline total/active counts Nemotron Ultra, DeepSeek-V3, Kimi K2 (~1.04T из введения), DeepSeek-V4-Pro preview и один гипотетический 2T-A100B. 16–18N — приведение к единому условному AdamW layout, не опубликованная память этих моделей с Muon/FP8/NVFP4. Число GPU из 18N/80 — только граница под states без остальных затрат. Active-parameter FLOPs помечены как proxy, не полный counter и не гарантированный bound.
+
+`planning.py --active-params-b` меняет только compute basis; total параметры продолжают задавать память и checkpoint. Дополнительные режимы `--large-table` и `--moe-table` читают сохранённые сценарии.
+
+Повторно выборочно проверены primary HTML: [Llama 3 §3.3](https://arxiv.org/html/2407.21783v3), [DeepSeek-V3 введение/таблица 1](https://arxiv.org/html/2412.19437v2), [Kimi K2 введение/§2.4.1](https://arxiv.org/html/2507.20534v2), [Nemotron Ultra введение/§2.1](https://arxiv.org/html/2606.15007v1), [DeepSeek-V4 preview §4.2](https://arxiv.org/html/2606.19348v1). Полного перечитывания и независимого benchmark не было. Published hardware/сроки отделены от расчётных сценариев.
+
+Проверка расширения: все три расчётные таблицы совпали с CLI-выводом; проверены dense 1T/15T и MoE 1.04T-A32B, неизменность memory basis при смене active и отклонение active > total. В документе разобраны 14 GFM-таблиц, локальные ссылки/anchors, details и сохранены 116 точных источников карточек. Все 13 math-блоков в сборнике/справочнике прошли строгий KaTeX; `git diff --check` прошёл. Аппаратные измерения не выполнялись.

@@ -1,0 +1,60 @@
+{
+  "as_of": "2026-12-03",
+  "kind": "author_defined_planning_scenarios_not_benchmarks",
+  "assumptions": {
+    "architecture": "dense autoregressive Transformer; rough 6ND accounting",
+    "effective_model_tflops_per_gpu": 200,
+    "availability": 0.8,
+    "sensitivity_effective_model_tflops_per_gpu": [100, 350],
+    "memory_unit": "decimal GB, not GiB",
+    "weights_bytes_per_parameter": 2,
+    "training_states_bytes_per_parameter_range": [16, 18],
+    "checkpoint_bytes_per_parameter_assumed_no_gradients": 14,
+    "uint32_token_id_bytes": 4,
+    "memory_fit_validated": false,
+    "throughput_measured": false,
+    "linear_scaling_assumed": true,
+    "excludes": [
+      "data preprocessing and tokenization",
+      "hyperparameter search and ablations",
+      "post-training and serving",
+      "activation memory, live layer gathers, workspaces and communication buffers",
+      "attention cost corrections at long context and architecture-specific FLOP accounting"
+    ]
+  },
+  "scenarios": [
+    {"params_b": 0.125, "gpus": 1},
+    {"params_b": 0.35, "gpus": 4},
+    {"params_b": 1, "gpus": 8},
+    {"params_b": 3, "gpus": 32},
+    {"params_b": 7, "gpus": 64},
+    {"params_b": 13, "gpus": 128},
+    {"params_b": 32, "gpus": 512},
+    {"params_b": 70, "gpus": 2048},
+    {"params_b": 100, "gpus": 4096},
+    {"params_b": 175, "gpus": 8192},
+    {"params_b": 405, "gpus": 16384},
+    {"params_b": 1000, "gpus": 65536}
+  ],
+  "large_dense_scenarios": [
+    {"params_b": 100, "tokens_b": 15000, "gpus": 8192},
+    {"params_b": 175, "tokens_b": 15000, "gpus": 16384},
+    {"params_b": 405, "tokens_b": 15000, "gpus": 32768},
+    {"params_b": 1000, "tokens_b": 15000, "gpus": 65536}
+  ],
+  "moe_memory_assumptions": {
+    "kind": "counterfactual_common_Adam_layout_for_comparison_not_reported_memory",
+    "total_params_determine_memory": true,
+    "active_parameter_compute_is_proxy_only": true,
+    "GPU_memory_gb": 80,
+    "GPU_lower_bound_uses_bytes_per_total_parameter": 18,
+    "excludes": ["activations", "live layer gathers", "replication", "communication buffers", "architecture specific optimizer layouts"]
+  },
+  "moe_memory_scenarios": [
+    {"name": "Nemotron 3 Ultra · headline", "params_b": 550, "active_params_b": 55, "parameter_source": "https://arxiv.org/html/2606.15007v1"},
+    {"name": "DeepSeek-V3 · headline", "params_b": 671, "active_params_b": 37, "parameter_source": "https://arxiv.org/abs/2412.19437v2"},
+    {"name": "Kimi K2 · около 1.04T", "params_b": 1040, "active_params_b": 32, "parameter_source": "https://arxiv.org/html/2507.20534v2"},
+    {"name": "DeepSeek-V4-Pro · preview", "params_b": 1600, "active_params_b": 49, "parameter_source": "https://arxiv.org/html/2606.19348v1"},
+    {"name": "Условный 2T-A100B", "params_b": 2000, "active_params_b": 100, "parameter_source": null}
+  ]
+}
