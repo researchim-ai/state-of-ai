@@ -6,17 +6,17 @@
 
 **Данные · масштаб · токенизация · вычисления · открытая наука**
 
-**Обновлено: 3 декабря 2026 · 135 карточек · работы 2015–2026 · 8 тем · 38 корпусов · 30 ресурсов**
+**Обновлено: 3 декабря 2026 · 142 карточки · работы 2015–2026 · 8 тем · 38 корпусов · 30 ресурсов**
 
 Сборник статей, технических отчётов и открытых рецептов о том, как строят базовые языковые модели: от выбора корпуса и единицы текста до архитектуры и обучения на кластере. У каждой работы — вклад, результаты авторов, условия сравнения и ограничения. Отдельный [практический синтез](#training-recipe) связывает источники с выбором задачи, данных и ресурсов. Это тематическая коллекция; она не претендует на исчерпывающий список всех моделей и публикаций.
 
-[Карта тем](#atlas) · [Найти по задаче](#task-finder) · [По годам](#by-year) · [Навигация по сборнику](#catalog-tools) · [Практический рецепт](#training-recipe) · [Работы 2025–2026](#recent-2025-2026) · [По вопросу](#routes) · [Датасеты](#datasets) · [Hugging Face и практика](#practical-resources) · [Библиотеки](#libraries) · [Понятия и формулы](src/LLM_pretraining_architectures_research/reference.md)
+[Карта тем](#atlas) · [Найти по задаче](#task-finder) · [По годам](#by-year) · [Навигация по сборнику](#catalog-tools) · [Практический рецепт](#training-recipe) · [Frontier training](#frontier-training) · [Looped transformers](#looped-transformers) · [Работы 2025–2026](#recent-2025-2026) · [По вопросу](#routes) · [Датасеты](#datasets) · [Hugging Face и практика](#practical-resources) · [Библиотеки](#libraries) · [Понятия и формулы](src/LLM_pretraining_architectures_research/reference.md)
 
 <details>
 <summary><strong>Навигация по всему сборнику</strong></summary>
 
 - **Начало:** [введение](#introduction), [карта тем](#atlas), [маршруты чтения](#routes), [свежее в 2026](#latest).
-- **Практический синтез:** [рецепт по задаче](#training-recipe), [память](#recipe-memory), [GPU и время](#recipe-compute), [100B–2T модели](#recipe-large), [пилот](#recipe-pilot), [готовые маршруты](#recipe-scenarios).
+- **Практический синтез:** [рецепт по задаче](#training-recipe), [память](#recipe-memory), [GPU и время](#recipe-compute), [100B–2T модели](#recipe-large), [frontier: известное и неизвестное](#frontier-training), [пилот](#recipe-pilot), [готовые маршруты](#recipe-scenarios).
 - **Первые четыре темы:** [масштаб](#scaling), [данные](#data), [токенизация](#tokenization), [attention](#attention).
 - **Следующие четыре:** [MoE](#moe), [альтернативные архитектуры](#alternatives), [распределённое обучение](#training), [отчёты и обзоры](#reports).
 - **Ресурсы:** [каталог 38 корпусов](#datasets), [30 практических ресурсов](#practical-resources), [библиотеки](#libraries), [оценка и воспроизводимость](#evaluation), [связь с post-training](#bridge).
@@ -25,7 +25,7 @@
 </details>
 
 > [!NOTE]
-> **Охват чтения:** 46 карточек — выборочное чтение указанных разделов или dataset card; 69 — метаданные и abstract; 1 — официальный анонс. Полное чтение всех статей и приложений и независимое воспроизведение не выполнены. Числа ниже — результаты авторов, не результаты собственных запусков.
+> **Охват чтения:** 68 карточек — выборочное чтение указанных разделов; 69 — метаданные и abstract; 2 — официальные релизы; 2 — официальные карточки моделей; 1 — abstract и официальный README. Полное чтение всех статей и приложений и независимое воспроизведение не выполнены. Числа ниже — результаты авторов, не результаты собственных запусков.
 
 <a name="introduction"></a>
 
@@ -97,7 +97,7 @@
 
 **[Блоки и альтернативные архитектуры](#alternatives)**
 
-[2026-11-02 · Архитектура зависит от домена данных](#t102) · [2026-10-13 · Compute gap diffusion / AR · 2026](#t54) · [2026-09-29 · LIFT · передача латентного состояния между токенами](#t103) · [2026-08-31 · Qwen3.8-Next · архитектура и стабильность](#t119) · [2026-04-03 · Olmo Hybrid · открытый контроль Transformer / GDN](#t127) · [2026-03-16 · Attention Residuals · внимание по глубине](#t126) · [2026-01-12 · Engram · условная память рядом с MoE](#t125) · [2025-12-31 · mHC · версия 2026](#t52) · [2025-10-30 · Kimi Linear · KDA и MLA](#t109) · [2025-02-14 · LLaDA](#t53) · [2025-01-14 · MiniMax-01 · Lightning Attention и миллионы токенов](#t115) · [2024-12-18 · ModernBERT · предобучение encoder-only моделей](#t132) · [2024-12-09 · Gated DeltaNet](#t51) · [2024-05-31 · Mamba-2 / SSD](#t50) · [2023-12-01 · Mamba](#t49) · [2023-07-17 · RetNet](#t47) · [2023-05-22 · RWKV](#t55) · [2023-02-21 · Hyena](#t48) · [2021-12-08 · RETRO: retrieval при предобучении](#t87) · [2020-02-12 · SwiGLU и GEGLU](#t74) · [2019-10-16 · RMSNorm](#t73)
+[2026-11-03 · ARLoop · attention residuals для looped LLM](#t142) · [2026-11-02 · Архитектура зависит от домена данных](#t102) · [2026-10-13 · Compute gap diffusion / AR · 2026](#t54) · [2026-09-29 · LIFT · передача латентного состояния между токенами](#t103) · [2026-09-01 · SMELT · looping при согласованных бюджетах](#t141) · [2026-08-31 · Qwen3.8-Next · архитектура и стабильность](#t119) · [2026-05-11 · Fully Looped Transformer · стабильность повторов](#t140) · [2026-04-03 · Olmo Hybrid · открытый контроль Transformer / GDN](#t127) · [2026-03-16 · Attention Residuals · внимание по глубине](#t126) · [2026-01-12 · Engram · условная память рядом с MoE](#t125) · [2025-12-31 · mHC · версия 2026](#t52) · [2025-10-30 · Kimi Linear · KDA и MLA](#t109) · [2025-10-29 · Ouro · LoopLM и обучаемая глубина](#t139) · [2025-02-24 · Latent Thoughts · reasoning против memorization](#t138) · [2025-02-14 · LLaDA](#t53) · [2025-02-07 · Huginn · предобучение с recurrent depth](#t137) · [2025-01-14 · MiniMax-01 · Lightning Attention и миллионы токенов](#t115) · [2024-12-18 · ModernBERT · предобучение encoder-only моделей](#t132) · [2024-12-09 · Gated DeltaNet](#t51) · [2024-05-31 · Mamba-2 / SSD](#t50) · [2023-12-01 · Mamba](#t49) · [2023-07-17 · RetNet](#t47) · [2023-05-22 · RWKV](#t55) · [2023-02-21 · Hyena](#t48) · [2021-12-08 · RETRO: retrieval при предобучении](#t87) · [2020-02-12 · SwiGLU и GEGLU](#t74) · [2019-10-16 · RMSNorm](#t73) · [2018-07-10 · Universal Transformer · истоки recurrent depth](#t136)
 
 **[Распределённое обучение](#training)**
 
@@ -218,12 +218,12 @@ Training — [библиотеки](#libraries), [Megatron Bridge](#u24), [Torch
 
 ## Указатель по годам
 
-[2026 · 37](#year-2026) · [2025 · 20](#year-2025) · [2024 · 26](#year-2024) · [2023 · 21](#year-2023) · [2022 · 8](#year-2022) · [2021 · 8](#year-2021) · [2020 · 5](#year-2020) · [2019 · 4](#year-2019) · [2018 · 2](#year-2018) · [2017 · 3](#year-2017) · [2015 · 1](#year-2015)
+[2026 · 40](#year-2026) · [2025 · 23](#year-2025) · [2024 · 26](#year-2024) · [2023 · 21](#year-2023) · [2022 · 8](#year-2022) · [2021 · 8](#year-2021) · [2020 · 5](#year-2020) · [2019 · 4](#year-2019) · [2018 · 3](#year-2018) · [2017 · 3](#year-2017) · [2015 · 1](#year-2015)
 
 <a name="year-2026"></a>
 
 <details>
-<summary><strong>2026 · 37 работ</strong></summary>
+<summary><strong>2026 · 40 работ</strong></summary>
 
 **[Масштаб и законы обучения](#scaling) · 3**
 
@@ -255,12 +255,15 @@ Training — [библиотеки](#libraries), [Megatron Bridge](#u24), [Torch
 - **2026-04-26** · [T45 · DeepSeek-V4 · 2026](#t45)
 - **2026-01-26** · [T105 · LatentMoE · эксперты в меньшем пространстве](#t105)
 
-**[Блоки и альтернативные архитектуры](#alternatives) · 7**
+**[Блоки и альтернативные архитектуры](#alternatives) · 10**
 
+- **2026-11-03** · [T142 · ARLoop · attention residuals для looped LLM](#t142)
 - **2026-11-02** · [T102 · Архитектура зависит от домена данных](#t102)
 - **2026-10-13** · [T54 · Compute gap diffusion / AR · 2026](#t54)
 - **2026-09-29** · [T103 · LIFT · передача латентного состояния между токенами](#t103)
+- **2026-09-01** · [T141 · SMELT · looping при согласованных бюджетах](#t141)
 - **2026-08-31** · [T119 · Qwen3.8-Next · архитектура и стабильность](#t119)
+- **2026-05-11** · [T140 · Fully Looped Transformer · стабильность повторов](#t140)
 - **2026-04-03** · [T127 · Olmo Hybrid · открытый контроль Transformer / GDN](#t127)
 - **2026-03-16** · [T126 · Attention Residuals · внимание по глубине](#t126)
 - **2026-01-12** · [T125 · Engram · условная память рядом с MoE](#t125)
@@ -293,7 +296,7 @@ Training — [библиотеки](#libraries), [Megatron Bridge](#u24), [Torch
 <a name="year-2025"></a>
 
 <details>
-<summary><strong>2025 · 20 работ</strong></summary>
+<summary><strong>2025 · 23 работ</strong></summary>
 
 **[Данные и смеси](#data) · 5**
 
@@ -312,11 +315,14 @@ Training — [библиотеки](#libraries), [Megatron Bridge](#u24), [Torch
 - **2025-05-10** · [T110 · Gated Attention · нелинейность после SDPA](#t110)
 - **2025-02-16** · [T35 · Native Sparse Attention · NSA](#t35)
 
-**[Блоки и альтернативные архитектуры](#alternatives) · 4**
+**[Блоки и альтернативные архитектуры](#alternatives) · 7**
 
 - **2025-12-31** · [T52 · mHC · версия 2026](#t52)
 - **2025-10-30** · [T109 · Kimi Linear · KDA и MLA](#t109)
+- **2025-10-29** · [T139 · Ouro · LoopLM и обучаемая глубина](#t139)
+- **2025-02-24** · [T138 · Latent Thoughts · reasoning против memorization](#t138)
 - **2025-02-14** · [T53 · LLaDA](#t53)
+- **2025-02-07** · [T137 · Huginn · предобучение с recurrent depth](#t137)
 - **2025-01-14** · [T115 · MiniMax-01 · Lightning Attention и миллионы токенов](#t115)
 
 **[Распределённое обучение](#training) · 2**
@@ -399,7 +405,7 @@ Training — [библиотеки](#libraries), [Megatron Bridge](#u24), [Torch
 <a name="year-2023"></a>
 
 <details>
-<summary><strong>2023 · 21 работа</strong></summary>
+<summary><strong>2023 · 21 работ</strong></summary>
 
 **[Масштаб и законы обучения](#scaling) · 2**
 
@@ -543,7 +549,7 @@ Training — [библиотеки](#libraries), [Megatron Bridge](#u24), [Torch
 <a name="year-2019"></a>
 
 <details>
-<summary><strong>2019 · 4 работы</strong></summary>
+<summary><strong>2019 · 4 работ</strong></summary>
 
 **[Блоки и альтернативные архитектуры](#alternatives) · 1**
 
@@ -565,11 +571,15 @@ Training — [библиотеки](#libraries), [Megatron Bridge](#u24), [Torch
 <a name="year-2018"></a>
 
 <details>
-<summary><strong>2018 · 2 работы</strong></summary>
+<summary><strong>2018 · 3 работ</strong></summary>
 
 **[Токенизация и байты](#tokenization) · 1**
 
 - **2018-08-19** · [T22 · SentencePiece](#t22)
+
+**[Блоки и альтернативные архитектуры](#alternatives) · 1**
+
+- **2018-07-10** · [T136 · Universal Transformer · истоки recurrent depth](#t136)
 
 **[Распределённое обучение](#training) · 1**
 
@@ -582,7 +592,7 @@ Training — [библиотеки](#libraries), [Megatron Bridge](#u24), [Torch
 <a name="year-2017"></a>
 
 <details>
-<summary><strong>2017 · 3 работы</strong></summary>
+<summary><strong>2017 · 3 работ</strong></summary>
 
 **[Масштаб и законы обучения](#scaling) · 1**
 
@@ -603,7 +613,7 @@ Training — [библиотеки](#libraries), [Megatron Bridge](#u24), [Torch
 <a name="year-2015"></a>
 
 <details>
-<summary><strong>2015 · 1 работа</strong></summary>
+<summary><strong>2015 · 1 работ</strong></summary>
 
 **[Токенизация и байты](#tokenization) · 1**
 
@@ -630,9 +640,32 @@ Training — [библиотеки](#libraries), [Megatron Bridge](#u24), [Torch
 - **Как обучать модель, не помещающуюся на GPU?** [ZeRO](#t57), [Megatron · 3D parallelism](#t58), [Меньше activation recomputation](#t59); современные стеки — [TorchTitan](#t62) и [Olmo-core 3 · 2026](#t63).
 - **На чём изучать сам процесс обучения?** [Pythia](#t71), [OLMo](#t65), [OLMo 2](#t66) и [Olmicro · 2026](#t70): смотреть checkpoints, dataloader и логи, а не только финальные веса.
 
+<a name="looped-transformers"></a>
+
+## Looped transformers · вычислительная глубина без новых весов
+
+**Идея:** один и тот же блок с общими весами повторяется несколько раз перед предсказанием токена. Это рекуррентность **по глубине**; [Mamba](#t49) и [RWKV](#t55) прежде всего описывают перенос состояния **по последовательности**. Явный CoT добавляет текстовые токены и тоже может сочетаться с looping.
+
+**Маршрут чтения:** [Universal Transformer · 2018](#t136) · [Huginn · 2025](#t137) · [Reasoning / memorization · 2025](#t138) · [Ouro · 2025](#t139) · [стабильность FLT · 2026](#t140) · [SMELT · согласованные бюджеты · 2026](#t141) · [ARLoop · ноябрь 2026](#t142).
+
+**Что учитывать при обучении и сравнении:**
+
+- **Стоимость повторов:** считать уникальные веса, фактически исполненные блоки, forward и backward отдельно. При truncated backward эти числа различаются; оценка `6 × unique parameters × tokens` без поправок не подходит.
+- **Контроль эксперимента:** фиксировать данные, токены, FLOPs, параметры и KV-cache либо явно объяснять различия. Совпадающий размер файла весов ещё не означает одинаковую стоимость.
+- **Глубина и устойчивость:** сравнивать fixed и sampled depth, отслеживать нормы hidden states и градиентов; проверять каждый inference loop count. Успешный перенос за обученную глубину не гарантирован.
+- **Практическая эффективность:** измерять latency, tokens/s и память с конкретной cache policy. Parameter efficiency, FLOP efficiency и wall-clock speedup — разные результаты.
+
+Это исследовательский маршрут, а не уже установленный стандарт обучения frontier-моделей. Самые полезные открытые training artifacts здесь — [Huginn](#t137), [Ouro](#t139) и [ARLoop](#t142); эксперименты в этой коллекции не воспроизводились.
+
+[Карта](#atlas) · [Все годы](#by-year) · [Крупные модели](#frontier-training)
+
 <a name="recent-2025-2026"></a>
 
 ## Свежая подборка · 2025–2026
+
+### Looped transformers · добавлено T136–T142
+
+Семь работ: истоки 2018 года, три работы 2025 и три 2026; у FLT проверена редакция от 1 декабря 2026. [Маршрут и правила сравнения](#looped-transformers) · [последняя работа ARLoop](#t142).
 
 ### Дополнение по пробелам: T125–T135
 
@@ -682,7 +715,7 @@ Training — [библиотеки](#libraries), [Megatron Bridge](#u24), [Torch
 [Сверка с Ultra-Scale](#recipe-ultrascale) · [Parallel layout](#recipe-parallel) · [Выбрать путь](#recipe-task) · [Что следует из работ](#recipe-evidence) · [Память](#recipe-memory) · [GPU и время](#recipe-compute) · [100B–2T модели](#recipe-large) · [Диск и кластер](#recipe-infrastructure) · [Данные](#recipe-data) · [Архитектура](#recipe-architecture) · [Настройки](#recipe-hyperparameters) · [Пробные запуски](#recipe-pilot) · [Основное обучение](#recipe-run) · [Оценка](#recipe-evaluation) · [Три сценария](#recipe-scenarios) · [Диагностика](#recipe-debug) · [Паспорт запуска](#recipe-manifest)
 
 > [!NOTE]
-> **Проверка рекомендаций · 3 декабря 2026.** Пересмотрены все подразделы этого практического синтеза, связанные маршруты, выбор данных и расчётный скрипт. Найдены и исправлены ограничения memory accounting, accumulation/loss, warmup и порядка работы с test. [Журнал сверки и источники](src/LLM_pretraining_architectures_research/verification-notes.md#training-recommendations-audit) фиксирует охват; это не подтверждение полного чтения всех 135 исследований.
+> **Проверка рекомендаций · 3 декабря 2026.** Пересмотрены все подразделы этого практического синтеза, связанные маршруты, выбор данных и расчётный скрипт. Найдены и исправлены ограничения memory accounting, accumulation/loss, warmup и порядка работы с test. [Журнал сверки и источники](src/LLM_pretraining_architectures_research/verification-notes.md#training-recommendations-audit) фиксирует охват; это не подтверждение полного чтения всех исследований.
 
 > [!IMPORTANT]
 > **Сначала выбрать задачу, затем размер.** Для первого воспроизводимого from-scratch проекта стартовая гипотеза — **125–350M**, короткий контекст, один понятный корпус и простой dense baseline. Для предметной модели сначала сравнить continued pretraining открытой Base-модели. Масштаб **1–3B с сотнями миллиардов токенов** уже требует отдельного проекта по данным, инфраструктуре и оценке. Числа ниже помогают оценить порядок затрат; они не обещают определённый уровень качества.
@@ -952,6 +985,19 @@ python src/LLM_pretraining_architectures_research/planning.py \
 `--large-table` воспроизводит dense 15T таблицу, `--moe-table` — условную память MoE. Режимы таблиц используют сохранённые сценарии, а не параметры одиночного CLI-расчёта.
 
 </details>
+
+<a name="frontier-training"></a>
+
+#### Frontier training · что известно и чего для воспроизведения не хватает
+
+**Открытые отчёты дают части рабочего процесса, но не полный рецепт для любой frontier-модели.** Ни открытые веса, ни большой размер сами по себе не означают frontier capability или воспроизводимое обучение. Для инженерного планирования читать [Llama 3](#t64), [DeepSeek-V3](#t44), [Kimi K2](#t108), [Nemotron Ultra](#t98), затем более новые [DeepSeek-V4](#t45), [Kimi K3](#t117), [Qwen3.8-Next](#t119), [GLM-5](#t124). Граница прочитанного указана в каждой карточке.
+
+- **Есть опубликованные свидетельства:** отдельные архитектуры и абляции, бюджеты токенов, настройки точности и optimizer, устройство параллелизма, восстановление после сбоев. Объём раскрытия различается по отчётам; [примеры запусков ниже](#recipe-large-evidence).
+- **Нельзя считать известным для всех моделей:** точный состав и происхождение всей смеси, последовательность её обновлений, полный перебор гиперпараметров и неудачных запусков, все kernels и коммуникационные настройки, полная стоимость R&D. Если отчёт этого не раскрывает, поле остаётся неизвестным.
+- **Нельзя выводить автоматически:** победу новой архитектуры на крупнейшем масштабе из маленькой абляции; эффективность pretraining из итогового instruct/agent score; календарный срок из одних FLOPs. Разделять Base, mid-training, SFT, RL, distillation и inference budget.
+- **До решения о большом запуске:** воспроизводимый меньший baseline, scaling pilots, проверка данных и contamination, измерение throughput и памяти, тест восстановления и отдельный бюджет R&D. Это предлагаемый порядок проверки, а не гарантия достижения frontier качества.
+
+[Looped transformers](#looped-transformers) — дополнительная архитектурная гипотеза. Сейчас включённые работы не подтверждают, что looping является необходимым или оптимальным выбором для frontier training.
 
 <a name="recipe-large-evidence"></a>
 
@@ -2618,7 +2664,28 @@ Base-модель не обязана хорошо отвечать в чате 
 
 ### 06 · Блоки и альтернативные архитектуры
 
-**21 карточка** · [Карта](#atlas) · [Начало](#top)
+**28 карточек** · [Карта](#atlas) · [Начало](#top)
+
+<a name="t142"></a>
+
+<details>
+<summary><strong>T142 · ARLoop · attention residuals для looped LLM</strong> · 2026-11-03</summary>
+
+**[ARLoop: Fully-Open Pre-trained Looped Transformers with Attention Residuals](https://arxiv.org/abs/2611.05234v1)**
+
+**Авторы:** Yuekun Yao, Yupei Du, Dawei Zhu, Huan Sun. **Первая публикация:** 2026-11-03. **Редакция:** v1.
+
+**Охват проверки:** Выборочно — HTML: §5–6, таблица 3; официальный репозиторий — назначение и ссылки.
+
+**Вклад и результат.** Attention по глубине и sliding window помогают использовать повторные вычисления. При одинаковых 0.6B, 180B токенов и R=3: 7/8 задач лучше PreNormLoop, GSM8K +5.2 п.п., MBPP +3.1 п.п. Также выпущена 1.2B-модель на 500B токенов с R=3.
+
+**Условия и границы.** Сравнение с Huginn/Qwen в таблице 3 не уравнивает все данные и бюджеты. Авторы используют фиксированную глубину после небольших сравнений с dynamic recurrence; это не универсальный запрет на adaptive compute. Доказательств преимущества на frontier scale нет; код здесь не запускался.
+
+**Артефакты:** [Код и рецепты](https://github.com/OSU-NLP-Group/ARLoop).
+
+**Читать рядом:** [Маршрут looped transformers](#looped-transformers) · [Граница frontier recipe](#frontier-training) · [Раздел](#alternatives).
+
+</details>
 
 <a name="t102"></a>
 
@@ -2677,6 +2744,25 @@ Base-модель не обязана хорошо отвечать в чате 
 
 </details>
 
+<a name="t141"></a>
+
+<details>
+<summary><strong>T141 · SMELT · looping при согласованных бюджетах</strong> · 2026-09-01</summary>
+
+**[SMELT: Scaling Laws for Compute-Matched MoE Looped Transformers](https://arxiv.org/abs/2609.01343v1)**
+
+**Авторы:** Shaowen Wang и соавторы. **Первая публикация:** 2026-09-01. **Редакция:** v1.
+
+**Охват проверки:** Выборочно — HTML: §3 overview, §4.1–4.3, сравнение бюджетов и область fit.
+
+**Вклад и результат.** Средняя половина слоёв выполняется дважды; MoE позволяет согласовать per-token FLOPs, total non-embedding параметры и KV-cache с baseline. Исследована сетка до 54B non-embedding параметров. Раздельные scaling fits дают 6.8–18.0% экономии training FLOPs при одинаковом validation loss в показанных бюджетах.
+
+**Условия и границы.** Это оценка по fitted compute-optimal frontier, не измеренная экономия GPU-hours. Sparse fit поддержан диапазоном 1.3e19–2.2e21 FLOPs; точка 1e22 — экстраполяция. Дальнейший перенос к frontier training требует новых запусков; 54B total нельзя читать как 54B active.
+
+**Читать рядом:** [Маршрут looped transformers](#looped-transformers) · [Граница frontier recipe](#frontier-training) · [Раздел](#alternatives).
+
+</details>
+
 <a name="t119"></a>
 
 <details>
@@ -2693,6 +2779,25 @@ Base-модель не обязана хорошо отвечать в чате 
 **Условия и границы.** Сравниваются полные recipes, не изолированный эффект GR. 1/9 FLOPs не равно девятикратному ускорению кластера. SWEBench-Pretrain оценивает сходство patches, а не стандартный SWE-bench pass rate. 51B embeddings нужно учитывать отдельно от backbone; released post-trained card также содержит 4B MTP.
 
 **Читать рядом:** [Gated DeltaNet](#t51) · [mHC](#t52) · [Официальные веса](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) · [Раздел](#alternatives).
+
+</details>
+
+<a name="t140"></a>
+
+<details>
+<summary><strong>T140 · Fully Looped Transformer · стабильность повторов</strong> · 2026-05-11</summary>
+
+**[Simply Stabilizing the Loop via Fully Looped Transformer](https://arxiv.org/abs/2605.18797v4)**
+
+**Авторы:** Rao Fu и соавторы. **Первая публикация:** 2026-05-11. **Редакция:** v4 · 2026-12-01.
+
+**Охват проверки:** Выборочно — HTML: §4–5.4, таблицы 1–2; первая дата по submission history.
+
+**Вклад и результат.** Предыдущее recurrent state доступно каждому слою, а Attention Injection использует существующие attention-проекции. В Base/6-loop среднее пяти downstream-задач растёт с 37.32 до 42.89: +5.57 п.п., или около 14.9% относительно LT. Проверенные варианты с 12 повторами обучаются стабильно.
+
+**Условия и границы.** Стабильность не равна лучшему качеству: результат при совпадающей train/test глубине улучшается до 9 повторов, затем снижается при 12. При выходе за обученную глубину возможен обвал. Настройки Small/Base и FineWeb-Edu не подтверждают перенос на крупнейшие модели.
+
+**Читать рядом:** [Маршрут looped transformers](#looped-transformers) · [Граница frontier recipe](#frontier-training) · [Раздел](#alternatives).
 
 </details>
 
@@ -2791,6 +2896,46 @@ Base-модель не обязана хорошо отвечать в чате 
 
 </details>
 
+<a name="t139"></a>
+
+<details>
+<summary><strong>T139 · Ouro · LoopLM и обучаемая глубина</strong> · 2025-10-29</summary>
+
+**[Scaling Latent Reasoning via Looped Language Models](https://arxiv.org/abs/2510.25741v1)**
+
+**Авторы:** Rui-Jie Zhu и соавторы. **Первая публикация:** 2025-10-29. **Редакция:** v1.
+
+**Охват проверки:** Выборочно — HTML: §3.2–3.3, §4.3–4.5, §5.3, таблица 5.
+
+**Вклад и результат.** Семейство 1.4B/2.6B: entropy-regularized распределение выхода и отдельное обучение gates. Таблица 5 раскрывает стадии 3T + 3T + 1.4T + 20B + 300B токенов (около 7.7T). После нестабильного режима с 8 повторами авторы переходят к 4; это полезный пример неудачного масштабирования глубины.
+
+**Условия и границы.** Base и Thinking/SFT нельзя смешивать. При выходе за обученную глубину 4 качество не растёт монотонно. Попытки DAPO/GRPO не дали значимого выигрыша поверх SFT; объяснения насыщением и инфраструктурой остаются гипотезами авторов. В тексте есть упрощение «всё обучение до 4 шагов», противоречащее описанию ранней стадии 8→4.
+
+**Артефакты:** [Проект, модели и код](https://ouro-llm.github.io/).
+
+**Читать рядом:** [Маршрут looped transformers](#looped-transformers) · [Граница frontier recipe](#frontier-training) · [Раздел](#alternatives).
+
+</details>
+
+<a name="t138"></a>
+
+<details>
+<summary><strong>T138 · Latent Thoughts · reasoning против memorization</strong> · 2025-02-24</summary>
+
+**[Reasoning with Latent Thoughts: On the Power of Looped Transformers](https://arxiv.org/abs/2502.17416v1)**
+
+**Авторы:** Nikunj Saunshi и соавторы. **Первая публикация:** 2025-02-24. **Редакция:** v1.
+
+**Охват проверки:** Выборочно — HTML: §3.1–3.3, таблица 3; теоретические доказательства не проверены.
+
+**Вклад и результат.** На 250B токенов Pile сравниваются 24-слойный 1B baseline, компактный baseline и looped вариант с сопоставимой эффективной глубиной/FLOPs. В таблице 3 модель 12 слоёв × 2 получает Math Word Problems 34.3 против 29.3 у 24-слойной; validation perplexity при этом хуже: 7.90 против 7.40.
+
+**Условия и границы.** Преимущество зависит от задач: reasoning и хранение фактов ведут себя по-разному. Сравнение при равных параметрах и при равных FLOPs отвечает на разные вопросы. Это не свидетельство общего превосходства рекуррентности и не эксперимент frontier-scale.
+
+**Читать рядом:** [Маршрут looped transformers](#looped-transformers) · [Граница frontier recipe](#frontier-training) · [Раздел](#alternatives).
+
+</details>
+
 <a name="t53"></a>
 
 <details>
@@ -2807,6 +2952,27 @@ Base-модель не обязана хорошо отвечать в чате 
 **Условия и границы.** Двунаправленная реконструкция, авторегрессионный likelihood и число decoding steps требуют аккуратного сравнения. Качество instruct не является чистой оценкой pretraining. Параллельная генерация не гарантирует меньше FLOPs или меньшую задержку при любой настройке.
 
 **Читать рядом:** [mHC · версия 2026](#t52) · [Compute gap diffusion / AR · 2026](#t54) · [Раздел](#alternatives).
+
+</details>
+
+<a name="t137"></a>
+
+<details>
+<summary><strong>T137 · Huginn · предобучение с recurrent depth</strong> · 2025-02-07</summary>
+
+**[Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach](https://arxiv.org/abs/2502.05171v2)**
+
+**Авторы:** Jonas Geiping и соавторы. **Первая публикация:** 2025-02-07. **Редакция:** v2 · 2025-02-17.
+
+**Охват проверки:** Выборочно — HTML: §3–4.2, training setup и truncated backpropagation.
+
+**Вклад и результат.** 3.5B уникальных параметров и 800B токенов; layout 2–4–2 при среднем числе повторов 32 даёт эффективную глубину 132. В обучении число повторов семплируется и синхронизируется между workers; backward проходит только последние 8 повторов. Вход повторно подаётся в recurrent block, используются специальные нормировки и инициализация.
+
+**Условия и границы.** Это одна крупная траектория с небольшой серией абляций, а не доказанная frontier recipe. Усечённый backward меняет стоимость и градиент: 6ND с уникальными параметрами недостаточно. Полный forward всё равно оплачивает все повторы; произвольная экстраполяция глубины не гарантирована.
+
+**Артефакты:** [Код и конфигурации](https://github.com/seal-rg/recurrent-pretraining) · [Веса](https://huggingface.co/tomg-group-umd/huginn-0125).
+
+**Читать рядом:** [Маршрут looped transformers](#looped-transformers) · [Граница frontier recipe](#frontier-training) · [Раздел](#alternatives).
 
 </details>
 
@@ -3016,6 +3182,25 @@ Base-модель не обязана хорошо отвечать в чате 
 **Условия и границы.** Диапазон времени относится к разным моделям и задачам, включая RNN, а не к гарантированному ускорению большой LLM. Таблица 1 явно различает invariance RMSNorm и LayerNorm: это не полностью эквивалентные операции. Читать как источник одного из базовых компонентов Transformer.
 
 **Читать рядом:** [Transformer](#t01) · [SwiGLU и GEGLU](#t74) · [Исходная LLaMA](#t78) · [Раздел](#alternatives).
+
+</details>
+
+<a name="t136"></a>
+
+<details>
+<summary><strong>T136 · Universal Transformer · истоки recurrent depth</strong> · 2018-07-10</summary>
+
+**[Universal Transformers](https://arxiv.org/abs/1807.03819v3)**
+
+**Авторы:** Mostafa Dehghani и соавторы. **Первая публикация:** 2018-07-10. **Редакция:** v3 · 2019-03-05.
+
+**Охват проверки:** Выборочно — HTML: §2–2.2, §3.1; метаданные первой публикации.
+
+**Вклад и результат.** Общий self-attention/transition блок многократно обновляет представления позиций; ACT позволяет выбирать число шагов для каждой позиции. Это ранняя основа разделения уникальных параметров и вычислительной глубины. В bAbI авторы исследуют reasoning с дополнительным кодированием фактов.
+
+**Условия и границы.** Это преимущественно encoder–decoder и задачи до современной эпохи LLM. Результаты специализированного bAbI-варианта не подтверждают универсального выигрыша в decoder-only pretraining. Условия теоретической вычислительной мощности не равны доказательству обучаемости.
+
+**Читать рядом:** [Маршрут looped transformers](#looped-transformers) · [Граница frontier recipe](#frontier-training) · [Раздел](#alternatives).
 
 </details>
 
@@ -5232,8 +5417,8 @@ Base pretraining формирует языковые и предметные с�
 
 ## Источники и пределы проверки
 
-- **[Реестр 135 карточек](src/LLM_pretraining_architectures_research/sources.json)** — идентификатор, авторы, первая дата, версия, источник, тема, охват и проверенные разделы.
-- **[Реестр 68 ресурсов](src/LLM_pretraining_architectures_research/resources.json)** — 38 корпусов и 30 практических материалов, отдельно от 135 карточек исследований.
+- **[Реестр 142 карточек](src/LLM_pretraining_architectures_research/sources.json)** — идентификатор, авторы, первая дата, версия, источник, тема, охват и проверенные разделы.
+- **[Реестр 68 ресурсов](src/LLM_pretraining_architectures_research/resources.json)** — 38 корпусов и 30 практических материалов, отдельно от 142 карточек исследований.
 - **[Заметки проверки](src/LLM_pretraining_architectures_research/verification-notes.md)** — как отбирались источники, какие разделы прочитаны, неоднозначности дат и результатов.
 - Исследования описаны по первичным статьям и официальным материалам. Обзоры MoE и data exposure — вторичные научные источники; их пересказ не заменяет проверку цитируемых работ. У Attention Residuals основой служат abstract и официальный README, что указано в карточке.
 - Статус arXiv не равен рецензированию. Независимые запуски, аудит происхождения каждого документа и проверка лицензий всех исходных корпусов не выполнены.

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="520" viewBox="0 0 1440 520" role="img" aria-labelledby="title desc" lang="ru">
 <title id="title">Предобучение и архитектуры больших языковых моделей</title>
-<desc id="desc">Типографическая обложка сборника исследований. Только русский текст на светлом фоне. 135 карточек, 2015–2026.</desc>
+<desc id="desc">Типографическая обложка сборника исследований. Только русский текст на светлом фоне. 142 карточки, 2015–2026.</desc>
 <rect width="1440" height="520" rx="20" fill="#F7F5EF"/>
 <g font-family="Arial, 'DejaVu Sans', sans-serif">
 <text x="64" y="67" font-size="18" font-weight="700" letter-spacing="2.5" fill="#1F7058">БОЛЬШИЕ ЯЗЫКОВЫЕ МОДЕЛИ</text>
@@ -8,6 +8,6 @@
 <text x="58" y="310" font-size="108" font-weight="700" letter-spacing="-3" fill="#1F7058">и архитектуры</text>
 <text x="64" y="373" font-size="25" fill="#66665F">Данные, токенизация, масштабирование и распределённое обучение.</text>
 <text x="64" y="466" font-size="16" font-weight="700" letter-spacing="2" fill="#1F7058">СБОРНИК ИССЛЕДОВАНИЙ</text>
-<text x="1376" y="466" text-anchor="end" font-size="19" fill="#66665F">135 карточек · 2015–2026</text>
+<text x="1376" y="466" text-anchor="end" font-size="19" fill="#66665F">142 карточки · 2015–2026</text>
 </g>
 </svg>
