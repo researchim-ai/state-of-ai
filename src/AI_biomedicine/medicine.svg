@@ -1,10 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="270" viewBox="0 0 1200 270" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="title description">
   <title id="title">ИИ в медицине</title>
-  <desc id="description">Диагностика · клинические испытания · языковые модели</desc>
-  <rect width="1200" height="270" rx="12" fill="#F6EDE7"/>
-  <g font-family="Georgia, DejaVu Serif, serif">
-    <text x="60" y="67" font-size="24" fill="#825447">Сборник исследований</text>
-    <text x="57" y="153" font-size="72" font-weight="bold" fill="#442E29">ИИ в медицине</text>
-    <text x="62" y="220" font-size="26" fill="#825447">Диагностика · клинические испытания · языковые модели</text>
+  <desc id="description">От проверки модели до клинических испытаний</desc>
+  <rect x="1" y="1" width="1198" height="338" rx="22" fill="#FAF0E7" stroke="#D6AF9A" stroke-width="2"/>
+  <g font-family="Arial, Helvetica, DejaVu Sans, sans-serif" fill="#874334">
+    <text x="66" y="77" font-size="24" font-weight="700" letter-spacing="3">АТЛАС ИССЛЕДОВАНИЙ</text>
+    <text id="subtitle" x="66" y="278" font-size="31">От проверки модели до клинических испытаний</text>
   </g>
+  <text id="headline" x="62" y="188" font-family="Georgia, DejaVu Serif, serif" font-size="102" font-weight="700" fill="#45241E">ИИ в медицине</text>
+  <path d="M66 223H1134" stroke="#D6AF9A" stroke-width="2"/>
 </svg>

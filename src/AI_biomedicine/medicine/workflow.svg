@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="126" viewBox="0 0 600 126" role="img" aria-labelledby="title description">
+  <title id="title">Документация и рабочий процесс</title>
+  <desc id="description">Время, качество записей и справедливость</desc>
+  <rect x="1" y="1" width="598" height="124" rx="14" fill="#F9EDE5" stroke="#D6AF9A" stroke-width="2"/>
+  <path d="M26 27H574" stroke="#D6AF9A" stroke-width="2"/>
+  <text id="headline" x="26" y="67" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="29" font-weight="700" fill="#45241E">Документация и рабочий процесс</text>
+  <text id="subtitle" x="26" y="100" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="22" fill="#874334">Время, качество записей и справедливость</text>
+</svg>

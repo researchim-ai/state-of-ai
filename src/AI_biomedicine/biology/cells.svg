@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="126" viewBox="0 0 600 126" role="img" aria-labelledby="title description">
+  <title id="title">Клетки и пространственная омника</title>
+  <desc id="description">Атласы, ткани и микроскопия</desc>
+  <rect x="1" y="1" width="598" height="124" rx="14" fill="#EAF1E7" stroke="#B6C7AF" stroke-width="2"/>
+  <path d="M26 27H574" stroke="#B6C7AF" stroke-width="2"/>
+  <text id="headline" x="26" y="67" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="29" font-weight="700" fill="#1D3529">Клетки и пространственная омника</text>
+  <text id="subtitle" x="26" y="100" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="22" fill="#426252">Атласы, ткани и микроскопия</text>
+</svg>

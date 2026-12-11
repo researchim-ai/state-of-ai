@@ -1,10 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="270" viewBox="0 0 1200 270" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="title description">
   <title id="title">ИИ в биологии</title>
-  <desc id="description">Геномика · структуры · клеточные атласы · поиск лекарств</desc>
-  <rect width="1200" height="270" rx="12" fill="#F2F1E5"/>
-  <g font-family="Georgia, DejaVu Serif, serif">
-    <text x="60" y="67" font-size="24" fill="#526443">Сборник исследований</text>
-    <text x="57" y="153" font-size="72" font-weight="bold" fill="#273524">ИИ в биологии</text>
-    <text x="62" y="220" font-size="26" fill="#526443">Геномика · структуры · клеточные атласы · поиск лекарств</text>
+  <desc id="description">От структуры белка до научной литературы</desc>
+  <rect x="1" y="1" width="1198" height="338" rx="22" fill="#F1F4E9" stroke="#B6C7AF" stroke-width="2"/>
+  <g font-family="Arial, Helvetica, DejaVu Sans, sans-serif" fill="#426252">
+    <text x="66" y="77" font-size="24" font-weight="700" letter-spacing="3">АТЛАС ИССЛЕДОВАНИЙ</text>
+    <text id="subtitle" x="66" y="278" font-size="31">От структуры белка до научной литературы</text>
   </g>
+  <text id="headline" x="62" y="188" font-family="Georgia, DejaVu Serif, serif" font-size="102" font-weight="700" fill="#1D3529">ИИ в биологии</text>
+  <path d="M66 223H1134" stroke="#B6C7AF" stroke-width="2"/>
 </svg>
