@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="270" viewBox="0 0 1200 270" role="img" aria-labelledby="title description">
+  <title id="title">ИИ в биологии</title>
+  <desc id="description">Геномика · структуры · клеточные атласы · поиск лекарств</desc>
+  <rect width="1200" height="270" rx="12" fill="#F2F1E5"/>
+  <g font-family="Georgia, DejaVu Serif, serif">
+    <text x="60" y="67" font-size="24" fill="#526443">Сборник исследований</text>
+    <text x="57" y="153" font-size="72" font-weight="bold" fill="#273524">ИИ в биологии</text>
+    <text x="62" y="220" font-size="26" fill="#526443">Геномика · структуры · клеточные атласы · поиск лекарств</text>
+  </g>
+</svg>
