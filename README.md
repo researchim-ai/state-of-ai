@@ -5,7 +5,7 @@
 ## Исследования по применению ИИ в различных отраслях
 
 ### Научные исследования
-- [**ИИ в биологии**](AI_Biology.md) — 99 карточек о геномике человека, структурах белков, клеточных атласах, поиске лекарств, биоразнообразии и LLM для научной литературы. [Карта тем](AI_Biology.md#atlas) · [Обзоры](AI_Biology.md#reviews) · [Код и данные для LLM](AI_Biology.md#bio-llm-resources).
+- [**ИИ в биологии**](AI_Biology.md) — 99 публикаций о геномике человека, структурах белков, клеточных атласах, поиске лекарств, биоразнообразии и LLM для научной литературы. [Статьи](AI_Biology.md#papers) · [Карта тем](AI_Biology.md#atlas) · [Обзоры](AI_Biology.md#reviews) · [Словарь](AI_Biology.md#terms) · [Данные и инструменты](AI_Biology.md#resources) · [Код и данные для LLM](AI_Biology.md#bio-llm-resources).
 - [**AI в физике**](AI_Physics.md) - Использование ИИ в физических науках
 - [**AI в формальной математике**](AI_Formal_Math_research.md) - ИИ в доказательстве теорем и формальной математике
 
@@ -20,7 +20,7 @@
 - [**AI в финтех**](AI_Fintech_research.md) - ИИ в финансовых технологиях
 
 ### Здравоохранение
-- [**ИИ в медицине**](Med_AI_research.md) — 105 карточек о скрининге, клинических испытаниях, языковых моделях, документации, эндоскопии и дерматологии. [Карта тем](Med_AI_research.md#atlas) · [Обзоры](Med_AI_research.md#reviews) · [Код и данные для LLM](Med_AI_research.md#med-llm-resources).
+- [**ИИ в медицине**](Med_AI_research.md) — 104 публикации и карточка MedGemma 2. Темы включают скрининг, клинические испытания, языковые модели, документацию, эндоскопию и дерматологию. [Статьи](Med_AI_research.md#papers) · [Карта тем](Med_AI_research.md#atlas) · [Обзоры](Med_AI_research.md#reviews) · [Словарь](Med_AI_research.md#terms) · [Данные и инструменты](Med_AI_research.md#resources) · [Код и данные для LLM](Med_AI_research.md#med-llm-resources).
 
 ### Безопасность
 - [**AI в кибербезопасности**](AI_cybersecurity_research.md) - ИИ для защиты информации
