@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="name desc">
+<title id="name">ИИ в химии</title>
+<desc id="desc">Шаростержневая модель бензола в наклонной проекции. Тёмные сферы обозначают атомы углерода, светлые — водорода.</desc>
+<defs>
+<linearGradient id="bg" x2="1" y2="0.35">
+<stop stop-color="#fcf1da"/>
+<stop offset=".46" stop-color="#f8ecd5"/>
+<stop offset="1" stop-color="#8ec8b8"/>
+</linearGradient>
+<radialGradient id="carbon" cx=".28" cy=".2" r=".83">
+<stop stop-color="#a7e8d5"/>
+<stop offset=".2" stop-color="#468878"/>
+<stop offset=".58" stop-color="#104c45"/>
+<stop offset=".85" stop-color="#052b29"/>
+<stop offset="1" stop-color="#327469"/>
+</radialGradient>
+<radialGradient id="hydrogen" cx=".3" cy=".18" r=".86">
+<stop stop-color="#fff"/>
+<stop offset=".45" stop-color="#fff5df"/>
+<stop offset=".88" stop-color="#d69564"/>
+<stop offset="1" stop-color="#ffdec0"/>
+</radialGradient>
+<clipPath id="frame">
+<rect width="1200" height="400" rx="22"/>
+</clipPath>
+</defs>
+<g clip-path="url(#frame)">
+<rect width="1200" height="400" fill="url(#bg)"/>
+<g fill="none" stroke="#146252" opacity=".22">
+<circle cx="884" cy="201" r="164"/>
+<circle cx="884" cy="201" r="215"/>
+<circle cx="884" cy="201" r="221"/>
+<circle cx="884" cy="201" r="282"/>
+</g>
+<g font-family="DejaVu Sans, Arial, sans-serif" fill="#103f39">
+<text x="66" y="95" font-size="21" font-weight="bold" letter-spacing="3.5" fill="#a84722">АТЛАС ИССЛЕДОВАНИЙ</text>
+<text x="58" y="215" font-weight="bold" font-size="82" letter-spacing="-3">ИИ в химии</text>
+<path d="M66 251H555" stroke="#7c9a83" stroke-width="1.5"/>
+<text x="66" y="303" font-size="25">Молекулы, материалы и реакции</text>
+<text x="66" y="343" font-size="25">От расчёта до эксперимента</text>
+</g>
+<path d="M1016.13 242.11L892.57 306.55" stroke="#78432e" stroke-width="13.0"/>
+<path d="M1016.13 240.11L892.57 304.55" stroke="#bf7247" stroke-width="8"/>
+<path d="M1016.13 238.11L892.57 302.55" stroke="#ffd7a3" stroke-width="3"/>
+<path d="M1006.88 224.37L883.32 288.81" stroke="#78432e" stroke-width="13.0"/>
+<path d="M1006.88 222.37L883.32 286.81" stroke="#bf7247" stroke-width="8"/>
+<path d="M1006.88 220.37L883.32 284.81" stroke="#ffd7a3" stroke-width="3"/>
+<path d="M1011.50 233.24L1095.92 254.59" stroke="#78432e" stroke-width="13.0"/>
+<path d="M1011.50 231.24L1095.92 252.59" stroke="#bf7247" stroke-width="8"/>
+<path d="M1011.50 229.24L1095.92 250.59" stroke="#ffd7a3" stroke-width="3"/>
+<path d="M887.95 297.68L760.45 265.44" stroke="#78432e" stroke-width="13.0"/>
+<path d="M887.95 295.68L760.45 263.44" stroke="#bf7247" stroke-width="8"/>
+<path d="M887.95 293.68L760.45 261.44" stroke="#ffd7a3" stroke-width="3"/>
+<path d="M887.95 297.68L890.56 361.69" stroke="#78432e" stroke-width="13.0"/>
+<path d="M887.95 295.68L890.56 359.69" stroke="#bf7247" stroke-width="8"/>
+<path d="M887.95 293.68L890.56 357.69" stroke="#ffd7a3" stroke-width="3"/>
+<path d="M750.45 265.85L746.51 169.17" stroke="#78432e" stroke-width="13.0"/>
+<path d="M750.45 263.85L746.51 167.17" stroke="#bf7247" stroke-width="8"/>
+<path d="M750.45 261.85L746.51 165.17" stroke="#ffd7a3" stroke-width="3"/>
+<path d="M770.44 265.03L766.49 168.35" stroke="#78432e" stroke-width="13.0"/>
+<path d="M770.44 263.03L766.49 166.35" stroke="#bf7247" stroke-width="8"/>
+<path d="M770.44 261.03L766.49 164.35" stroke="#ffd7a3" stroke-width="3"/>
+<path d="M760.45 265.44L678.65 308.10" stroke="#78432e" stroke-width="13.0"/>
+<path d="M760.45 263.44L678.65 306.10" stroke="#bf7247" stroke-width="8"/>
+<path d="M760.45 261.44L678.65 304.10" stroke="#ffd7a3" stroke-width="3"/>
+<path d="M756.50 168.76L880.05 104.32" stroke="#78432e" stroke-width="13.0"/>
+<path d="M756.50 166.76L880.05 102.32" stroke="#bf7247" stroke-width="8"/>
+<path d="M756.50 164.76L880.05 100.32" stroke="#ffd7a3" stroke-width="3"/>
+<path d="M756.50 168.76L672.08 147.41" stroke="#78432e" stroke-width="13.0"/>
+<path d="M756.50 166.76L672.08 145.41" stroke="#bf7247" stroke-width="8"/>
+<path d="M756.50 164.76L672.08 143.41" stroke="#ffd7a3" stroke-width="3"/>
+<path d="M882.50 94.63L1010.00 126.87" stroke="#78432e" stroke-width="13.0"/>
+<path d="M882.50 92.63L1010.00 124.87" stroke="#bf7247" stroke-width="8"/>
+<path d="M882.50 90.63L1010.00 122.87" stroke="#ffd7a3" stroke-width="3"/>
+<path d="M877.60 114.02L1005.10 146.26" stroke="#78432e" stroke-width="13.0"/>
+<path d="M877.60 112.02L1005.10 144.26" stroke="#bf7247" stroke-width="8"/>
+<path d="M877.60 110.02L1005.10 142.26" stroke="#ffd7a3" stroke-width="3"/>
+<path d="M880.05 104.32L877.44 40.31" stroke="#78432e" stroke-width="13.0"/>
+<path d="M880.05 102.32L877.44 38.31" stroke="#bf7247" stroke-width="8"/>
+<path d="M880.05 100.32L877.44 36.31" stroke="#ffd7a3" stroke-width="3"/>
+<path d="M1007.55 136.56L1011.50 233.24" stroke="#78432e" stroke-width="13.0"/>
+<path d="M1007.55 134.56L1011.50 231.24" stroke="#bf7247" stroke-width="8"/>
+<path d="M1007.55 132.56L1011.50 229.24" stroke="#ffd7a3" stroke-width="3"/>
+<path d="M1007.55 136.56L1089.35 93.90" stroke="#78432e" stroke-width="13.0"/>
+<path d="M1007.55 134.56L1089.35 91.90" stroke="#bf7247" stroke-width="8"/>
+<path d="M1007.55 132.56L1089.35 89.90" stroke="#ffd7a3" stroke-width="3"/>
+<circle cx="1011.50" cy="233.24" r="39" fill="url(#carbon)"/>
+<circle cx="1095.92" cy="254.59" r="24" fill="url(#hydrogen)"/>
+<circle cx="887.95" cy="297.68" r="39" fill="url(#carbon)"/>
+<circle cx="890.56" cy="361.69" r="24" fill="url(#hydrogen)"/>
+<circle cx="760.45" cy="265.44" r="39" fill="url(#carbon)"/>
+<circle cx="678.65" cy="308.10" r="24" fill="url(#hydrogen)"/>
+<circle cx="756.50" cy="168.76" r="39" fill="url(#carbon)"/>
+<circle cx="672.08" cy="147.41" r="24" fill="url(#hydrogen)"/>
+<circle cx="880.05" cy="104.32" r="39" fill="url(#carbon)"/>
+<circle cx="877.44" cy="40.31" r="24" fill="url(#hydrogen)"/>
+<circle cx="1007.55" cy="136.56" r="39" fill="url(#carbon)"/>
+<circle cx="1089.35" cy="93.90" r="24" fill="url(#hydrogen)"/>
+</g>
+</svg>

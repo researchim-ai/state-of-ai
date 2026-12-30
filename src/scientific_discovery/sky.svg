@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="126" viewBox="0 0 600 126" role="img" aria-labelledby="title description">
+  <title id="title">Астрономия и космология</title>
+  <desc id="description">Отбор кандидатов и новые наблюдения</desc>
+  <rect x="1" y="1" width="598" height="124" rx="16" fill="#F9F1E4" stroke="#D9C6A9" stroke-width="2"/>
+  <g font-family="Arial, Helvetica, DejaVu Sans, sans-serif">
+    <text x="25" y="52" font-weight="700" font-size="28" fill="#452C23">Астрономия и космология</text>
+    <text x="26" y="91" font-size="21" fill="#744124">Отбор кандидатов и новые наблюдения</text>
+  </g>
+</svg>

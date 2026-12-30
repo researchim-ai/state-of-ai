@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="126" viewBox="0 0 600 126" role="img" aria-labelledby="title description">
+  <title id="title">Чёрные дыры</title>
+  <desc id="description">Как восстановить изображение по данным EHT</desc>
+  <rect x="1" y="1" width="598" height="124" rx="16" fill="#FFF2DF" stroke="#E6B483" stroke-width="2"/>
+  <g font-family="Arial, Helvetica, DejaVu Sans, sans-serif">
+    <text x="25" y="52" font-weight="700" font-size="28" fill="#153E3B">Чёрные дыры</text>
+    <text x="26" y="91" font-size="21" fill="#854022">Как восстановить изображение по данным EHT</text>
+  </g>
+</svg>
